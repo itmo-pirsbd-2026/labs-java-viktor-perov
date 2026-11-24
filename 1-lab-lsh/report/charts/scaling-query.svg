@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Масштабирование по размеру данных (k=12, один поток)</title><desc>Время запроса при росте датасета; бакеты растут пропорционально N.</desc>
+<rect width="760" height="420" fill="#fcfcfb"/>
+<text x="78.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Масштабирование по размеру данных (k=12, один поток)</text>
+<circle cx="438.0" cy="46.0" r="4" fill="#2a78d6"/>
+<text x="447.0" y="50.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">baseline</text>
+<circle cx="516.0" cy="46.0" r="4" fill="#eb6834"/>
+<text x="525.0" y="50.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">optimized</text>
+<line x1="78.0" y1="358.0" x2="664.0" y2="358.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="362.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1</text>
+<line x1="78.0" y1="285.0" x2="664.0" y2="285.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="289.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<line x1="78.0" y1="212.0" x2="664.0" y2="212.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="216.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">100</text>
+<line x1="78.0" y1="139.0" x2="664.0" y2="139.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="143.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1 000</text>
+<line x1="78.0" y1="66.0" x2="664.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10 000</text>
+<polyline points="167.7,190.4 363.0,144.8 558.3,99.1" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="167.7" cy="190.4" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="363.0" cy="144.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="558.3" cy="99.1" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="570.3" y="103.1" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">3 523</text>
+<polyline points="183.7,296.5 379.0,296.3 574.3,296.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="183.7" cy="296.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="379.0" cy="296.3" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="574.3" cy="296.3" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="586.3" y="300.3" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">7.0</text>
+<text x="175.7" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">10 000</text>
+<text x="371.0" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">50 000</text>
+<text x="566.3" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">200 000</text>
+<text x="371.0" y="402.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">нс на запрос (логарифмическая шкала, меньше — лучше)</text>
+</svg>

@@ -1,0 +1,30 @@
+Benchmark                                                   (datasetSize)     (impl)  (k)  Mode  Cnt      Score      Error   Units
+LshBenchmark.findDuplicatesSingleThread                             50000   BASELINE   12  avgt    3    803,074 ±  189,079   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000   BASELINE   12  avgt    3  10204,093 ± 2383,900  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000   BASELINE   12  avgt    3   8592,813 ±    2,214    B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000   BASELINE   12  avgt    3     25,000             counts
+LshBenchmark.findDuplicatesSingleThread:gc.time                     50000   BASELINE   12  avgt    3     21,000                 ms
+LshBenchmark.findDuplicatesSingleThread                             50000   BASELINE   20  avgt    3    337,347 ±   34,751   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000   BASELINE   20  avgt    3   9669,238 ±  997,574  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000   BASELINE   20  avgt    3   3420,681 ±    0,080    B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000   BASELINE   20  avgt    3     24,000             counts
+LshBenchmark.findDuplicatesSingleThread:gc.time                     50000   BASELINE   20  avgt    3     19,000                 ms
+LshBenchmark.findDuplicatesSingleThread                             50000   BASELINE   32  avgt    3    188,727 ±    1,683   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000   BASELINE   32  avgt    3   7964,878 ±   67,385  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000   BASELINE   32  avgt    3   1576,401 ±    0,065    B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000   BASELINE   32  avgt    3     19,000             counts
+LshBenchmark.findDuplicatesSingleThread:gc.time                     50000   BASELINE   32  avgt    3     15,000                 ms
+LshBenchmark.findDuplicatesSingleThread                             50000  OPTIMIZED   12  avgt    3      8,682 ±    0,915   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000  OPTIMIZED   12  avgt    3      0,007 ±    0,001  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000  OPTIMIZED   12  avgt    3     ≈ 10⁻⁴               B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000  OPTIMIZED   12  avgt    3        ≈ 0             counts
+LshBenchmark.findDuplicatesSingleThread                             50000  OPTIMIZED   20  avgt    3     13,996 ±    1,528   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000  OPTIMIZED   20  avgt    3   1635,175 ±  177,993  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000  OPTIMIZED   20  avgt    3     24,000 ±    0,001    B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000  OPTIMIZED   20  avgt    3      4,000             counts
+LshBenchmark.findDuplicatesSingleThread:gc.time                     50000  OPTIMIZED   20  avgt    3      5,000                 ms
+LshBenchmark.findDuplicatesSingleThread                             50000  OPTIMIZED   32  avgt    3     23,620 ±    1,149   ns/op
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate               50000  OPTIMIZED   32  avgt    3    977,772 ±   47,780  MB/sec
+LshBenchmark.findDuplicatesSingleThread:gc.alloc.rate.norm          50000  OPTIMIZED   32  avgt    3     24,219 ±    0,001    B/op
+LshBenchmark.findDuplicatesSingleThread:gc.count                    50000  OPTIMIZED   32  avgt    3      2,000             counts
+LshBenchmark.findDuplicatesSingleThread:gc.time                     50000  OPTIMIZED   32  avgt    3      3,000                 ms

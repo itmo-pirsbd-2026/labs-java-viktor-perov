@@ -1,0 +1,1294 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1100" height="726" onload="init(evt)" viewBox="0 0 1100 726" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs>
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#eeeeee" offset="5%" />
+		<stop stop-color="#eeeeb0" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	text { font-family:Verdana; font-size:12px; fill:rgb(0,0,0); }
+	#search, #ignorecase { opacity:0.1; cursor:pointer; }
+	#search:hover, #search.show, #ignorecase:hover, #ignorecase.show { opacity:1; }
+	#subtitle { text-anchor:middle; font-color:rgb(160,160,160); }
+	#title { text-anchor:middle; font-size:17px}
+	#unzoom { cursor:pointer; }
+	#frames > *:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+	.hide { display:none; }
+	.parent { opacity:0.5; }
+</style>
+<script type="text/ecmascript">
+<![CDATA[
+	"use strict";
+	var details, searchbtn, unzoombtn, matchedtxt, svg, searching, currentSearchTerm, ignorecase, ignorecaseBtn;
+	function init(evt) {
+		details = document.getElementById("details").firstChild;
+		searchbtn = document.getElementById("search");
+		ignorecaseBtn = document.getElementById("ignorecase");
+		unzoombtn = document.getElementById("unzoom");
+		matchedtxt = document.getElementById("matched");
+		svg = document.getElementsByTagName("svg")[0];
+		searching = 0;
+		currentSearchTerm = null;
+
+		// use GET parameters to restore a flamegraphs state.
+		var params = get_params();
+		if (params.x && params.y)
+			zoom(find_group(document.querySelector('[x="' + params.x + '"][y="' + params.y + '"]')));
+                if (params.s) search(params.s);
+	}
+
+	// event listeners
+	window.addEventListener("click", function(e) {
+		var target = find_group(e.target);
+		if (target) {
+			if (target.nodeName == "a") {
+				if (e.ctrlKey === false) return;
+				e.preventDefault();
+			}
+			if (target.classList.contains("parent")) unzoom(true);
+			zoom(target);
+			if (!document.querySelector('.parent')) {
+				// we have basically done a clearzoom so clear the url
+				var params = get_params();
+				if (params.x) delete params.x;
+				if (params.y) delete params.y;
+				history.replaceState(null, null, parse_params(params));
+				unzoombtn.classList.add("hide");
+				return;
+			}
+
+			// set parameters for zoom state
+			var el = target.querySelector("rect");
+			if (el && el.attributes && el.attributes.y && el.attributes._orig_x) {
+				var params = get_params()
+				params.x = el.attributes._orig_x.value;
+				params.y = el.attributes.y.value;
+				history.replaceState(null, null, parse_params(params));
+			}
+		}
+		else if (e.target.id == "unzoom") clearzoom();
+		else if (e.target.id == "search") search_prompt();
+		else if (e.target.id == "ignorecase") toggle_ignorecase();
+	}, false)
+
+	// mouse-over for info
+	// show
+	window.addEventListener("mouseover", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = "Function: " + g_to_text(target);
+	}, false)
+
+	// clear
+	window.addEventListener("mouseout", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = ' ';
+	}, false)
+
+	// ctrl-F for search
+	// ctrl-I to toggle case-sensitive search
+	window.addEventListener("keydown",function (e) {
+		if (e.keyCode === 114 || (e.ctrlKey && e.keyCode === 70)) {
+			e.preventDefault();
+			search_prompt();
+		}
+		else if (e.ctrlKey && e.keyCode === 73) {
+			e.preventDefault();
+			toggle_ignorecase();
+		}
+	}, false)
+
+	// functions
+	function get_params() {
+		var params = {};
+		var paramsarr = window.location.search.substr(1).split('&');
+		for (var i = 0; i < paramsarr.length; ++i) {
+			var tmp = paramsarr[i].split("=");
+			if (!tmp[0] || !tmp[1]) continue;
+			params[tmp[0]]  = decodeURIComponent(tmp[1]);
+		}
+		return params;
+	}
+	function parse_params(params) {
+		var uri = "?";
+		for (var key in params) {
+			uri += key + '=' + encodeURIComponent(params[key]) + '&';
+		}
+		if (uri.slice(-1) == "&")
+			uri = uri.substring(0, uri.length - 1);
+		if (uri == '?')
+			uri = window.location.href.split('?')[0];
+		return uri;
+	}
+	function find_child(node, selector) {
+		var children = node.querySelectorAll(selector);
+		if (children.length) return children[0];
+	}
+	function find_group(node) {
+		var parent = node.parentElement;
+		if (!parent) return;
+		if (parent.id == "frames") return node;
+		return find_group(parent);
+	}
+	function orig_save(e, attr, val) {
+		if (e.attributes["_orig_" + attr] != undefined) return;
+		if (e.attributes[attr] == undefined) return;
+		if (val == undefined) val = e.attributes[attr].value;
+		e.setAttribute("_orig_" + attr, val);
+	}
+	function orig_load(e, attr) {
+		if (e.attributes["_orig_"+attr] == undefined) return;
+		e.attributes[attr].value = e.attributes["_orig_" + attr].value;
+		e.removeAttribute("_orig_"+attr);
+	}
+	function g_to_text(e) {
+		var text = find_child(e, "title").firstChild.nodeValue;
+		return (text)
+	}
+	function g_to_func(e) {
+		var func = g_to_text(e);
+		// if there's any manipulation we want to do to the function
+		// name before it's searched, do it here before returning.
+		return (func);
+	}
+	function update_text(e) {
+		var r = find_child(e, "rect");
+		var t = find_child(e, "text");
+		var w = parseFloat(r.attributes.width.value) -3;
+		var txt = find_child(e, "title").textContent.replace(/\([^(]*\)$/,"");
+		t.attributes.x.value = parseFloat(r.attributes.x.value) + 3;
+
+		// Smaller than this size won't fit anything
+		if (w < 2 * 12 * 0.59) {
+			t.textContent = "";
+			return;
+		}
+
+		t.textContent = txt;
+		var sl = t.getSubStringLength(0, txt.length);
+		// check if only whitespace or if we can fit the entire string into width w
+		if (/^ *$/.test(txt) || sl < w)
+			return;
+
+		// this isn't perfect, but gives a good starting point
+		// and avoids calling getSubStringLength too often
+		var start = Math.floor((w/sl) * txt.length);
+		for (var x = start; x > 0; x = x-2) {
+			if (t.getSubStringLength(0, x + 2) <= w) {
+				t.textContent = txt.substring(0, x) + "..";
+				return;
+			}
+		}
+		t.textContent = "";
+	}
+
+	// zoom
+	function zoom_reset(e) {
+		if (e.attributes != undefined) {
+			orig_load(e, "x");
+			orig_load(e, "width");
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_reset(c[i]);
+		}
+	}
+	function zoom_child(e, x, ratio) {
+		if (e.attributes != undefined) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = (parseFloat(e.attributes.x.value) - x - 10) * ratio + 10;
+				if (e.tagName == "text")
+					e.attributes.x.value = find_child(e.parentNode, "rect[x]").attributes.x.value + 3;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseFloat(e.attributes.width.value) * ratio;
+			}
+		}
+
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_child(c[i], x - 10, ratio);
+		}
+	}
+	function zoom_parent(e) {
+		if (e.attributes) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = 10;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseInt(svg.width.baseVal.value) - (10 * 2);
+			}
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_parent(c[i]);
+		}
+	}
+	function zoom(node) {
+		var attr = find_child(node, "rect").attributes;
+		var width = parseFloat(attr.width.value);
+		var xmin = parseFloat(attr.x.value);
+		var xmax = parseFloat(xmin + width);
+		var ymin = parseFloat(attr.y.value);
+		var ratio = (svg.width.baseVal.value - 2 * 10) / width;
+
+		// XXX: Workaround for JavaScript float issues (fix me)
+		var fudge = 0.0001;
+
+		unzoombtn.classList.remove("hide");
+
+		var el = document.getElementById("frames").children;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var a = find_child(e, "rect").attributes;
+			var ex = parseFloat(a.x.value);
+			var ew = parseFloat(a.width.value);
+			var upstack;
+			// Is it an ancestor
+			if (0 == 0) {
+				upstack = parseFloat(a.y.value) > ymin;
+			} else {
+				upstack = parseFloat(a.y.value) < ymin;
+			}
+			if (upstack) {
+				// Direct ancestor
+				if (ex <= xmin && (ex+ew+fudge) >= xmax) {
+					e.classList.add("parent");
+					zoom_parent(e);
+					update_text(e);
+				}
+				// not in current path
+				else
+					e.classList.add("hide");
+			}
+			// Children maybe
+			else {
+				// no common path
+				if (ex < xmin || ex + fudge >= xmax) {
+					e.classList.add("hide");
+				}
+				else {
+					zoom_child(e, xmin, ratio);
+					update_text(e);
+				}
+			}
+		}
+		search();
+	}
+	function unzoom(dont_update_text) {
+		unzoombtn.classList.add("hide");
+		var el = document.getElementById("frames").children;
+		for(var i = 0; i < el.length; i++) {
+			el[i].classList.remove("parent");
+			el[i].classList.remove("hide");
+			zoom_reset(el[i]);
+			if(!dont_update_text) update_text(el[i]);
+		}
+		search();
+	}
+	function clearzoom() {
+		unzoom();
+
+		// remove zoom state
+		var params = get_params();
+		if (params.x) delete params.x;
+		if (params.y) delete params.y;
+		history.replaceState(null, null, parse_params(params));
+	}
+
+	// search
+	function toggle_ignorecase() {
+		ignorecase = !ignorecase;
+		if (ignorecase) {
+			ignorecaseBtn.classList.add("show");
+		} else {
+			ignorecaseBtn.classList.remove("show");
+		}
+		reset_search();
+		search();
+	}
+	function reset_search() {
+		var el = document.querySelectorAll("#frames rect");
+		for (var i = 0; i < el.length; i++) {
+			orig_load(el[i], "fill")
+		}
+		var params = get_params();
+		delete params.s;
+		history.replaceState(null, null, parse_params(params));
+	}
+	function search_prompt() {
+		if (!searching) {
+			var term = prompt("Enter a search term (regexp " +
+			    "allowed, eg: ^ext4_)"
+			    + (ignorecase ? ", ignoring case" : "")
+			    + "\nPress Ctrl-i to toggle case sensitivity", "");
+			if (term != null) search(term);
+		} else {
+			reset_search();
+			searching = 0;
+			currentSearchTerm = null;
+			searchbtn.classList.remove("show");
+			searchbtn.firstChild.nodeValue = "Search"
+			matchedtxt.classList.add("hide");
+			matchedtxt.firstChild.nodeValue = ""
+		}
+	}
+	function search(term) {
+		if (term) currentSearchTerm = term;
+		if (currentSearchTerm === null) return;
+
+		var re = new RegExp(currentSearchTerm, ignorecase ? 'i' : '');
+		var el = document.getElementById("frames").children;
+		var matches = new Object();
+		var maxwidth = 0;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var func = g_to_func(e);
+			var rect = find_child(e, "rect");
+			if (func == null || rect == null)
+				continue;
+
+			// Save max width. Only works as we have a root frame
+			var w = parseFloat(rect.attributes.width.value);
+			if (w > maxwidth)
+				maxwidth = w;
+
+			if (func.match(re)) {
+				// highlight
+				var x = parseFloat(rect.attributes.x.value);
+				orig_save(rect, "fill");
+				rect.attributes.fill.value = "rgb(230,0,230)";
+
+				// remember matches
+				if (matches[x] == undefined) {
+					matches[x] = w;
+				} else {
+					if (w > matches[x]) {
+						// overwrite with parent
+						matches[x] = w;
+					}
+				}
+				searching = 1;
+			}
+		}
+		if (!searching)
+			return;
+		var params = get_params();
+		params.s = currentSearchTerm;
+		history.replaceState(null, null, parse_params(params));
+
+		searchbtn.classList.add("show");
+		searchbtn.firstChild.nodeValue = "Reset Search";
+
+		// calculate percent matched, excluding vertical overlap
+		var count = 0;
+		var lastx = -1;
+		var lastw = 0;
+		var keys = Array();
+		for (k in matches) {
+			if (matches.hasOwnProperty(k))
+				keys.push(k);
+		}
+		// sort the matched frames by their x location
+		// ascending, then width descending
+		keys.sort(function(a, b){
+			return a - b;
+		});
+		// Step through frames saving only the biggest bottom-up frames
+		// thanks to the sort order. This relies on the tree property
+		// where children are always smaller than their parents.
+		var fudge = 0.0001;	// JavaScript floating point
+		for (var k in keys) {
+			var x = parseFloat(keys[k]);
+			var w = matches[keys[k]];
+			if (x >= lastx + lastw - fudge) {
+				count += w;
+				lastx = x;
+				lastw = w;
+			}
+		}
+		// display matched percent
+		matchedtxt.classList.remove("hide");
+		var pct = 100 * count / maxwidth;
+		if (pct != 100) pct = pct.toFixed(1)
+		matchedtxt.firstChild.nodeValue = "Matched: " + pct + "%";
+	}
+]]>
+</script>
+<rect x="0.0" y="0" width="1100.0" height="726.0" fill="url(#background)"  />
+<text id="title" x="550.00" y="24" >ÐÐ»Ð»Ð¾ÐºÐ°ÑÐ¸Ð¸: optimized, 200k, k=12</text>
+<text id="details" x="10.00" y="709" > </text>
+<text id="unzoom" x="10.00" y="24" class="hide">Reset Zoom</text>
+<text id="search" x="990.00" y="24" >Search</text>
+<text id="ignorecase" x="1074.00" y="24" >ic</text>
+<text id="matched" x="990.00" y="709" > </text>
+<g id="frames">
+<g >
+<title>java/util/ArrayList.grow (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="533" width="180.0" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="835.86" y="543.5" >java/util/ArrayList.grow</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LLLLL.copyWithExtendL (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="389" width="25.8" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="90.14" y="399.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MemberName$Factory.resolve (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="229" width="25.7" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="681.57" y="239.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.prepender (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="421" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="115.86" y="431.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/TypeConvertingMethodAdapter.convertType (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="373" width="25.8" height="15.0" fill="rgb(69,218,69)" rx="2" ry="2" />
+<text  x="810.14" y="383.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantMethodref (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="181" width="25.8" height="15.0" fill="rgb(79,227,79)" rx="2" ry="2" />
+<text  x="90.14" y="191.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitStoreInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="101" width="25.7" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="115.86" y="111.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory.buildCallSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="453" width="25.8" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="810.14" y="463.5" >j..</text>
+</g>
+<g >
+<title>java/util/ArrayList.add (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="581" width="180.0" height="15.0" fill="rgb(100,245,100)" rx="2" ry="2" />
+<text  x="835.86" y="591.5" >java/util/ArrayList.add</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory.spinInnerClass (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="437" width="25.8" height="15.0" fill="rgb(75,223,75)" rx="2" ry="2" />
+<text  x="810.14" y="447.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles$Lookup.resolveOrFail (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="261" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="681.57" y="271.5" >j..</text>
+</g>
+<g >
+<title>java/lang/Thread.run (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="661" width="77.1" height="15.0" fill="rgb(79,227,79)" rx="2" ry="2" />
+<text  x="13.00" y="671.5" >java/lan..</text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndexOptimized$Bucket.snapshot (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="581" width="77.1" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="13.00" y="591.5" >org/lab/..</text>
+</g>
+<g >
+<title>sun/management/spi/PlatformMBeanProvider$PlatformComponent.getMBeans (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="597" width="25.8" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="810.14" y="607.5" >s..</text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="341" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="707.29" y="351.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.evaluate (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="581" width="51.4" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="758.71" y="591.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers.linkToTargetMethod (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="357" width="25.7" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="681.57" y="367.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandle.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="309" width="25.8" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="90.14" y="319.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.expr (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="469" width="25.7" height="15.0" fill="rgb(59,209,59)" rx="2" ry="2" />
+<text  x="681.57" y="479.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitReferenceCast (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="133" width="25.7" height="15.0" fill="rgb(75,223,75)" rx="2" ry="2" />
+<text  x="115.86" y="143.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.runLoad (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="1012.9" y="629" width="51.4" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1015.86" y="639.5" >org/l..</text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndexOptimized.findDuplicates (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="597" width="77.1" height="15.0" fill="rgb(91,237,91)" rx="2" ry="2" />
+<text  x="13.00" y="607.5" >org/lab/..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Options.toString (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="613" width="51.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="90.14" y="623.5" >org/l..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/MethodVisitor.visitTypeInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="341" width="25.8" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="810.14" y="351.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.prepender (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="229" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="758.71" y="239.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.addMethod (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="229" width="25.8" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="90.14" y="239.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.filterAndFoldInMixers (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="453" width="25.8" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="90.14" y="463.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.prepender (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="213" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="758.71" y="223.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle.bindArgumentL (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="165" width="25.7" height="15.0" fill="rgb(106,251,106)" rx="2" ry="2" />
+<text  x="758.71" y="175.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitPushArguments (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="181" width="25.7" height="15.0" fill="rgb(90,236,90)" rx="2" ry="2" />
+<text  x="115.86" y="191.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="293" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="758.71" y="303.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantUtf8Reference (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="293" width="25.8" height="15.0" fill="rgb(53,202,53)" rx="2" ry="2" />
+<text  x="810.14" y="303.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="565" width="25.8" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="810.14" y="575.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DelegatingMethodHandle$Holder.delegate (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="517" width="51.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="90.14" y="527.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getPlatformMXBean (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="613" width="25.8" height="15.0" fill="rgb(102,247,102)" rx="2" ry="2" />
+<text  x="810.14" y="623.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/MethodWriter.visitMethodInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="197" width="25.8" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="90.14" y="207.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="517" width="25.8" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="810.14" y="527.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers.callSiteForm (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="341" width="25.7" height="15.0" fill="rgb(69,217,69)" rx="2" ry="2" />
+<text  x="681.57" y="351.5" >j..</text>
+</g>
+<g >
+<title>byte[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="85" width="25.8" height="15.0" fill="rgb(77,190,190)" rx="2" ry="2" />
+<text  x="90.14" y="95.5" >b..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LLLLLL.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="341" width="25.8" height="15.0" fill="rgb(83,230,83)" rx="2" ry="2" />
+<text  x="90.14" y="351.5" >j..</text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="533" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="707.29" y="543.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.compile (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="533" width="25.7" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="681.57" y="543.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.copyInto (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="533" width="51.4" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="758.71" y="543.5" >java/..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/Frame.setLocal (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="53" width="25.7" height="15.0" fill="rgb(107,253,107)" rx="2" ry="2" />
+<text  x="115.86" y="63.5" >j..</text>
+</g>
+<g >
+<title>com/sun/management/internal/PlatformMBeanProviderImpl$1.nameToMBeanMap (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="437" width="51.4" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="758.71" y="447.5" >com/s..</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="261" width="25.7" height="15.0" fill="rgb(105,251,105)" rx="2" ry="2" />
+<text  x="707.29" y="271.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="293" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="707.29" y="303.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaMetafactory.metafactory (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="277" width="25.7" height="15.0" fill="rgb(90,236,90)" rx="2" ry="2" />
+<text  x="707.29" y="287.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantMemberReference (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="165" width="25.8" height="15.0" fill="rgb(104,250,104)" rx="2" ry="2" />
+<text  x="90.14" y="175.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.compileToBytecode (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="261" width="25.7" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="115.86" y="271.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.prepender (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="437" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="115.86" y="447.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.prepare (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="277" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="115.86" y="287.5" >j..</text>
+</g>
+<g >
+<title>java.lang.Object[] (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="485" width="180.0" height="15.0" fill="rgb(80,192,192)" rx="2" ry="2" />
+<text  x="835.86" y="495.5" >java.lang.Object[]</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ClassWriter.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="245" width="25.7" height="15.0" fill="rgb(78,226,78)" rx="2" ry="2" />
+<text  x="707.29" y="255.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantNameAndType (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="149" width="25.8" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="90.14" y="159.5" >j..</text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.getLocaleServiceProvider (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="405" width="25.7" height="15.0" fill="rgb(51,200,51)" rx="2" ry="2" />
+<text  x="707.29" y="415.5" >s..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="597" width="51.5" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="90.14" y="607.5" >java/..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.sequence (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="453" width="25.7" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="681.57" y="463.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitImplicitConversion (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="149" width="25.7" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="115.86" y="159.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.argumentsWithCombiner (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="405" width="25.8" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="90.14" y="415.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="501" width="51.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="90.14" y="511.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.filterInPrependers (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="245" width="25.7" height="15.0" fill="rgb(59,208,59)" rx="2" ry="2" />
+<text  x="758.71" y="255.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm$Name.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="325" width="25.7" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="681.57" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.filterArgumentsWithCombiner (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="405" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="115.86" y="415.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="213" width="25.7" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="707.29" y="223.5" >j..</text>
+</g>
+<g >
+<title>java.lang.invoke.LambdaFormEditor$TransformKey (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="101" width="25.7" height="15.0" fill="rgb(94,206,206)" rx="2" ry="2" />
+<text  x="758.71" y="111.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="357" width="25.7" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="707.29" y="367.5" >j..</text>
+</g>
+<g >
+<title>sun/management/spi/PlatformMBeanProvider$PlatformComponent.getMBeans (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="453" width="51.4" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="758.71" y="463.5" >sun/m..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantUtf8 (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="277" width="25.8" height="15.0" fill="rgb(94,241,94)" rx="2" ry="2" />
+<text  x="810.14" y="287.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.foldInLastMixers (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="437" width="25.8" height="15.0" fill="rgb(96,243,96)" rx="2" ry="2" />
+<text  x="90.14" y="447.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.buildIndex (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="629" width="180.0" height="15.0" fill="rgb(69,218,69)" rx="2" ry="2" />
+<text  x="835.86" y="639.5" >org/lab/lsh/bench/LoadT..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ByteVector.enlarge (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="101" width="25.8" height="15.0" fill="rgb(91,238,91)" rx="2" ry="2" />
+<text  x="90.14" y="111.5" >j..</text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.printInteger (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="549" width="25.7" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="707.29" y="559.5" >j..</text>
+</g>
+<g >
+<title>java.lang.Class (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="781.4" y="373" width="25.7" height="15.0" fill="rgb(98,209,209)" rx="2" ry="2" />
+<text  x="784.43" y="383.5" >j..</text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="565" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="707.29" y="575.5" >j..</text>
+</g>
+<g >
+<title>java/io/PrintStream.printf (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="678.6" y="629" width="51.4" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="681.57" y="639.5" >java/..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantClass (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="309" width="25.8" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="810.14" y="319.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.main (39 Ð±Ð°Ð¹ÑÑ, 92.86%)</title><rect x="87.1" y="661" width="1002.9" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="90.14" y="671.5" >org/lab/lsh/bench/LoadTest.main</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_L.copyWithExtendL (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="373" width="25.7" height="15.0" fill="rgb(102,248,102)" rx="2" ry="2" />
+<text  x="115.86" y="383.5" >j..</text>
+</g>
+<g >
+<title>int[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="37" width="25.7" height="15.0" fill="rgb(51,166,166)" rx="2" ry="2" />
+<text  x="115.86" y="47.5" >i..</text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="533" width="25.8" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="810.14" y="543.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/MethodWriter.visitTypeInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="325" width="25.8" height="15.0" fill="rgb(98,244,98)" rx="2" ry="2" />
+<text  x="810.14" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getPlatformMXBeans (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="613" width="51.4" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="758.71" y="623.5" >java/..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.runScenario (16 Ð±Ð°Ð¹ÑÑ, 38.10%)</title><rect x="678.6" y="645" width="411.4" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="681.57" y="655.5" >org/lab/lsh/bench/LoadTest.runScenario</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaMetafactory.metafactory (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="469" width="25.8" height="15.0" fill="rgb(90,236,90)" rx="2" ry="2" />
+<text  x="810.14" y="479.5" >j..</text>
+</g>
+<g >
+<title>org.lab.lsh.Vector3D (21 Ð±Ð°Ð¹ÑÑ, 50.00%)</title><rect x="138.6" y="645" width="540.0" height="15.0" fill="rgb(84,196,196)" rx="2" ry="2" />
+<text  x="141.57" y="655.5" >org.lab.lsh.Vector3D</text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="517" width="180.0" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="835.86" y="527.5" >java/util/Arrays.copyOf</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="325" width="25.7" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="758.71" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.prepare (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="293" width="25.8" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="90.14" y="303.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="373" width="25.7" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="758.71" y="383.5" >j..</text>
+</g>
+<g >
+<title>java/util/ArrayList.toArray (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="10.0" y="533" width="51.4" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="13.00" y="543.5" >java/..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/MethodWriter.visitVarInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="85" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="115.86" y="95.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.compile (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="565" width="25.7" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="681.57" y="575.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndexOptimized$Bucket.add (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="597" width="180.0" height="15.0" fill="rgb(71,219,71)" rx="2" ry="2" />
+<text  x="835.86" y="607.5" >org/lab/lsh/LSHIndexOpt..</text>
+</g>
+<g >
+<title>long[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1012.9" y="613" width="25.7" height="15.0" fill="rgb(108,218,218)" rx="2" ry="2" />
+<text  x="1015.86" y="623.5" >l..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.insertArguments (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="181" width="25.7" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="758.71" y="191.5" >j..</text>
+</g>
+<g >
+<title>java/lang/String.valueOf (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="629" width="51.5" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="90.14" y="639.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.prepender (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="197" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="758.71" y="207.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="549" width="25.7" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="681.57" y="559.5" >j..</text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.localizedMagnitude (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="501" width="25.7" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="707.29" y="511.5" >j..</text>
+</g>
+<g >
+<title>sun/management/Util.newObjectName (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="781.4" y="389" width="25.7" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="784.43" y="399.5" >s..</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getMemoryMXBean (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="629" width="25.8" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="810.14" y="639.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.wrapAndCopyInto (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="549" width="51.4" height="15.0" fill="rgb(67,216,67)" rx="2" ry="2" />
+<text  x="758.71" y="559.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers.invokeBasicMethod (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="277" width="25.7" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="681.57" y="287.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor.bindArgumentL (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="149" width="25.7" height="15.0" fill="rgb(80,227,80)" rx="2" ry="2" />
+<text  x="758.71" y="159.5" >j..</text>
+</g>
+<g >
+<title>long[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1038.6" y="597" width="25.7" height="15.0" fill="rgb(108,218,218)" rx="2" ry="2" />
+<text  x="1041.57" y="607.5" >l..</text>
+</g>
+<g >
+<title>java/lang/Thread.beforeSleep (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1064.3" y="597" width="25.7" height="15.0" fill="rgb(68,216,68)" rx="2" ry="2" />
+<text  x="1067.29" y="607.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Worker.run (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="629" width="77.1" height="15.0" fill="rgb(52,202,52)" rx="2" ry="2" />
+<text  x="13.00" y="639.5" >org/lab/..</text>
+</g>
+<g >
+<title>java/util/stream/ReferencePipeline.collect (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="597" width="51.4" height="15.0" fill="rgb(72,221,72)" rx="2" ry="2" />
+<text  x="758.71" y="607.5" >java/..</text>
+</g>
+<g >
+<title>sun/management/Util.newObjectName (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="405" width="51.4" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="758.71" y="415.5" >sun/m..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.group0 (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="485" width="25.7" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="681.57" y="495.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="549" width="25.8" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="810.14" y="559.5" >j..</text>
+</g>
+<g >
+<title>sun/util/locale/provider/LocaleProviderAdapter.findAdapter (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="421" width="25.7" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="707.29" y="431.5" >s..</text>
+</g>
+<g >
+<title>java/text/DecimalFormatSymbols.getInstance (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="453" width="25.7" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="707.29" y="463.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCode (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="245" width="25.7" height="15.0" fill="rgb(87,234,87)" rx="2" ry="2" />
+<text  x="115.86" y="255.5" >j..</text>
+</g>
+<g >
+<title>java/lang/Thread.runWith (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="645" width="77.1" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="13.00" y="655.5" >java/lan..</text>
+</g>
+<g >
+<title>java/util/Formatter.getZero (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="485" width="25.7" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="707.29" y="495.5" >j..</text>
+</g>
+<g >
+<title>sun/management/GarbageCollectorImpl.getObjectName (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="421" width="51.4" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="758.71" y="431.5" >sun/m..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="485" width="25.8" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="810.14" y="495.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LL.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="325" width="25.7" height="15.0" fill="rgb(100,246,100)" rx="2" ry="2" />
+<text  x="115.86" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="373" width="25.7" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="681.57" y="383.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/TypeConvertingMethodAdapter.cast (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="357" width="25.8" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="810.14" y="367.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitStaticInvoke (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="213" width="25.8" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="90.14" y="223.5" >j..</text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="501" width="180.0" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="835.86" y="511.5" >java/util/Arrays.copyOf</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory$$Lambda.0x000000c80104dd40.apply (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="485" width="51.4" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="758.71" y="495.5" >java/..</text>
+</g>
+<g >
+<title>java/util/Formatter.&lt;clinit&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="581" width="25.7" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="681.57" y="591.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.compileToBytecode (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="277" width="25.8" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="90.14" y="287.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="501" width="25.8" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="810.14" y="511.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="357" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="115.86" y="367.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ByteVector.putUTF8 (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="117" width="25.8" height="15.0" fill="rgb(100,246,100)" rx="2" ry="2" />
+<text  x="90.14" y="127.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.Range (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="405" width="25.7" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="681.57" y="415.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="389" width="25.7" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="758.71" y="399.5" >j..</text>
+</g>
+<g >
+<title>sun/util/locale/provider/LocaleProviderAdapter.getAdapter (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="437" width="25.7" height="15.0" fill="rgb(83,230,83)" rx="2" ry="2" />
+<text  x="707.29" y="447.5" >s..</text>
+</g>
+<g >
+<title>java/util/ImmutableCollections.listFromArray (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="61.4" y="517" width="25.7" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="64.43" y="527.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor$TransformKey.of (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="117" width="25.7" height="15.0" fill="rgb(80,228,80)" rx="2" ry="2" />
+<text  x="758.71" y="127.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MemberName.clone (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="213" width="25.7" height="15.0" fill="rgb(59,208,59)" rx="2" ry="2" />
+<text  x="681.57" y="223.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.foldArgumentsWithCombiner (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="421" width="25.8" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="90.14" y="431.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.filterInPrependers (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="453" width="25.7" height="15.0" fill="rgb(59,208,59)" rx="2" ry="2" />
+<text  x="115.86" y="463.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory$ForwardingMethodGenerator.convertArgumentTypes (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="389" width="25.8" height="15.0" fill="rgb(52,202,52)" rx="2" ry="2" />
+<text  x="810.14" y="399.5" >j..</text>
+</g>
+<g >
+<title>jdk.internal.org.objectweb.asm.SymbolTable$Entry[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="197" width="25.7" height="15.0" fill="rgb(71,185,185)" rx="2" ry="2" />
+<text  x="707.29" y="207.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="341" width="25.7" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="758.71" y="351.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.sequence (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="501" width="25.7" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="681.57" y="511.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="549" width="51.5" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="90.14" y="559.5" >java/..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ClassWriter.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="229" width="25.7" height="15.0" fill="rgb(78,226,78)" rx="2" ry="2" />
+<text  x="707.29" y="239.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LLLLLL.make (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="357" width="25.8" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="90.14" y="367.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory.generateInnerClass (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="421" width="25.8" height="15.0" fill="rgb(87,233,87)" rx="2" ry="2" />
+<text  x="810.14" y="431.5" >j..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/Frame.execute (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="69" width="25.7" height="15.0" fill="rgb(94,241,94)" rx="2" ry="2" />
+<text  x="115.86" y="79.5" >j..</text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.getDecimalFormatSymbolsProvider (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="389" width="25.7" height="15.0" fill="rgb(105,251,105)" rx="2" ry="2" />
+<text  x="707.29" y="399.5" >s..</text>
+</g>
+<g >
+<title>jdk.internal.org.objectweb.asm.SymbolTable$Entry (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="261" width="25.8" height="15.0" fill="rgb(58,172,172)" rx="2" ry="2" />
+<text  x="810.14" y="271.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndexOptimized.add (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="613" width="180.0" height="15.0" fill="rgb(67,216,67)" rx="2" ry="2" />
+<text  x="835.86" y="623.5" >org/lab/lsh/LSHIndexOpt..</text>
+</g>
+<g >
+<title>java/util/ImmutableCollections.listCopy (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="549" width="77.1" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="13.00" y="559.5" >java/uti..</text>
+</g>
+<g >
+<title>java/util/List.of (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="61.4" y="533" width="25.7" height="15.0" fill="rgb(92,238,92)" rx="2" ry="2" />
+<text  x="64.43" y="543.5" >j..</text>
+</g>
+<g >
+<title>java/io/PrintStream.format (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="678.6" y="613" width="51.4" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="681.57" y="623.5" >java/..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.sleepQuietly (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1064.3" y="629" width="25.7" height="15.0" fill="rgb(80,228,80)" rx="2" ry="2" />
+<text  x="1067.29" y="639.5" >o..</text>
+</g>
+<g >
+<title>java/util/HashMap$ValueSpliterator.forEachRemaining (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="517" width="51.4" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="758.71" y="527.5" >java/..</text>
+</g>
+<g >
+<title>java/util/ArrayList.add (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="565" width="180.0" height="15.0" fill="rgb(100,245,100)" rx="2" ry="2" />
+<text  x="835.86" y="575.5" >java/util/ArrayList.add</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitAstoreInsn (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="117" width="25.7" height="15.0" fill="rgb(54,204,54)" rx="2" ry="2" />
+<text  x="115.86" y="127.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.makeConcatWithConstants (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="485" width="51.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="90.14" y="495.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor.bindArgumentForm (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="133" width="25.7" height="15.0" fill="rgb(57,207,57)" rx="2" ry="2" />
+<text  x="758.71" y="143.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="309" width="25.7" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="707.29" y="319.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCodeBytes (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="229" width="25.7" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="115.86" y="239.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.argumentsWithCombiner (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="389" width="25.7" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="115.86" y="399.5" >j..</text>
+</g>
+<g >
+<title>java.lang.Class (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1064.3" y="581" width="25.7" height="15.0" fill="rgb(98,209,209)" rx="2" ry="2" />
+<text  x="1067.29" y="591.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/ReferencePipeline$7$1.accept (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="501" width="51.4" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="758.71" y="511.5" >java/..</text>
+</g>
+<g >
+<title>java.lang.Class (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="730.0" y="613" width="25.7" height="15.0" fill="rgb(98,209,209)" rx="2" ry="2" />
+<text  x="733.00" y="623.5" >j..</text>
+</g>
+<g >
+<title>java/lang/Object.clone (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="197" width="25.7" height="15.0" fill="rgb(70,218,70)" rx="2" ry="2" />
+<text  x="681.57" y="207.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCodeBytes (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="245" width="25.8" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="90.14" y="255.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.generateMHInlineCopy (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="469" width="51.5" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="90.14" y="479.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="325" width="25.7" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="707.29" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/ReduceOps$ReduceOp.evaluateSequential (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="565" width="51.4" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="758.71" y="575.5" >java/..</text>
+</g>
+<g >
+<title>java.lang.Object[] (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="10.0" y="485" width="51.4" height="15.0" fill="rgb(80,192,192)" rx="2" ry="2" />
+<text  x="13.00" y="495.5" >java...</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCode (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="261" width="25.8" height="15.0" fill="rgb(87,234,87)" rx="2" ry="2" />
+<text  x="90.14" y="271.5" >j..</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.lambda$getPlatformMXBeans$3 (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="755.7" y="469" width="51.4" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="758.71" y="479.5" >java/..</text>
+</g>
+<g >
+<title>java/util/Formatter.format (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="581" width="25.7" height="15.0" fill="rgb(57,207,57)" rx="2" ry="2" />
+<text  x="707.29" y="591.5" >j..</text>
+</g>
+<g >
+<title>java.lang.invoke.MemberName (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="181" width="25.7" height="15.0" fill="rgb(63,177,177)" rx="2" ry="2" />
+<text  x="681.57" y="191.5" >j..</text>
+</g>
+<g >
+<title>java/util/stream/Collectors.toList (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="581" width="25.8" height="15.0" fill="rgb(105,251,105)" rx="2" ry="2" />
+<text  x="810.14" y="591.5" >j..</text>
+</g>
+<g >
+<title>java.lang.Object[] (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="61.4" y="501" width="25.7" height="15.0" fill="rgb(80,192,192)" rx="2" ry="2" />
+<text  x="64.43" y="511.5" >j..</text>
+</g>
+<g >
+<title>all (42 Ð±Ð°Ð¹ÑÑ, 100%)</title><rect x="10.0" y="677" width="1080.0" height="15.0" fill="rgb(209,63,63)" rx="2" ry="2" />
+<text  x="13.00" y="687.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitPushArgument (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="165" width="25.7" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="115.86" y="175.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="565" width="51.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="90.14" y="575.5" >java/..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.expr (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="517" width="25.7" height="15.0" fill="rgb(59,209,59)" rx="2" ry="2" />
+<text  x="681.57" y="527.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="581" width="51.5" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="90.14" y="591.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm$NamedFunction.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="309" width="25.7" height="15.0" fill="rgb(70,219,70)" rx="2" ry="2" />
+<text  x="681.57" y="319.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$2.findDuplicates (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="613" width="77.1" height="15.0" fill="rgb(83,231,83)" rx="2" ry="2" />
+<text  x="13.00" y="623.5" >org/lab/..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.addMethod (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="213" width="25.7" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="115.86" y="223.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="389" width="25.7" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="681.57" y="399.5" >j..</text>
+</g>
+<g >
+<title>java/io/PrintStream.println (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="645" width="51.5" height="15.0" fill="rgb(56,206,56)" rx="2" ry="2" />
+<text  x="90.14" y="655.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/Thread.sleep (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1064.3" y="613" width="25.7" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1067.29" y="623.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MemberName$Factory.resolveOrFail (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="245" width="25.7" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="681.57" y="255.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LL.make (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="341" width="25.7" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="115.86" y="351.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="325" width="25.8" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="90.14" y="335.5" >j..</text>
+</g>
+<g >
+<title>java/io/PrintStream.implFormat (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="678.6" y="597" width="51.4" height="15.0" fill="rgb(77,224,77)" rx="2" ry="2" />
+<text  x="681.57" y="607.5" >java/..</text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.addConstantUtf8 (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="133" width="25.8" height="15.0" fill="rgb(94,241,94)" rx="2" ry="2" />
+<text  x="90.14" y="143.5" >j..</text>
+</g>
+<g >
+<title>java/util/ArrayList.grow (7 Ð±Ð°Ð¹ÑÑ, 16.67%)</title><rect x="832.9" y="549" width="180.0" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="835.86" y="559.5" >java/util/ArrayList.grow</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.clazz (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="437" width="25.7" height="15.0" fill="rgb(56,206,56)" rx="2" ry="2" />
+<text  x="681.57" y="447.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InnerClassLambdaMetafactory$ForwardingMethodGenerator.generate (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="807.1" y="405" width="25.8" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="810.14" y="415.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="309" width="25.7" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="115.86" y="319.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.makeConcatWithConstants (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="277" width="25.7" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="758.71" y="287.5" >j..</text>
+</g>
+<g >
+<title>java/util/List.copyOf (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="10.0" y="565" width="77.1" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="13.00" y="575.5" >java/uti..</text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="10.0" y="501" width="51.4" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="13.00" y="511.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandle.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="293" width="25.7" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="115.86" y="303.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.generateMHInlineCopy (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="261" width="25.7" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="758.71" y="271.5" >j..</text>
+</g>
+<g >
+<title>java/util/regex/Pattern.range (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="421" width="25.7" height="15.0" fill="rgb(55,204,55)" rx="2" ry="2" />
+<text  x="681.57" y="431.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="373" width="25.7" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="707.29" y="383.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="87.1" y="373" width="25.8" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="90.14" y="383.5" >j..</text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getGarbageCollectorMXBeans (3 Ð±Ð°Ð¹ÑÑ, 7.14%)</title><rect x="730.0" y="629" width="77.1" height="15.0" fill="rgb(72,220,72)" rx="2" ry="2" />
+<text  x="733.00" y="639.5" >java/lan..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers.basicInvoker (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="678.6" y="293" width="25.7" height="15.0" fill="rgb(100,246,100)" rx="2" ry="2" />
+<text  x="681.57" y="303.5" >j..</text>
+</g>
+<g >
+<title>java/util/Formatter.getDecimalFormatSymbols (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="469" width="25.7" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="707.29" y="479.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="87.1" y="533" width="51.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="90.14" y="543.5" >java/..</text>
+</g>
+<g >
+<title>java/lang/invoke/DelegatingMethodHandle$Holder.delegate (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="309" width="25.7" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="758.71" y="319.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitStaticInvoke (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="112.9" y="197" width="25.7" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="115.86" y="207.5" >j..</text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (2 Ð±Ð°Ð¹ÑÑ, 4.76%)</title><rect x="10.0" y="517" width="51.4" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="13.00" y="527.5" >java/..</text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="704.3" y="517" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="707.29" y="527.5" >j..</text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="755.7" y="357" width="25.7" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="758.71" y="367.5" >j..</text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Worker.&lt;init&gt; (1 Ð±Ð°Ð¹ÑÑ, 2.38%)</title><rect x="1038.6" y="613" width="25.7" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="1041.57" y="623.5" >o..</text>
+</g>
+</g>
+</svg>

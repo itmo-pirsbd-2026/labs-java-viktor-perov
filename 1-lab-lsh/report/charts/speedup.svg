@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Ускорение оптимизированной версии</title><desc>Во сколько раз оптимизированный индекс быстрее базового.</desc>
+<rect width="760" height="300" fill="#fcfcfb"/>
+<text x="20.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Ускорение оптимизированной версии</text>
+<text x="20.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">отношение «базовая / оптимизированная», больше — лучше</text>
+<line x1="210.0" y1="62.0" x2="210.0" y2="266.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="210.0" y="284.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">0</text>
+<line x1="329.0" y1="62.0" x2="329.0" y2="266.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="329.0" y="284.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">×50</text>
+<line x1="448.0" y1="62.0" x2="448.0" y2="266.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="448.0" y="284.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">×100</text>
+<line x1="567.0" y1="62.0" x2="567.0" y2="266.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="567.0" y="284.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">×150</text>
+<line x1="686.0" y1="62.0" x2="686.0" y2="266.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="686.0" y="284.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">×200</text>
+<text x="196.0" y="103.3" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">Построение индекса</text>
+<path d="M210.0,86.3 L212.4,86.3 Q216.4,86.3 216.4,90.3 L216.4,108.3 Q216.4,112.3 212.4,112.3 L210.0,112.3 Z" fill="#2a78d6"/>
+<text x="226.4" y="103.3" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">×2.7</text>
+<text x="196.0" y="170.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">Поиск, 1 поток</text>
+<path d="M210.0,153.0 L498.8,153.0 Q502.8,153.0 502.8,157.0 L502.8,175.0 Q502.8,179.0 498.8,179.0 L210.0,179.0 Z" fill="#2a78d6"/>
+<text x="512.8" y="170.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">×123</text>
+<text x="196.0" y="236.7" font-size="12" fill="#52514e" text-anchor="end" font-weight="400">Поиск, 4 потока</text>
+<path d="M210.0,219.7 L533.9,219.7 Q537.9,219.7 537.9,223.7 L537.9,241.7 Q537.9,245.7 533.9,245.7 L210.0,245.7 Z" fill="#2a78d6"/>
+<text x="547.9" y="236.7" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">×138</text>
+</svg>

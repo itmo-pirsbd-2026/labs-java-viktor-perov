@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Аллокации на один запрос (k=12, 50 000 векторов)</title><desc>Нормализованный объём аллокаций на операцию поиска.</desc>
+<rect width="760" height="420" fill="#fcfcfb"/>
+<text x="72.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Аллокации на один запрос (k=12, 50 000 векторов)</text>
+<circle cx="526.0" cy="24.0" r="4" fill="#2a78d6"/>
+<text x="535.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">baseline</text>
+<circle cx="604.0" cy="24.0" r="4" fill="#eb6834"/>
+<text x="613.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">optimized</text>
+<line x1="72.0" y1="358.0" x2="732.0" y2="358.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="362.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="285.0" x2="732.0" y2="285.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="289.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">2.5</text>
+<line x1="72.0" y1="212.0" x2="732.0" y2="212.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="216.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">5</text>
+<line x1="72.0" y1="139.0" x2="732.0" y2="139.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="143.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">7.5</text>
+<line x1="72.0" y1="66.0" x2="732.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<path d="M355.0,358.0 L355.0,117.0 Q355.0,113.0 359.0,113.0 L397.0,113.0 Q401.0,113.0 401.0,117.0 L401.0,358.0 Z" fill="#2a78d6"/>
+<text x="378.0" y="107.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">8.4</text>
+<path d="M403.0,358.0 L403.0,358.0 Q403.0,358.0 403.0,358.0 L449.0,358.0 Q449.0,358.0 449.0,358.0 L449.0,358.0 Z" fill="#eb6834"/>
+<text x="426.0" y="352.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">0.0</text>
+<text x="402.0" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">findDuplicates</text>
+<text x="402.0" y="402.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">КБ на запрос (меньше — лучше)</text>
+</svg>
