@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>JMH SampleTime: пара offer + poll в одном потоке</title><desc>Батч 1024 пары, перцентили пересчитаны JMH на одну пару.</desc>
+<rect width="780" height="430" fill="#fcfcfb"/>
+<text x="78.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">JMH SampleTime: пара offer + poll в одном потоке</text>
+<text x="78.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Батч 1024 пары, перцентили пересчитаны JMH на одну пару.</text>
+<circle cx="434.0" cy="24.0" r="4" fill="#2a78d6"/>
+<text x="443.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">locked</text>
+<circle cx="498.0" cy="24.0" r="4" fill="#eb6834"/>
+<text x="507.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">linked</text>
+<circle cx="562.0" cy="24.0" r="4" fill="#1b9e77"/>
+<text x="571.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">ring</text>
+<line x1="78.0" y1="368.0" x2="750.0" y2="368.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="372.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="78.0" y1="292.5" x2="750.0" y2="292.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="296.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">2.5</text>
+<line x1="78.0" y1="217.0" x2="750.0" y2="217.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="221.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">5</text>
+<line x1="78.0" y1="141.5" x2="750.0" y2="141.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="145.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">7.5</text>
+<line x1="78.0" y1="66.0" x2="750.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<path d="M183.0,368.0 L183.0,160.6 Q183.0,156.6 187.0,156.6 L219.0,156.6 Q223.0,156.6 223.0,160.6 L223.0,368.0 Z" fill="#2a78d6"/>
+<text x="203.0" y="150.6" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">7.0</text>
+<path d="M226.0,368.0 L226.0,190.8 Q226.0,186.8 230.0,186.8 L262.0,186.8 Q266.0,186.8 266.0,190.8 L266.0,368.0 Z" fill="#eb6834"/>
+<text x="246.0" y="180.8" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">6.0</text>
+<path d="M269.0,368.0 L269.0,160.6 Q269.0,156.6 273.0,156.6 L305.0,156.6 Q309.0,156.6 309.0,160.6 L309.0,368.0 Z" fill="#1b9e77"/>
+<text x="289.0" y="150.6" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">7.0</text>
+<text x="246.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">p50</text>
+<path d="M519.0,368.0 L519.0,100.2 Q519.0,96.2 523.0,96.2 L555.0,96.2 Q559.0,96.2 559.0,100.2 L559.0,368.0 Z" fill="#2a78d6"/>
+<text x="539.0" y="90.2" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">9.0</text>
+<path d="M562.0,368.0 L562.0,160.6 Q562.0,156.6 566.0,156.6 L598.0,156.6 Q602.0,156.6 602.0,160.6 L602.0,368.0 Z" fill="#eb6834"/>
+<text x="582.0" y="150.6" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">7.0</text>
+<path d="M605.0,368.0 L605.0,130.4 Q605.0,126.4 609.0,126.4 L641.0,126.4 Q645.0,126.4 645.0,130.4 L645.0,368.0 Z" fill="#1b9e77"/>
+<text x="625.0" y="120.4" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">8.0</text>
+<text x="582.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">p99</text>
+<text x="414.0" y="412.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">нс на пару (меньше — лучше)</text>
+</svg>

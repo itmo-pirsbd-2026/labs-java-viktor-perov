@@ -1,0 +1,82 @@
+### locked-4p4c: LOCKED, p4c4
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+QueueThroughputBenchmark.p4c4                 2097152  LOCKED      65536  thrpt       108652694,598          ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4     2097152  LOCKED      65536  thrpt        41216870,979          ops/s
+QueueThroughputBenchmark.p4c4:producer4x4     2097152  LOCKED      65536  thrpt        67435823,619          ops/s
+LOCKED, p4c4: 110 сэмплов, вариантов стека: 6
+     101   91.8%  jdk.internal.misc.Unsafe.getAndBitwiseAndInt
+       3    2.7%  java.util.ArrayDeque.grow
+       2    1.8%  java.util.concurrent.locks.LockSupport.unpark
+       2    1.8%  java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+       2    1.8%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+### linked-4p4c: LINKED, p4c4
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+QueueThroughputBenchmark.p4c4                 2097152  LINKED      65536  thrpt       15463032,122          ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4     2097152  LINKED      65536  thrpt        7339760,420          ops/s
+QueueThroughputBenchmark.p4c4:producer4x4     2097152  LINKED      65536  thrpt        8123271,702          ops/s
+LINKED, p4c4: 1619 сэмплов, вариантов стека: 7
+     802   49.5%  org.lab.queue.LinkedQueue.offer
+     680   42.0%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+     130    8.0%  org.lab.queue.LinkedQueue.poll
+       5    0.3%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+       1    0.1%  java.lang.Class.cast
+### ring-4p4c: RING, p4c4
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+QueueThroughputBenchmark.p4c4                 2097152    RING      65536  thrpt       16830159,902          ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4     2097152    RING      65536  thrpt        8273861,861          ops/s
+QueueThroughputBenchmark.p4c4:producer4x4     2097152    RING      65536  thrpt        8556298,041          ops/s
+RING, p4c4: 1725 сэмплов, вариантов стека: 4
+     855   49.6%  org.lab.queue.RingQueue.offer
+     839   48.6%  org.lab.queue.RingQueue.poll
+      25    1.4%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+       6    0.3%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+### locked-1p1c: LOCKED, p1c1
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+QueueThroughputBenchmark.p1c1                 2097152  LOCKED      65536  thrpt       22662124,347          ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1     2097152  LOCKED      65536  thrpt       10160313,052          ops/s
+QueueThroughputBenchmark.p1c1:producer1x1     2097152  LOCKED      65536  thrpt       12501811,294          ops/s
+LOCKED, p1c1: 240 сэмплов, вариантов стека: 10
+     203   84.6%  java.util.ArrayDeque.addLast
+      20    8.3%  java.util.concurrent.locks.AbstractQueuedSynchronizer.signalNext
+       8    3.3%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+       3    1.2%  java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+       2    0.8%  java.util.concurrent.locks.LockSupport.park
+### linked-1p1c: LINKED, p1c1
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+QueueThroughputBenchmark.p1c1                 2097152  LINKED      65536  thrpt       297947451,921          ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1     2097152  LINKED      65536  thrpt       148973787,689          ops/s
+QueueThroughputBenchmark.p1c1:producer1x1     2097152  LINKED      65536  thrpt       148973664,233          ops/s
+LINKED, p1c1: 675 сэмплов, вариантов стека: 4
+     331   49.0%  org.lab.queue.LinkedQueue.poll
+     258   38.2%  org.lab.queue.LinkedQueue.offer
+      70   10.4%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+      16    2.4%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub
+### ring-1p1c: RING, p1c1
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+QueueThroughputBenchmark.p1c1                 2097152    RING      65536  thrpt       377484434,569          ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1     2097152    RING      65536  thrpt       188745419,440          ops/s
+QueueThroughputBenchmark.p1c1:producer1x1     2097152    RING      65536  thrpt       188739015,129          ops/s
+RING, p1c1: 694 сэмплов, вариантов стека: 6
+     292   42.1%  org.lab.queue.RingQueue.offer
+     268   38.6%  org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll
+      54    7.8%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+      48    6.9%  org.lab.queue.RingQueue.poll
+      31    4.5%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub

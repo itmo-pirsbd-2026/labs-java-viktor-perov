@@ -1,0 +1,8 @@
+# всего сэмплов: 1619
+# листовые сэмплы: сколько раз кадр оказался листом стека
+   802   49.5%  org.lab.queue.LinkedQueue.offer
+   680   42.0%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+   130    8.0%  org.lab.queue.LinkedQueue.poll
+     5    0.3%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+     1    0.1%  java.lang.Class.cast
+     1    0.1%  org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll

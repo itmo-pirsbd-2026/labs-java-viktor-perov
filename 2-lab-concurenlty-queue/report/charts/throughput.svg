@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Пропускная способность JMH: группы производителей и потребителей</title><desc>Суммарные успешные offer + poll; очередь предзаполнена 65 536 элементами.</desc>
+<rect width="780" height="430" fill="#fcfcfb"/>
+<text x="78.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Пропускная способность JMH: группы производителей и потребителей</text>
+<text x="78.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Суммарные успешные offer + poll; очередь предзаполнена 65 536 элементами.</text>
+<circle cx="434.0" cy="24.0" r="4" fill="#2a78d6"/>
+<text x="443.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">locked</text>
+<circle cx="498.0" cy="24.0" r="4" fill="#eb6834"/>
+<text x="507.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">linked</text>
+<circle cx="562.0" cy="24.0" r="4" fill="#1b9e77"/>
+<text x="571.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">ring</text>
+<line x1="78.0" y1="368.0" x2="750.0" y2="368.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="372.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="78.0" y1="267.3" x2="750.0" y2="267.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="271.3" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">200</text>
+<line x1="78.0" y1="166.7" x2="750.0" y2="166.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="170.7" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">400</text>
+<line x1="78.0" y1="66.0" x2="750.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">600</text>
+<path d="M127.0,368.0 L127.0,364.9 Q127.0,360.9 131.0,360.9 L163.0,360.9 Q167.0,360.9 167.0,364.9 L167.0,368.0 Z" fill="#2a78d6"/>
+<text x="147.0" y="354.9" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">14.1</text>
+<path d="M170.0,368.0 L170.0,173.7 Q170.0,169.7 174.0,169.7 L206.0,169.7 Q210.0,169.7 210.0,173.7 L210.0,368.0 Z" fill="#eb6834"/>
+<text x="190.0" y="163.7" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">394</text>
+<path d="M213.0,368.0 L213.0,186.5 Q213.0,182.5 217.0,182.5 L249.0,182.5 Q253.0,182.5 253.0,186.5 L253.0,368.0 Z" fill="#1b9e77"/>
+<text x="233.0" y="176.5" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">368</text>
+<text x="190.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">1P1C</text>
+<path d="M351.0,368.0 L351.0,315.3 Q351.0,311.3 355.0,311.3 L387.0,311.3 Q391.0,311.3 391.0,315.3 L391.0,368.0 Z" fill="#2a78d6"/>
+<text x="371.0" y="305.3" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">113</text>
+<path d="M394.0,368.0 L394.0,364.9 Q394.0,360.9 398.0,360.9 L430.0,360.9 Q434.0,360.9 434.0,364.9 L434.0,368.0 Z" fill="#eb6834"/>
+<text x="414.0" y="354.9" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">14.1</text>
+<path d="M437.0,368.0 L437.0,363.9 Q437.0,359.9 441.0,359.9 L473.0,359.9 Q477.0,359.9 477.0,363.9 L477.0,368.0 Z" fill="#1b9e77"/>
+<text x="457.0" y="353.9" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">16.1</text>
+<text x="414.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">4P4C</text>
+<path d="M575.0,368.0 L575.0,320.6 Q575.0,316.6 579.0,316.6 L611.0,316.6 Q615.0,316.6 615.0,320.6 L615.0,368.0 Z" fill="#2a78d6"/>
+<text x="595.0" y="310.6" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">102</text>
+<path d="M618.0,368.0 L618.0,365.1 Q618.0,361.1 622.0,361.1 L654.0,361.1 Q658.0,361.1 658.0,365.1 L658.0,368.0 Z" fill="#eb6834"/>
+<text x="638.0" y="355.1" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">13.8</text>
+<path d="M661.0,368.0 L661.0,364.8 Q661.0,360.8 665.0,360.8 L697.0,360.8 Q701.0,360.8 701.0,364.8 L701.0,368.0 Z" fill="#1b9e77"/>
+<text x="681.0" y="354.8" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">14.3</text>
+<text x="638.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">8P8C</text>
+<text x="414.0" y="412.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">млн операций в секунду (больше — лучше)</text>
+</svg>

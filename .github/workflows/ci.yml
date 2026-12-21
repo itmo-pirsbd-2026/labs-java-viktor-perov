@@ -1,0 +1,63 @@
+name: CI 2-lab
+
+on:
+  push:
+    branches: [main, 2-lab-concurently-queue]
+    paths:
+      - '2-lab-concurenlty-queue/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '2-lab-concurenlty-queue/**'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-2-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 2-lab-concurenlty-queue
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+          cache-provider: basic
+
+      # Собираем main, прогоняем 25 тестов и компилируем JMH-бенчмарки.
+      # Сами JMH-замеры в CI не запускаем: они зависят от железа.
+      - name: Build, test and compile JMH benchmarks
+        run: gradle --no-daemon clean build jmhJar --stacktrace
+
+      - name: Upload jars
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2-lab-jars
+          path: 2-lab-concurenlty-queue/build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-2-lab
+          path: 2-lab-concurenlty-queue/build/reports/tests/test
+          if-no-files-found: ignore
