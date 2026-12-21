@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="246" viewBox="0 0 1240 246" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Флеймграф I/O: оптимизированная сортировка</title><desc>256 МБ; ширина — байты файлового I/O, стек на каждый мегабайт.</desc>
+<rect width="1240" height="246" fill="#fcfcfb"/>
+<text x="12" y="28" font-size="16" font-weight="600" fill="#0b0b0b">Флеймграф I/O: оптимизированная сортировка</text>
+<text x="12" y="47" font-size="11" fill="#8a8984">256 МБ; ширина — байты файлового I/O, стек на каждый мегабайт.</text>
+<text x="1228" y="28" font-size="11" fill="#52514e" text-anchor="end">976 МБ I/O, 5 стеков</text>
+<rect x="12.00" y="186" width="1216.00" height="15" fill="hsl(11,66%,73%)"><title>org.lab.extmem.bench.FlameProbe.main — 976.3 МБ (100.0%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">FlameProbe.main</text>
+<rect x="12.00" y="170" width="1216.00" height="15" fill="hsl(25,71%,72%)"><title>org.lab.extmem.ExternalMergeSorter.sort — 976.3 МБ (100.0%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">ExternalMergeSorter.sort</text>
+<rect x="12.00" y="154" width="607.82" height="15" fill="hsl(32,79%,74%)"><title>org.lab.extmem.ExternalMergeSorter.generateRuns — 488.0 МБ (50.0%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">ExternalMergeSorter.generateRuns</text>
+<rect x="12.00" y="138" width="607.82" height="15" fill="hsl(24,75%,73%)"><title>org.lab.extmem.ExternalMergeSorter.generateSortedRuns — 488.0 МБ (50.0%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">ExternalMergeSorter.generateSortedRuns</text>
+<rect x="12.00" y="122" width="303.91" height="15" fill="hsl(15,82%,63%)"><title>org.lab.extmem.ExternalMergeSorter.writeSingleRun — 244.0 МБ (25.0%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">ExternalMergeSorter.writeSingleRun</text>
+<rect x="12.00" y="106" width="303.91" height="15" fill="hsl(42,80%,70%)"><title>org.lab.extmem.ExternalMergeSorter.writeRun — 244.0 МБ (25.0%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">ExternalMergeSorter.writeRun</text>
+<rect x="12.00" y="90" width="8.72" height="15" fill="hsl(33,72%,69%)"><title>org.lab.extmem.RecordWriter.close — 7.0 МБ (0.7%)</title></rect>
+<rect x="12.00" y="74" width="8.72" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 7.0 МБ (0.7%)</title></rect>
+<rect x="12.00" y="90" width="295.19" height="15" fill="hsl(18,71%,65%)"><title>org.lab.extmem.RecordWriter.write — 237.0 МБ (24.3%)</title></rect>
+<text x="15.00" y="102" font-size="9.5" fill="#241a12">RecordWriter.write</text>
+<rect x="12.00" y="74" width="295.19" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 237.0 МБ (24.3%)</title></rect>
+<text x="15.00" y="86" font-size="9.5" fill="#241a12">RecordWriter.flush</text>
+<rect x="12.00" y="122" width="303.91" height="15" fill="hsl(19,68%,74%)"><title>org.lab.extmem.RecordReader.advance — 244.0 МБ (25.0%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">RecordReader.advance</text>
+<rect x="12.00" y="106" width="303.91" height="15" fill="hsl(12,74%,75%)"><title>org.lab.extmem.RecordReader.refill — 244.0 МБ (25.0%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">RecordReader.refill</text>
+<rect x="12.00" y="154" width="608.18" height="15" fill="hsl(48,68%,68%)"><title>org.lab.extmem.ExternalMergeSorter.mergeRuns — 488.3 МБ (50.0%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">ExternalMergeSorter.mergeRuns</text>
+<rect x="12.00" y="138" width="608.18" height="15" fill="hsl(25,70%,74%)"><title>org.lab.extmem.ExternalMergeSorter.mergeGroup — 488.3 МБ (50.0%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">ExternalMergeSorter.mergeGroup</text>
+<rect x="12.00" y="122" width="304.09" height="15" fill="hsl(25,66%,67%)"><title>org.lab.extmem.ExternalMergeSorter$RunCursor.advance — 244.1 МБ (25.0%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">ExternalMergeSorter$RunCursor.advance</text>
+<rect x="12.00" y="106" width="304.09" height="15" fill="hsl(19,68%,74%)"><title>org.lab.extmem.RecordReader.advance — 244.1 МБ (25.0%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">RecordReader.advance</text>
+<rect x="12.00" y="90" width="304.09" height="15" fill="hsl(12,74%,75%)"><title>org.lab.extmem.RecordReader.refill — 244.1 МБ (25.0%)</title></rect>
+<text x="15.00" y="102" font-size="9.5" fill="#241a12">RecordReader.refill</text>
+<rect x="12.00" y="122" width="304.09" height="15" fill="hsl(18,71%,65%)"><title>org.lab.extmem.RecordWriter.write — 244.1 МБ (25.0%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">RecordWriter.write</text>
+<rect x="12.00" y="106" width="304.09" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 244.1 МБ (25.0%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">RecordWriter.flush</text>
+<text x="12" y="237" font-size="10" fill="#8a8984">IoProfiler: стек снимается каждые 1 МБ чтения/записи; ширина — байты файлового I/O.</text>
+</svg>

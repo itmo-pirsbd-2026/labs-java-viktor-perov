@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Время внешней сортировки 64 МБ</title><desc>4 млн записей по 16 байт; медиана трёх прогонов после прогрева.</desc>
+<rect width="820" height="440" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Время внешней сортировки 64 МБ</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">4 млн записей по 16 байт; медиана трёх прогонов после прогрева.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">время</text>
+<line x1="82.0" y1="376.0" x2="790.0" y2="376.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="380.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="82.0" y1="300.5" x2="790.0" y2="300.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="304.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">250</text>
+<line x1="82.0" y1="225.0" x2="790.0" y2="225.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="229.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">500</text>
+<line x1="82.0" y1="149.5" x2="790.0" y2="149.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="153.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">750</text>
+<line x1="82.0" y1="74.0" x2="790.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="78.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1 000</text>
+<path d="M109.6,376.0 L109.6,143.2 Q109.6,139.2 113.6,139.2 L151.6,139.2 Q155.6,139.2 155.6,143.2 L155.6,376.0 Z" fill="#1b9e77"/>
+<text x="132.6" y="132.2" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">784</text>
+<text x="132.6" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">naive</text>
+<path d="M210.7,376.0 L210.7,256.1 Q210.7,252.1 214.7,252.1 L252.7,252.1 Q256.7,252.1 256.7,256.1 L256.7,376.0 Z" fill="#1b9e77"/>
+<text x="233.7" y="245.1" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">410</text>
+<text x="233.7" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=2</text>
+<path d="M311.9,376.0 L311.9,276.3 Q311.9,272.3 315.9,272.3 L353.9,272.3 Q357.9,272.3 357.9,276.3 L357.9,376.0 Z" fill="#1b9e77"/>
+<text x="334.9" y="265.3" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">343</text>
+<text x="334.9" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=64</text>
+<path d="M413.0,376.0 L413.0,257.9 Q413.0,253.9 417.0,253.9 L455.0,253.9 Q459.0,253.9 459.0,257.9 L459.0,376.0 Z" fill="#1b9e77"/>
+<text x="436.0" y="246.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">404</text>
+<text x="436.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=16, 1 МБ</text>
+<path d="M514.1,376.0 L514.1,264.5 Q514.1,260.5 518.1,260.5 L556.1,260.5 Q560.1,260.5 560.1,264.5 L560.1,376.0 Z" fill="#1b9e77"/>
+<text x="537.1" y="253.5" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">382</text>
+<text x="537.1" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=64, 1 МБ</text>
+<path d="M615.3,376.0 L615.3,189.3 Q615.3,185.3 619.3,185.3 L657.3,185.3 Q661.3,185.3 661.3,189.3 L661.3,376.0 Z" fill="#1b9e77"/>
+<text x="638.3" y="178.3" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">631</text>
+<text x="638.3" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">selection 8 МБ</text>
+<path d="M716.4,376.0 L716.4,182.0 Q716.4,178.0 720.4,178.0 L758.4,178.0 Q762.4,178.0 762.4,182.0 L762.4,376.0 Z" fill="#1b9e77"/>
+<text x="739.4" y="171.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">656</text>
+<text x="739.4" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">selection 12 МБ</text>
+<text x="436.0" y="422.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">мс (меньше — лучше)</text>
+</svg>

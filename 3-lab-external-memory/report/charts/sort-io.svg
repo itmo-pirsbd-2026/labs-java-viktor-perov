@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Сколько байт прошло через файлы</title><desc>Сумма чтения и записи, включая временные серии; по данным 64 и 256 МБ.</desc>
+<rect width="820" height="440" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Сколько байт прошло через файлы</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Сумма чтения и записи, включая временные серии; по данным 64 и 256 МБ.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#eb6834"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">naive</text>
+<circle cx="144.0" cy="64.0" r="4" fill="#2a78d6"/>
+<text x="153.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">k=2</text>
+<circle cx="189.2" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="198.2" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">k=64</text>
+<line x1="82.0" y1="376.0" x2="790.0" y2="376.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="380.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="82.0" y1="275.3" x2="790.0" y2="275.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="279.3" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1 000</text>
+<line x1="82.0" y1="174.7" x2="790.0" y2="174.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="178.7" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">2 000</text>
+<line x1="82.0" y1="74.0" x2="790.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="78.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">3 000</text>
+<path d="M187.0,376.0 L187.0,330.9 Q187.0,326.9 191.0,326.9 L229.0,326.9 Q233.0,326.9 233.0,330.9 L233.0,376.0 Z" fill="#eb6834"/>
+<text x="210.0" y="319.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">488</text>
+<path d="M236.0,376.0 L236.0,330.9 Q236.0,326.9 240.0,326.9 L278.0,326.9 Q282.0,326.9 282.0,330.9 L282.0,376.0 Z" fill="#2a78d6"/>
+<text x="259.0" y="319.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">488</text>
+<path d="M285.0,376.0 L285.0,355.4 Q285.0,351.4 289.0,351.4 L327.0,351.4 Q331.0,351.4 331.0,355.4 L331.0,376.0 Z" fill="#1b9e77"/>
+<text x="308.0" y="344.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">244</text>
+<text x="259.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">64 МБ</text>
+<path d="M541.0,376.0 L541.0,183.4 Q541.0,179.4 545.0,179.4 L583.0,179.4 Q587.0,179.4 587.0,183.4 L587.0,376.0 Z" fill="#eb6834"/>
+<text x="564.0" y="172.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1953</text>
+<path d="M590.0,376.0 L590.0,183.4 Q590.0,179.4 594.0,179.4 L632.0,179.4 Q636.0,179.4 636.0,183.4 L636.0,376.0 Z" fill="#2a78d6"/>
+<text x="613.0" y="172.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1953</text>
+<path d="M639.0,376.0 L639.0,281.7 Q639.0,277.7 643.0,277.7 L681.0,277.7 Q685.0,277.7 685.0,281.7 L685.0,376.0 Z" fill="#1b9e77"/>
+<text x="662.0" y="270.7" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">977</text>
+<text x="613.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">256 МБ</text>
+<text x="436.0" y="422.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">МБ (меньше — лучше)</text>
+</svg>

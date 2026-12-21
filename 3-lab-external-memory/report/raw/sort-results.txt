@@ -1,0 +1,148 @@
+### environment
+Mon Dec 21 22:09:56 MSK 2026
+Darwin mbp-vikperov-BANK-DQFHP4D64F 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:41:41 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T6050 arm64
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+jar: /Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/build/libs/3-lab-external-memory-1.0-SNAPSHOT.jar
+
+### sort impl=naive input=random-4m.bin memory=8m fanin=64 strategy=sort
+BENCH impl=naive strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=naive strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=8 passes=3 elapsed_ms=807.50 mb_per_s=75.6 read_mb=244.1 write_mb=244.1 io_reads=31252 io_writes=31252 temp_peak_mb=93.0
+RESULT impl=naive strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=4000000 runs=8 passes=3 elapsed_ms=807.80 mb_per_s=75.6 read_mb=244.1 write_mb=244.1 io_reads=31252 io_writes=31252 temp_peak_mb=93.0
+RESULT impl=naive strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=4000000 runs=8 passes=3 elapsed_ms=770.11 mb_per_s=79.3 read_mb=244.1 write_mb=244.1 io_reads=31252 io_writes=31252 temp_peak_mb=93.0
+RESULT impl=naive strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=4000000 runs=8 passes=3 elapsed_ms=784.24 mb_per_s=77.8 read_mb=244.1 write_mb=244.1 io_reads=31252 io_writes=31252 temp_peak_mb=93.0
+VERIFY impl=naive ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=8m fanin=2 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=2 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=2 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=8 passes=3 elapsed_ms=452.39 mb_per_s=134.9 read_mb=244.1 write_mb=244.1 io_reads=248 io_writes=248 temp_peak_mb=93.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=2 io_kb=1024 phase=measured repeat=1 records=4000000 runs=8 passes=3 elapsed_ms=522.49 mb_per_s=116.8 read_mb=244.1 write_mb=244.1 io_reads=248 io_writes=248 temp_peak_mb=93.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=2 io_kb=1024 phase=measured repeat=2 records=4000000 runs=8 passes=3 elapsed_ms=410.20 mb_per_s=148.8 read_mb=244.1 write_mb=244.1 io_reads=248 io_writes=248 temp_peak_mb=93.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=2 io_kb=1024 phase=measured repeat=3 records=4000000 runs=8 passes=3 elapsed_ms=405.11 mb_per_s=150.7 read_mb=244.1 write_mb=244.1 io_reads=248 io_writes=248 temp_peak_mb=93.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=8m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=8 passes=1 elapsed_ms=373.76 mb_per_s=163.3 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=4000000 runs=8 passes=1 elapsed_ms=455.41 mb_per_s=134.0 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=4000000 runs=8 passes=1 elapsed_ms=333.63 mb_per_s=182.9 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=4000000 runs=8 passes=1 elapsed_ms=333.06 mb_per_s=183.3 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=8m fanin=64 strategy=selection
+BENCH impl=optimized strategy=replacement_selection memory_mb=8.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=replacement_selection memory_mb=8.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=7 passes=1 elapsed_ms=677.18 mb_per_s=90.1 read_mb=122.1 write_mb=122.1 io_reads=126 io_writes=126 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=4000000 runs=7 passes=1 elapsed_ms=658.30 mb_per_s=92.7 read_mb=122.1 write_mb=122.1 io_reads=126 io_writes=126 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=4000000 runs=7 passes=1 elapsed_ms=629.95 mb_per_s=96.9 read_mb=122.1 write_mb=122.1 io_reads=126 io_writes=126 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=4000000 runs=7 passes=1 elapsed_ms=631.45 mb_per_s=96.7 read_mb=122.1 write_mb=122.1 io_reads=126 io_writes=126 temp_peak_mb=61.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=12m fanin=64 strategy=selection
+BENCH impl=optimized strategy=replacement_selection memory_mb=12.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=replacement_selection memory_mb=12.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=5 passes=1 elapsed_ms=728.51 mb_per_s=83.8 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=12.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=4000000 runs=5 passes=1 elapsed_ms=698.31 mb_per_s=87.4 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=12.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=4000000 runs=5 passes=1 elapsed_ms=655.59 mb_per_s=93.1 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=replacement_selection memory_mb=12.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=4000000 runs=5 passes=1 elapsed_ms=641.28 mb_per_s=95.2 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=1m fanin=16 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=16 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=16 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=62 passes=2 elapsed_ms=451.66 mb_per_s=135.1 read_mb=183.1 write_mb=183.1 io_reads=186 io_writes=186 temp_peak_mb=77.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=16 io_kb=1024 phase=measured repeat=1 records=4000000 runs=62 passes=2 elapsed_ms=398.65 mb_per_s=153.1 read_mb=183.1 write_mb=183.1 io_reads=186 io_writes=186 temp_peak_mb=77.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=16 io_kb=1024 phase=measured repeat=2 records=4000000 runs=62 passes=2 elapsed_ms=404.36 mb_per_s=150.9 read_mb=183.1 write_mb=183.1 io_reads=186 io_writes=186 temp_peak_mb=77.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=16 io_kb=1024 phase=measured repeat=3 records=4000000 runs=62 passes=2 elapsed_ms=405.83 mb_per_s=150.4 read_mb=183.1 write_mb=183.1 io_reads=186 io_writes=186 temp_peak_mb=77.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=random-4m.bin memory=1m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=4000000 runs=62 passes=1 elapsed_ms=424.52 mb_per_s=143.8 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=4000000 runs=62 passes=1 elapsed_ms=382.39 mb_per_s=159.6 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=4000000 runs=62 passes=1 elapsed_ms=383.43 mb_per_s=159.2 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+RESULT impl=optimized strategy=in_memory_sort memory_mb=1.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=4000000 runs=62 passes=1 elapsed_ms=378.48 mb_per_s=161.3 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=naive input=random-16m.bin memory=32m fanin=64 strategy=sort
+BENCH impl=naive strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=naive strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=8 passes=3 elapsed_ms=3512.78 mb_per_s=69.5 read_mb=976.6 write_mb=976.6 io_reads=125000 io_writes=125000 temp_peak_mb=372.1
+RESULT impl=naive strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=16000000 runs=8 passes=3 elapsed_ms=3402.74 mb_per_s=71.7 read_mb=976.6 write_mb=976.6 io_reads=125000 io_writes=125000 temp_peak_mb=372.1
+RESULT impl=naive strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=16000000 runs=8 passes=3 elapsed_ms=3025.94 mb_per_s=80.7 read_mb=976.6 write_mb=976.6 io_reads=125000 io_writes=125000 temp_peak_mb=372.1
+RESULT impl=naive strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=16000000 runs=8 passes=3 elapsed_ms=3008.30 mb_per_s=81.2 read_mb=976.6 write_mb=976.6 io_reads=125000 io_writes=125000 temp_peak_mb=372.1
+VERIFY impl=naive ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=32m fanin=2 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=2 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=2 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=8 passes=3 elapsed_ms=2022.54 mb_per_s=120.7 read_mb=976.6 write_mb=976.6 io_reads=980 io_writes=980 temp_peak_mb=372.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=2 io_kb=1024 phase=measured repeat=1 records=16000000 runs=8 passes=3 elapsed_ms=2008.18 mb_per_s=121.6 read_mb=976.6 write_mb=976.6 io_reads=980 io_writes=980 temp_peak_mb=372.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=2 io_kb=1024 phase=measured repeat=2 records=16000000 runs=8 passes=3 elapsed_ms=1861.36 mb_per_s=131.2 read_mb=976.6 write_mb=976.6 io_reads=980 io_writes=980 temp_peak_mb=372.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=2 io_kb=1024 phase=measured repeat=3 records=16000000 runs=8 passes=3 elapsed_ms=1870.28 mb_per_s=130.5 read_mb=976.6 write_mb=976.6 io_reads=980 io_writes=980 temp_peak_mb=372.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=32m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=8 passes=1 elapsed_ms=1740.95 mb_per_s=140.2 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=16000000 runs=8 passes=1 elapsed_ms=1752.22 mb_per_s=139.3 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=16000000 runs=8 passes=1 elapsed_ms=1585.27 mb_per_s=154.0 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=16000000 runs=8 passes=1 elapsed_ms=1585.63 mb_per_s=154.0 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=32m fanin=64 strategy=selection
+BENCH impl=optimized strategy=replacement_selection memory_mb=32.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=replacement_selection memory_mb=32.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=7 passes=1 elapsed_ms=3426.92 mb_per_s=71.2 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=16000000 runs=7 passes=1 elapsed_ms=3358.88 mb_per_s=72.7 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=16000000 runs=7 passes=1 elapsed_ms=3486.30 mb_per_s=70.0 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=16000000 runs=7 passes=1 elapsed_ms=3499.94 mb_per_s=69.8 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=48m fanin=64 strategy=selection
+BENCH impl=optimized strategy=replacement_selection memory_mb=48.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=replacement_selection memory_mb=48.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=5 passes=1 elapsed_ms=4149.12 mb_per_s=58.8 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=48.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=16000000 runs=5 passes=1 elapsed_ms=4045.84 mb_per_s=60.3 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=48.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=16000000 runs=5 passes=1 elapsed_ms=4477.06 mb_per_s=54.5 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+RESULT impl=optimized strategy=replacement_selection memory_mb=48.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=16000000 runs=5 passes=1 elapsed_ms=4658.27 mb_per_s=52.4 read_mb=488.3 write_mb=488.3 io_reads=492 io_writes=492 temp_peak_mb=244.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=8m fanin=8 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=8 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=8 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=31 passes=2 elapsed_ms=1621.36 mb_per_s=150.6 read_mb=732.4 write_mb=732.4 io_reads=735 io_writes=735 temp_peak_mb=308.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=8 io_kb=1024 phase=measured repeat=1 records=16000000 runs=31 passes=2 elapsed_ms=1580.09 mb_per_s=154.5 read_mb=732.4 write_mb=732.4 io_reads=735 io_writes=735 temp_peak_mb=308.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=8 io_kb=1024 phase=measured repeat=2 records=16000000 runs=31 passes=2 elapsed_ms=1596.98 mb_per_s=152.9 read_mb=732.4 write_mb=732.4 io_reads=735 io_writes=735 temp_peak_mb=308.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=8 io_kb=1024 phase=measured repeat=3 records=16000000 runs=31 passes=2 elapsed_ms=1600.04 mb_per_s=152.6 read_mb=732.4 write_mb=732.4 io_reads=735 io_writes=735 temp_peak_mb=308.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-16m.bin memory=8m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=16000000 runs=31 passes=1 elapsed_ms=1582.68 mb_per_s=154.3 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=16000000 runs=31 passes=1 elapsed_ms=1523.87 mb_per_s=160.2 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=16000000 runs=31 passes=1 elapsed_ms=1524.53 mb_per_s=160.1 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=16000000 runs=31 passes=1 elapsed_ms=1531.00 mb_per_s=159.5 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=random-64m.bin memory=64m fanin=2 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=2 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=2 io_kb=1024 phase=warmup repeat=0 records=64000000 runs=16 passes=4 elapsed_ms=9606.49 mb_per_s=101.7 read_mb=4882.8 write_mb=4882.8 io_reads=4885 io_writes=4885 temp_peak_mb=1488.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=2 io_kb=1024 phase=measured repeat=1 records=64000000 runs=16 passes=4 elapsed_ms=9448.39 mb_per_s=103.4 read_mb=4882.8 write_mb=4882.8 io_reads=4885 io_writes=4885 temp_peak_mb=1488.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=2 io_kb=1024 phase=measured repeat=2 records=64000000 runs=16 passes=4 elapsed_ms=8604.92 mb_per_s=113.5 read_mb=4882.8 write_mb=4882.8 io_reads=4885 io_writes=4885 temp_peak_mb=1488.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=2 io_kb=1024 phase=measured repeat=3 records=64000000 runs=16 passes=4 elapsed_ms=8856.38 mb_per_s=110.3 read_mb=4882.8 write_mb=4882.8 io_reads=4885 io_writes=4885 temp_peak_mb=1488.6
+VERIFY impl=optimized ok records=64000000
+### sort impl=optimized input=random-64m.bin memory=64m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=64000000 runs=16 passes=1 elapsed_ms=7715.48 mb_per_s=126.6 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=64000000 runs=16 passes=1 elapsed_ms=7917.03 mb_per_s=123.3 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=64000000 runs=16 passes=1 elapsed_ms=7157.20 mb_per_s=136.4 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=64000000 runs=16 passes=1 elapsed_ms=7144.18 mb_per_s=136.7 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+VERIFY impl=optimized ok records=64000000
+### sort impl=optimized input=random-64m.bin memory=64m fanin=64 strategy=selection
+BENCH impl=optimized strategy=replacement_selection memory_mb=64.0 fanin=64 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=optimized strategy=replacement_selection memory_mb=64.0 fanin=64 io_kb=1024 phase=warmup repeat=0 records=64000000 runs=13 passes=1 elapsed_ms=19536.18 mb_per_s=50.0 read_mb=1953.1 write_mb=1953.1 io_reads=1962 io_writes=1962 temp_peak_mb=976.6
+RESULT impl=optimized strategy=replacement_selection memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=1 records=64000000 runs=13 passes=1 elapsed_ms=20503.87 mb_per_s=47.6 read_mb=1953.1 write_mb=1953.1 io_reads=1962 io_writes=1962 temp_peak_mb=976.6
+RESULT impl=optimized strategy=replacement_selection memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=2 records=64000000 runs=13 passes=1 elapsed_ms=21834.66 mb_per_s=44.7 read_mb=1953.1 write_mb=1953.1 io_reads=1962 io_writes=1962 temp_peak_mb=976.6
+RESULT impl=optimized strategy=replacement_selection memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=3 records=64000000 runs=13 passes=1 elapsed_ms=21863.16 mb_per_s=44.7 read_mb=1953.1 write_mb=1953.1 io_reads=1962 io_writes=1962 temp_peak_mb=976.6
+VERIFY impl=optimized ok records=64000000
+### sort impl=optimized input=random-64m.bin memory=64m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=0 records=64000000 runs=16 passes=1 elapsed_ms=7798.75 mb_per_s=125.2 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+VERIFY impl=optimized ok records=64000000
+### sort impl=naive input=random-64m.bin memory=64m fanin=64 strategy=sort
+BENCH impl=naive strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=naive strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=0 records=64000000 runs=16 passes=4 elapsed_ms=16566.19 mb_per_s=58.9 read_mb=4882.8 write_mb=4882.8 io_reads=625000 io_writes=625000 temp_peak_mb=1488.6
+VERIFY impl=naive ok records=64000000
+### sort impl=optimized input=unique-4m.bin memory=8m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 input_mb=61.0 records=4000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=8.0 fanin=64 io_kb=1024 phase=measured repeat=0 records=4000000 runs=8 passes=1 elapsed_ms=353.11 mb_per_s=172.8 read_mb=122.1 write_mb=122.1 io_reads=124 io_writes=124 temp_peak_mb=61.0
+VERIFY impl=optimized ok records=4000000
+### sort impl=optimized input=unique-16m.bin memory=32m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 input_mb=244.1 records=16000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=32.0 fanin=64 io_kb=1024 phase=measured repeat=0 records=16000000 runs=8 passes=1 elapsed_ms=1330.61 mb_per_s=183.5 read_mb=488.3 write_mb=488.3 io_reads=490 io_writes=490 temp_peak_mb=244.1
+VERIFY impl=optimized ok records=16000000
+### sort impl=optimized input=unique-64m.bin memory=64m fanin=64 strategy=sort
+BENCH impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 input_mb=976.6 records=64000000
+RESULT impl=optimized strategy=in_memory_sort memory_mb=64.0 fanin=64 io_kb=1024 phase=measured repeat=0 records=64000000 runs=16 passes=1 elapsed_ms=7659.76 mb_per_s=127.5 read_mb=1953.1 write_mb=1953.1 io_reads=1954 io_writes=1954 temp_peak_mb=976.6
+VERIFY impl=optimized ok records=64000000

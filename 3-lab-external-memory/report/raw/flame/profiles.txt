@@ -1,0 +1,4 @@
+### profile naive random-16m.bin (io)
+RESULT impl=naive elapsed_ms=3541.3 io_mb=1953.1 io_stacks=5 folded=/Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/report/raw/flame/naive-io.folded
+### profile optimized random-16m.bin (io)
+RESULT impl=optimized elapsed_ms=1807.3 io_mb=976.6 io_stacks=5 folded=/Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/report/raw/flame/optimized-io.folded

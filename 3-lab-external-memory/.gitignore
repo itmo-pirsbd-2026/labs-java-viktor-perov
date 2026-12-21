@@ -1,0 +1,5 @@
+build/
+.gradle/
+report/raw/data/
+report/raw/out/
+report/raw/tmp/

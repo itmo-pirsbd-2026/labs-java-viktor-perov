@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="534" viewBox="0 0 1240 534" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Флеймграф CPU: сырая сортировка</title><desc>1 ГБ; JMH SingleShotTime + async-profiler, cpu, 5 мс. 2-путевое слияние, потоки с буфером 8 КБ.</desc>
+<rect width="1240" height="534" fill="#fcfcfb"/>
+<text x="12" y="28" font-size="16" font-weight="600" fill="#0b0b0b">Флеймграф CPU: сырая сортировка</text>
+<text x="12" y="47" font-size="11" fill="#8a8984">1 ГБ; JMH SingleShotTime + async-profiler, cpu, 5 мс. 2-путевое слияние, потоки с буфером 8 КБ.</text>
+<text x="1228" y="28" font-size="11" fill="#52514e" text-anchor="end">3 126 сэмплов  286 стеков</text>
+<rect x="12.00" y="474" width="1216.00" height="15" fill="hsl(27,80%,75%)"><title>org.lab.extmem.bench.SortBenchmark.sort — 3126 сэмплов (100.0%)</title></rect>
+<text x="15.00" y="486" font-size="9.5" fill="#241a12">SortBenchmark.sort</text>
+<rect x="12.00" y="458" width="1216.00" height="15" fill="hsl(50,66%,63%)"><title>org.lab.extmem.NaiveExternalSorter.sort — 3126 сэмплов (100.0%)</title></rect>
+<text x="15.00" y="470" font-size="9.5" fill="#241a12">NaiveExternalSorter.sort</text>
+<rect x="12.00" y="442" width="643.01" height="15" fill="hsl(17,82%,60%)"><title>org.lab.extmem.NaiveExternalSorter.generateRuns — 1653 сэмплов (52.9%)</title></rect>
+<text x="15.00" y="454" font-size="9.5" fill="#241a12">NaiveExternalSorter.generateRuns</text>
+<rect x="12.00" y="426" width="56.79" height="15" fill="hsl(20,75%,62%)"><title>java.io.DataInputStream.readLong — 146 сэмплов (4.7%)</title></rect>
+<text x="15.00" y="438" font-size="9.5" fill="#241a12">DataInpu…</text>
+<rect x="12.00" y="410" width="56.02" height="15" fill="hsl(24,73%,63%)"><title>java.io.DataInputStream.readFully — 144 сэмплов (4.6%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">DataInpu…</text>
+<rect x="12.00" y="394" width="44.73" height="15" fill="hsl(11,65%,63%)"><title>java.io.BufferedInputStream.read — 115 сэмплов (3.7%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">Buffer…</text>
+<rect x="12.00" y="378" width="23.73" height="15" fill="hsl(32,72%,68%)"><title>java.io.BufferedInputStream.implRead — 61 сэмплов (2.0%)</title></rect>
+<rect x="12.00" y="362" width="4.28" height="15" fill="hsl(22,67%,71%)"><title>java.io.BufferedInputStream.ensureOpen — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="362" width="18.28" height="15" fill="hsl(19,62%,65%)"><title>java.io.BufferedInputStream.read1 — 47 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="346" width="8.56" height="15" fill="hsl(14,74%,68%)"><title>java.io.BufferedInputStream.fill — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="330" width="8.56" height="15" fill="hsl(14,65%,72%)"><title>org.lab.extmem.CountingInputStream.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="314" width="8.56" height="15" fill="hsl(14,83%,70%)"><title>java.io.FilterInputStream.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="298" width="8.56" height="15" fill="hsl(37,70%,67%)"><title>sun.nio.ch.ChannelInputStream.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="282" width="8.56" height="15" fill="hsl(37,70%,67%)"><title>sun.nio.ch.ChannelInputStream.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="266" width="8.56" height="15" fill="hsl(10,74%,62%)"><title>sun.nio.ch.FileChannelImpl.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="250" width="8.56" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="234" width="8.56" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="218" width="8.56" height="15" fill="hsl(50,79%,60%)"><title>sun.nio.ch.IOUtil.readIntoNativeBuffer — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="202" width="8.56" height="15" fill="hsl(48,67%,68%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="186" width="8.56" height="15" fill="hsl(45,68%,72%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read0 — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="170" width="8.56" height="15" fill="hsl(36,82%,63%)"><title>read — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="346" width="1.56" height="15" fill="hsl(42,70%,61%)"><title>java.io.BufferedInputStream.getBufIfOpen — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="1.56" height="15" fill="hsl(42,70%,61%)"><title>java.io.BufferedInputStream.getBufIfOpen — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="346" width="0.39" height="15" fill="hsl(19,75%,70%)"><title>jbyte_arraycopy — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="346" width="3.89" height="15" fill="hsl(49,79%,68%)"><title>jbyte_disjoint_arraycopy — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="378" width="13.23" height="15" fill="hsl(10,76%,70%)"><title>jdk.internal.misc.InternalLock.lock — 34 сэмплов (1.1%)</title></rect>
+<rect x="12.00" y="362" width="11.67" height="15" fill="hsl(51,70%,72%)"><title>java.util.concurrent.locks.ReentrantLock.lock — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="346" width="11.67" height="15" fill="hsl(22,80%,72%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.lock — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="330" width="11.67" height="15" fill="hsl(19,71%,70%)"><title>java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="314" width="3.89" height="15" fill="hsl(29,80%,63%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="314" width="5.45" height="15" fill="hsl(24,78%,69%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.compareAndSetState — 14 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="378" width="7.39" height="15" fill="hsl(44,66%,60%)"><title>jdk.internal.misc.InternalLock.unlock — 19 сэмплов (0.6%)</title></rect>
+<rect x="12.00" y="362" width="1.94" height="15" fill="hsl(41,75%,72%)"><title>java.util.concurrent.locks.ReentrantLock.unlock — 5 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="346" width="1.17" height="15" fill="hsl(45,63%,63%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.release — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="1.17" height="15" fill="hsl(30,81%,68%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.tryRelease — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="0.39" height="15" fill="hsl(36,63%,65%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.getState — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="394" width="2.72" height="15" fill="hsl(44,83%,66%)"><title>java.util.Objects.checkFromIndexSize — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="378" width="2.72" height="15" fill="hsl(27,78%,64%)"><title>jdk.internal.util.Preconditions.checkFromIndexSize — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="410" width="0.39" height="15" fill="hsl(10,69%,68%)"><title>jdk.internal.util.ByteArray.getLong — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="394" width="0.39" height="15" fill="hsl(15,72%,60%)"><title>java.lang.invoke.VarHandleGuards.guard_LI_J — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="378" width="0.39" height="15" fill="hsl(29,79%,69%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.get — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="362" width="0.39" height="15" fill="hsl(30,72%,66%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.index — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="426" width="80.52" height="15" fill="hsl(47,66%,69%)"><title>org.lab.extmem.NaiveExternalSorter.writeRun — 207 сэмплов (6.6%)</title></rect>
+<text x="15.00" y="438" font-size="9.5" fill="#241a12">NaiveExternal…</text>
+<rect x="12.00" y="410" width="78.97" height="15" fill="hsl(40,71%,67%)"><title>java.io.DataOutputStream.writeLong — 203 сэмплов (6.5%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">DataOutputStr…</text>
+<rect x="12.00" y="394" width="73.52" height="15" fill="hsl(43,74%,72%)"><title>java.io.BufferedOutputStream.write — 189 сэмплов (6.0%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">BufferedOutp…</text>
+<rect x="12.00" y="378" width="53.29" height="15" fill="hsl(34,64%,61%)"><title>java.io.BufferedOutputStream.implWrite — 137 сэмплов (4.4%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">Buffered…</text>
+<rect x="12.00" y="362" width="35.01" height="15" fill="hsl(27,75%,67%)"><title>java.io.BufferedOutputStream.flushBuffer — 90 сэмплов (2.9%)</title></rect>
+<text x="15.00" y="374" font-size="9.5" fill="#241a12">Buff…</text>
+<rect x="12.00" y="346" width="35.01" height="15" fill="hsl(33,73%,71%)"><title>org.lab.extmem.CountingOutputStream.write — 90 сэмплов (2.9%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">Coun…</text>
+<rect x="12.00" y="330" width="35.01" height="15" fill="hsl(17,67%,74%)"><title>sun.nio.ch.ChannelOutputStream.write — 90 сэмплов (2.9%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">Chan…</text>
+<rect x="12.00" y="314" width="35.01" height="15" fill="hsl(13,73%,75%)"><title>sun.nio.ch.ChannelOutputStream.writeFully — 90 сэмплов (2.9%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">Chan…</text>
+<rect x="12.00" y="298" width="35.01" height="15" fill="hsl(18,76%,64%)"><title>sun.nio.ch.FileChannelImpl.write — 90 сэмплов (2.9%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">File…</text>
+<rect x="12.00" y="282" width="34.62" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 89 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">IOUt…</text>
+<rect x="12.00" y="266" width="34.62" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 89 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="278" font-size="9.5" fill="#241a12">IOUt…</text>
+<rect x="12.00" y="250" width="1.17" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="1.17" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="1.17" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="202" width="1.17" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="186" width="1.17" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="170" width="1.17" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="154" width="1.17" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 3 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="33.45" height="15" fill="hsl(25,75%,75%)"><title>sun.nio.ch.IOUtil.writeFromNativeBuffer — 86 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="262" font-size="9.5" fill="#241a12">IOUt…</text>
+<rect x="12.00" y="234" width="33.45" height="15" fill="hsl(13,75%,66%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write — 86 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="246" font-size="9.5" fill="#241a12">Unix…</text>
+<rect x="12.00" y="218" width="33.45" height="15" fill="hsl(11,73%,71%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write0 — 86 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="230" font-size="9.5" fill="#241a12">Unix…</text>
+<rect x="12.00" y="202" width="33.45" height="15" fill="hsl(39,64%,66%)"><title>write — 86 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">write</text>
+<rect x="12.00" y="282" width="0.39" height="15" fill="hsl(17,76%,69%)"><title>sun.nio.ch.NativeThreadSet.add — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="362" width="9.72" height="15" fill="hsl(45,76%,65%)"><title>java.io.BufferedOutputStream.growIfNeeded — 25 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="378" width="8.95" height="15" fill="hsl(10,76%,70%)"><title>jdk.internal.misc.InternalLock.lock — 23 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="362" width="6.22" height="15" fill="hsl(51,70%,72%)"><title>java.util.concurrent.locks.ReentrantLock.lock — 16 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="346" width="6.22" height="15" fill="hsl(22,80%,72%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.lock — 16 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="330" width="6.22" height="15" fill="hsl(19,71%,70%)"><title>java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock — 16 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="314" width="1.56" height="15" fill="hsl(29,80%,63%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="4.67" height="15" fill="hsl(24,78%,69%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.compareAndSetState — 12 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="378" width="10.11" height="15" fill="hsl(44,66%,60%)"><title>jdk.internal.misc.InternalLock.unlock — 26 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="362" width="6.61" height="15" fill="hsl(41,75%,72%)"><title>java.util.concurrent.locks.ReentrantLock.unlock — 17 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="346" width="6.61" height="15" fill="hsl(45,63%,63%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.release — 17 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="330" width="2.72" height="15" fill="hsl(30,81%,68%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.tryRelease — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="1.94" height="15" fill="hsl(39,83%,62%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.getExclusiveOwnerThread — 5 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="0.78" height="15" fill="hsl(36,63%,65%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.getState — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="394" width="2.33" height="15" fill="hsl(27,67%,72%)"><title>java.io.DataOutputStream.incCount — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="394" width="2.33" height="15" fill="hsl(11,71%,63%)"><title>jdk.internal.util.ByteArray.setLong — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="378" width="2.33" height="15" fill="hsl(38,63%,71%)"><title>java.lang.invoke.VarHandleGuards.guard_LIJ_V — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="362" width="2.33" height="15" fill="hsl(50,62%,67%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.set — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="346" width="0.78" height="15" fill="hsl(30,72%,66%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.index — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="346" width="1.56" height="15" fill="hsl(43,74%,61%)"><title>jdk.internal.misc.Unsafe.putLongUnaligned — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="426" width="477.69" height="15" fill="hsl(37,64%,70%)"><title>org.lab.extmem.PairSorter.sort — 1228 сэмплов (39.3%)</title></rect>
+<text x="15.00" y="438" font-size="9.5" fill="#241a12">PairSorter.sort</text>
+<rect x="12.00" y="410" width="266.46" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 685 сэмплов (21.9%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">PairSorter.compare</text>
+<rect x="12.00" y="394" width="266.46" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 685 сэмплов (21.9%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">RecordOrder.compare</text>
+<rect x="12.00" y="378" width="241.57" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 621 сэмплов (19.9%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">Long.compare</text>
+<rect x="12.00" y="410" width="30.34" height="15" fill="hsl(51,77%,69%)"><title>org.lab.extmem.PairSorter.insertionSort — 78 сэмплов (2.5%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">Pai…</text>
+<rect x="12.00" y="394" width="23.34" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 60 сэмплов (1.9%)</title></rect>
+<rect x="12.00" y="378" width="23.34" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 60 сэмплов (1.9%)</title></rect>
+<rect x="12.00" y="362" width="18.28" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 47 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="410" width="4.28" height="15" fill="hsl(49,82%,71%)"><title>org.lab.extmem.PairSorter.medianOfThree — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="394" width="3.11" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="378" width="2.72" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="362" width="2.72" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="394" width="0.39" height="15" fill="hsl(14,68%,67%)"><title>org.lab.extmem.PairSorter.swap — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="410" width="31.12" height="15" fill="hsl(14,68%,67%)"><title>org.lab.extmem.PairSorter.swap — 80 сэмплов (2.6%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">Pai…</text>
+<rect x="12.00" y="442" width="572.99" height="15" fill="hsl(44,81%,60%)"><title>org.lab.extmem.NaiveExternalSorter.mergeAll — 1473 сэмплов (47.1%)</title></rect>
+<text x="15.00" y="454" font-size="9.5" fill="#241a12">NaiveExternalSorter.mergeAll</text>
+<rect x="12.00" y="426" width="2.72" height="15" fill="hsl(12,76%,69%)"><title>java.nio.file.Files.deleteIfExists — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="410" width="2.72" height="15" fill="hsl(10,82%,61%)"><title>sun.nio.fs.AbstractFileSystemProvider.deleteIfExists — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="394" width="2.72" height="15" fill="hsl(23,62%,74%)"><title>sun.nio.fs.UnixFileSystemProvider.implDelete — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="378" width="2.72" height="15" fill="hsl(30,76%,60%)"><title>sun.nio.fs.UnixNativeDispatcher.unlink — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="362" width="2.72" height="15" fill="hsl(30,69%,68%)"><title>sun.nio.fs.UnixNativeDispatcher.unlink0 — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="346" width="2.72" height="15" fill="hsl(45,62%,60%)"><title>Java_sun_nio_fs_UnixNativeDispatcher_unlink0 — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="330" width="2.72" height="15" fill="hsl(47,74%,66%)"><title>__unlink — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="426" width="0.39" height="15" fill="hsl(19,78%,71%)"><title>java.nio.file.Files.size — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="410" width="0.39" height="15" fill="hsl(19,83%,68%)"><title>java.nio.file.Files.readAttributes — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="394" width="0.39" height="15" fill="hsl(23,79%,63%)"><title>sun.nio.fs.UnixFileSystemProvider.readAttributes — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="378" width="0.39" height="15" fill="hsl(23,72%,75%)"><title>sun.nio.fs.UnixFileAttributeViews$Basic.readAttributes — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="362" width="0.39" height="15" fill="hsl(32,64%,65%)"><title>sun.nio.fs.UnixFileAttributes.get — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="346" width="0.39" height="15" fill="hsl(24,62%,72%)"><title>sun.nio.fs.UnixNativeDispatcher.stat — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="330" width="0.39" height="15" fill="hsl(26,74%,75%)"><title>sun.nio.fs.UnixNativeDispatcher.stat0 — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="314" width="0.39" height="15" fill="hsl(11,70%,64%)"><title>stat64 — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="426" width="3.11" height="15" fill="hsl(28,67%,64%)"><title>org.lab.extmem.NaiveExternalSorter$RecordStream.advance — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="410" width="3.11" height="15" fill="hsl(20,75%,62%)"><title>java.io.DataInputStream.readLong — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="394" width="3.11" height="15" fill="hsl(24,73%,63%)"><title>java.io.DataInputStream.readFully — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="378" width="3.11" height="15" fill="hsl(11,65%,63%)"><title>java.io.BufferedInputStream.read — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="362" width="3.11" height="15" fill="hsl(10,76%,70%)"><title>jdk.internal.misc.InternalLock.lock — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="346" width="3.11" height="15" fill="hsl(51,70%,72%)"><title>java.util.concurrent.locks.ReentrantLock.lock — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="330" width="3.11" height="15" fill="hsl(22,80%,72%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.lock — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="314" width="3.11" height="15" fill="hsl(19,71%,70%)"><title>java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock — 8 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="426" width="566.77" height="15" fill="hsl(37,67%,60%)"><title>org.lab.extmem.NaiveExternalSorter.mergePair — 1457 сэмплов (46.6%)</title></rect>
+<text x="15.00" y="438" font-size="9.5" fill="#241a12">NaiveExternalSorter.mergePair</text>
+<rect x="12.00" y="410" width="231.45" height="15" fill="hsl(40,71%,67%)"><title>java.io.DataOutputStream.writeLong — 595 сэмплов (19.0%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">DataOutputStream.writeLong</text>
+<rect x="12.00" y="394" width="210.45" height="15" fill="hsl(43,74%,72%)"><title>java.io.BufferedOutputStream.write — 541 сэмплов (17.3%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">BufferedOutputStream.write</text>
+<rect x="12.00" y="378" width="154.43" height="15" fill="hsl(34,64%,61%)"><title>java.io.BufferedOutputStream.implWrite — 397 сэмплов (12.7%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">BufferedOutputStream.implWri…</text>
+<rect x="12.00" y="362" width="123.31" height="15" fill="hsl(27,75%,67%)"><title>java.io.BufferedOutputStream.flushBuffer — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="374" font-size="9.5" fill="#241a12">BufferedOutputStream.f…</text>
+<rect x="12.00" y="346" width="123.31" height="15" fill="hsl(33,73%,71%)"><title>org.lab.extmem.CountingOutputStream.write — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">CountingOutputStream.w…</text>
+<rect x="12.00" y="330" width="123.31" height="15" fill="hsl(17,67%,74%)"><title>sun.nio.ch.ChannelOutputStream.write — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">ChannelOutputStream.wr…</text>
+<rect x="12.00" y="314" width="123.31" height="15" fill="hsl(13,73%,75%)"><title>sun.nio.ch.ChannelOutputStream.writeFully — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">ChannelOutputStream.wr…</text>
+<rect x="12.00" y="298" width="123.31" height="15" fill="hsl(18,76%,64%)"><title>sun.nio.ch.FileChannelImpl.write — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">FileChannelImpl.write</text>
+<rect x="12.00" y="282" width="123.31" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">IOUtil.write</text>
+<rect x="12.00" y="266" width="123.31" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 317 сэмплов (10.1%)</title></rect>
+<text x="15.00" y="278" font-size="9.5" fill="#241a12">IOUtil.write</text>
+<rect x="12.00" y="250" width="0.39" height="15" fill="hsl(34,75%,61%)"><title>java.nio.ByteBuffer.position — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="234" width="0.39" height="15" fill="hsl(35,65%,67%)"><title>java.nio.Buffer.position — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="250" width="4.28" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="234" width="4.28" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="218" width="4.28" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="202" width="4.28" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="186" width="4.28" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="170" width="4.28" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="154" width="4.28" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 11 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="250" width="118.64" height="15" fill="hsl(25,75%,75%)"><title>sun.nio.ch.IOUtil.writeFromNativeBuffer — 305 сэмплов (9.8%)</title></rect>
+<text x="15.00" y="262" font-size="9.5" fill="#241a12">IOUtil.writeFromNativ…</text>
+<rect x="12.00" y="234" width="118.64" height="15" fill="hsl(13,75%,66%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write — 305 сэмплов (9.8%)</title></rect>
+<text x="15.00" y="246" font-size="9.5" fill="#241a12">UnixFileDispatcherImp…</text>
+<rect x="12.00" y="218" width="118.64" height="15" fill="hsl(11,73%,71%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write0 — 305 сэмплов (9.8%)</title></rect>
+<text x="15.00" y="230" font-size="9.5" fill="#241a12">UnixFileDispatcherImp…</text>
+<rect x="12.00" y="202" width="118.64" height="15" fill="hsl(39,64%,66%)"><title>write — 305 сэмплов (9.8%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">write</text>
+<rect x="12.00" y="362" width="19.06" height="15" fill="hsl(45,76%,65%)"><title>java.io.BufferedOutputStream.growIfNeeded — 49 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="378" width="32.29" height="15" fill="hsl(10,76%,70%)"><title>jdk.internal.misc.InternalLock.lock — 83 сэмплов (2.7%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">Inte…</text>
+<rect x="12.00" y="362" width="25.28" height="15" fill="hsl(51,70%,72%)"><title>java.util.concurrent.locks.ReentrantLock.lock — 65 сэмплов (2.1%)</title></rect>
+<rect x="12.00" y="346" width="24.90" height="15" fill="hsl(22,80%,72%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.lock — 64 сэмплов (2.0%)</title></rect>
+<rect x="12.00" y="330" width="24.90" height="15" fill="hsl(19,71%,70%)"><title>java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock — 64 сэмплов (2.0%)</title></rect>
+<rect x="12.00" y="314" width="8.95" height="15" fill="hsl(29,80%,63%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread — 23 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="314" width="15.95" height="15" fill="hsl(24,78%,69%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.compareAndSetState — 41 сэмплов (1.3%)</title></rect>
+<rect x="12.00" y="378" width="19.84" height="15" fill="hsl(44,66%,60%)"><title>jdk.internal.misc.InternalLock.unlock — 51 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="362" width="19.45" height="15" fill="hsl(41,75%,72%)"><title>java.util.concurrent.locks.ReentrantLock.unlock — 50 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="346" width="19.45" height="15" fill="hsl(45,63%,63%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.release — 50 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="330" width="10.11" height="15" fill="hsl(30,81%,68%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.tryRelease — 26 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="314" width="0.78" height="15" fill="hsl(39,83%,62%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.getExclusiveOwnerThread — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="8.56" height="15" fill="hsl(36,63%,65%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.getState — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="314" width="0.78" height="15" fill="hsl(10,73%,61%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.setState — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="394" width="5.83" height="15" fill="hsl(27,67%,72%)"><title>java.io.DataOutputStream.incCount — 15 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="394" width="11.67" height="15" fill="hsl(11,71%,63%)"><title>jdk.internal.util.ByteArray.setLong — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="378" width="11.67" height="15" fill="hsl(38,63%,71%)"><title>java.lang.invoke.VarHandleGuards.guard_LIJ_V — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="362" width="11.67" height="15" fill="hsl(50,62%,67%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.set — 30 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="346" width="5.06" height="15" fill="hsl(30,72%,66%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.index — 13 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="346" width="6.61" height="15" fill="hsl(43,74%,61%)"><title>jdk.internal.misc.Unsafe.putLongUnaligned — 17 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="410" width="3.89" height="15" fill="hsl(27,79%,64%)"><title>org.lab.extmem.NaiveExternalSorter$RecordStream.&lt;init&gt; — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="410" width="256.74" height="15" fill="hsl(28,67%,64%)"><title>org.lab.extmem.NaiveExternalSorter$RecordStream.advance — 660 сэмплов (21.1%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">NaiveExternalSorter$RecordStream.advance</text>
+<rect x="12.00" y="394" width="240.40" height="15" fill="hsl(20,75%,62%)"><title>java.io.DataInputStream.readLong — 618 сэмплов (19.8%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">DataInputStream.readLong</text>
+<rect x="12.00" y="378" width="229.51" height="15" fill="hsl(24,73%,63%)"><title>java.io.DataInputStream.readFully — 590 сэмплов (18.9%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">DataInputStream.readFully</text>
+<rect x="12.00" y="362" width="201.89" height="15" fill="hsl(11,65%,63%)"><title>java.io.BufferedInputStream.read — 519 сэмплов (16.6%)</title></rect>
+<text x="15.00" y="374" font-size="9.5" fill="#241a12">BufferedInputStream.read</text>
+<rect x="12.00" y="346" width="132.65" height="15" fill="hsl(32,72%,68%)"><title>java.io.BufferedInputStream.implRead — 341 сэмплов (10.9%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">BufferedInputStream.imp…</text>
+<rect x="12.00" y="330" width="1.56" height="15" fill="hsl(22,67%,71%)"><title>java.io.BufferedInputStream.ensureOpen — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="103.47" height="15" fill="hsl(19,62%,65%)"><title>java.io.BufferedInputStream.read1 — 266 сэмплов (8.5%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">BufferedInputStrea…</text>
+<rect x="12.00" y="314" width="40.46" height="15" fill="hsl(14,74%,68%)"><title>java.io.BufferedInputStream.fill — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">Buffe…</text>
+<rect x="12.00" y="298" width="40.46" height="15" fill="hsl(14,65%,72%)"><title>org.lab.extmem.CountingInputStream.read — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">Count…</text>
+<rect x="12.00" y="282" width="40.46" height="15" fill="hsl(14,83%,70%)"><title>java.io.FilterInputStream.read — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">Filte…</text>
+<rect x="12.00" y="266" width="40.46" height="15" fill="hsl(37,70%,67%)"><title>sun.nio.ch.ChannelInputStream.read — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="278" font-size="9.5" fill="#241a12">Chann…</text>
+<rect x="12.00" y="250" width="40.46" height="15" fill="hsl(37,70%,67%)"><title>sun.nio.ch.ChannelInputStream.read — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="262" font-size="9.5" fill="#241a12">Chann…</text>
+<rect x="12.00" y="234" width="40.46" height="15" fill="hsl(10,74%,62%)"><title>sun.nio.ch.FileChannelImpl.read — 104 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="246" font-size="9.5" fill="#241a12">FileC…</text>
+<rect x="12.00" y="218" width="40.07" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 103 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="230" font-size="9.5" fill="#241a12">IOUti…</text>
+<rect x="12.00" y="202" width="40.07" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 103 сэмплов (3.3%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">IOUti…</text>
+<rect x="12.00" y="186" width="2.72" height="15" fill="hsl(18,72%,75%)"><title>java.nio.HeapByteBuffer.put — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="170" width="2.72" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="154" width="2.72" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="138" width="2.72" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="122" width="2.72" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="106" width="2.72" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="90" width="2.72" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="74" width="2.72" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 7 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="186" width="37.34" height="15" fill="hsl(50,79%,60%)"><title>sun.nio.ch.IOUtil.readIntoNativeBuffer — 96 сэмплов (3.1%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">IOUti…</text>
+<rect x="12.00" y="170" width="37.34" height="15" fill="hsl(48,67%,68%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read — 96 сэмплов (3.1%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">UnixF…</text>
+<rect x="12.00" y="154" width="37.34" height="15" fill="hsl(45,68%,72%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read0 — 96 сэмплов (3.1%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">UnixF…</text>
+<rect x="12.00" y="138" width="36.95" height="15" fill="hsl(36,82%,63%)"><title>read — 95 сэмплов (3.0%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">read</text>
+<rect x="12.00" y="218" width="0.39" height="15" fill="hsl(17,76%,69%)"><title>sun.nio.ch.NativeThreadSet.add — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="202" width="0.39" height="15" fill="hsl(18,77%,70%)"><title>sun.nio.ch.NativeThread.currentNativeThread — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="186" width="0.39" height="15" fill="hsl(32,74%,71%)"><title>sun.nio.ch.NativeThread.current0 — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="314" width="6.61" height="15" fill="hsl(42,70%,61%)"><title>java.io.BufferedInputStream.getBufIfOpen — 17 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="298" width="6.61" height="15" fill="hsl(42,70%,61%)"><title>java.io.BufferedInputStream.getBufIfOpen — 17 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="314" width="18.67" height="15" fill="hsl(19,75%,70%)"><title>jbyte_arraycopy — 48 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="314" width="19.45" height="15" fill="hsl(49,79%,68%)"><title>jbyte_disjoint_arraycopy — 50 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="346" width="48.24" height="15" fill="hsl(10,76%,70%)"><title>jdk.internal.misc.InternalLock.lock — 124 сэмплов (4.0%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">Interna…</text>
+<rect x="12.00" y="330" width="43.18" height="15" fill="hsl(51,70%,72%)"><title>java.util.concurrent.locks.ReentrantLock.lock — 111 сэмплов (3.6%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">Reentr…</text>
+<rect x="12.00" y="314" width="41.62" height="15" fill="hsl(22,80%,72%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.lock — 107 сэмплов (3.4%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">Reent…</text>
+<rect x="12.00" y="298" width="41.62" height="15" fill="hsl(19,71%,70%)"><title>java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock — 107 сэмплов (3.4%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">Reent…</text>
+<rect x="12.00" y="282" width="18.67" height="15" fill="hsl(29,80%,63%)"><title>java.util.concurrent.locks.AbstractOwnableSynchronizer.setExclusiveOwnerThread — 48 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="282" width="16.73" height="15" fill="hsl(24,78%,69%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.compareAndSetState — 43 сэмплов (1.4%)</title></rect>
+<rect x="12.00" y="346" width="18.28" height="15" fill="hsl(44,66%,60%)"><title>jdk.internal.misc.InternalLock.unlock — 47 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="330" width="12.06" height="15" fill="hsl(41,75%,72%)"><title>java.util.concurrent.locks.ReentrantLock.unlock — 31 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="314" width="12.06" height="15" fill="hsl(45,63%,63%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.release — 31 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="298" width="1.94" height="15" fill="hsl(51,64%,74%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.signalNext — 5 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="298" width="8.56" height="15" fill="hsl(30,81%,68%)"><title>java.util.concurrent.locks.ReentrantLock$Sync.tryRelease — 22 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="282" width="3.50" height="15" fill="hsl(36,63%,65%)"><title>java.util.concurrent.locks.AbstractQueuedSynchronizer.getState — 9 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="362" width="8.95" height="15" fill="hsl(44,83%,66%)"><title>java.util.Objects.checkFromIndexSize — 23 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="346" width="8.95" height="15" fill="hsl(27,78%,64%)"><title>jdk.internal.util.Preconditions.checkFromIndexSize — 23 сэмплов (0.7%)</title></rect>
+<rect x="12.00" y="378" width="3.89" height="15" fill="hsl(10,69%,68%)"><title>jdk.internal.util.ByteArray.getLong — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="362" width="3.89" height="15" fill="hsl(15,72%,60%)"><title>java.lang.invoke.VarHandleGuards.guard_LI_J — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="346" width="3.89" height="15" fill="hsl(29,79%,69%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.get — 10 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="330" width="1.56" height="15" fill="hsl(30,72%,66%)"><title>java.lang.invoke.VarHandleByteArrayAsLongs$ArrayHandle.index — 4 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="2.33" height="15" fill="hsl(39,69%,75%)"><title>jdk.internal.misc.Unsafe.getLongUnaligned — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="2.33" height="15" fill="hsl(27,83%,64%)"><title>jdk.internal.misc.Unsafe.convEndian — 6 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="410" width="64.18" height="15" fill="hsl(16,77%,67%)"><title>org.lab.extmem.NaiveExternalSorter.compare — 165 сэмплов (5.3%)</title></rect>
+<text x="15.00" y="422" font-size="9.5" fill="#241a12">NaiveExter…</text>
+<rect x="12.00" y="394" width="64.18" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 165 сэмплов (5.3%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">RecordOrde…</text>
+<rect x="12.00" y="378" width="64.18" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 165 сэмплов (5.3%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">Long.compa…</text>
+<rect x="12.00" y="410" width="0.39" height="15" fill="hsl(34,75%,71%)"><title>org.lab.extmem.NaiveExternalSorter.openOutput — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="394" width="0.39" height="15" fill="hsl(24,68%,64%)"><title>java.nio.file.Files.newOutputStream — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="378" width="0.39" height="15" fill="hsl(43,68%,65%)"><title>java.nio.file.spi.FileSystemProvider.newOutputStream — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="362" width="0.39" height="15" fill="hsl(17,73%,70%)"><title>sun.nio.fs.UnixFileSystemProvider.newByteChannel — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="346" width="0.39" height="15" fill="hsl(49,69%,66%)"><title>sun.nio.fs.UnixChannelFactory.newFileChannel — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="330" width="0.39" height="15" fill="hsl(49,69%,66%)"><title>sun.nio.fs.UnixChannelFactory.newFileChannel — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="314" width="0.39" height="15" fill="hsl(39,68%,60%)"><title>sun.nio.fs.UnixChannelFactory.open — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="298" width="0.39" height="15" fill="hsl(37,83%,63%)"><title>sun.nio.fs.UnixNativeDispatcher.open — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="282" width="0.39" height="15" fill="hsl(21,64%,68%)"><title>sun.nio.fs.UnixNativeDispatcher.open0 — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="266" width="0.39" height="15" fill="hsl(37,63%,61%)"><title>Java_sun_nio_fs_UnixNativeDispatcher_open0 — 1 сэмплов (0.0%)</title></rect>
+<rect x="12.00" y="250" width="0.39" height="15" fill="hsl(19,81%,69%)"><title>__open — 1 сэмплов (0.0%)</title></rect>
+<text x="12" y="525" font-size="10" fill="#8a8984">JMH + async-profiler, event=cpu, 5 мс: это CPU-время. Ширина — доля сэмплов; ожидание диска не показано.</text>
+</svg>

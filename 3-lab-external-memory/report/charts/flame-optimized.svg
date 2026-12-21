@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="454" viewBox="0 0 1240 454" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Флеймграф CPU: оптимизированная сортировка</title><desc>1 ГБ; JMH SingleShotTime + async-profiler, cpu, 5 мс. 64-путевое слияние, буферы 1 МБ.</desc>
+<rect width="1240" height="454" fill="#fcfcfb"/>
+<text x="12" y="28" font-size="16" font-weight="600" fill="#0b0b0b">Флеймграф CPU: оптимизированная сортировка</text>
+<text x="12" y="47" font-size="11" fill="#8a8984">1 ГБ; JMH SingleShotTime + async-profiler, cpu, 5 мс. 64-путевое слияние, буферы 1 МБ.</text>
+<text x="1228" y="28" font-size="11" fill="#52514e" text-anchor="end">1 607 сэмплов  128 стеков</text>
+<rect x="12.00" y="394" width="1216.00" height="15" fill="hsl(27,80%,75%)"><title>org.lab.extmem.bench.SortBenchmark.sort — 1607 сэмплов (100.0%)</title></rect>
+<text x="15.00" y="406" font-size="9.5" fill="#241a12">SortBenchmark.sort</text>
+<rect x="12.00" y="378" width="1216.00" height="15" fill="hsl(25,71%,72%)"><title>org.lab.extmem.ExternalMergeSorter.sort — 1607 сэмплов (100.0%)</title></rect>
+<text x="15.00" y="390" font-size="9.5" fill="#241a12">ExternalMergeSorter.sort</text>
+<rect x="12.00" y="362" width="939.81" height="15" fill="hsl(32,79%,74%)"><title>org.lab.extmem.ExternalMergeSorter.generateRuns — 1242 сэмплов (77.3%)</title></rect>
+<text x="15.00" y="374" font-size="9.5" fill="#241a12">ExternalMergeSorter.generateRuns</text>
+<rect x="12.00" y="346" width="939.81" height="15" fill="hsl(24,75%,73%)"><title>org.lab.extmem.ExternalMergeSorter.generateSortedRuns — 1242 сэмплов (77.3%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">ExternalMergeSorter.generateSortedRuns</text>
+<rect x="12.00" y="330" width="40.86" height="15" fill="hsl(15,82%,63%)"><title>org.lab.extmem.ExternalMergeSorter.writeSingleRun — 54 сэмплов (3.4%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">Exter…</text>
+<rect x="12.00" y="314" width="40.86" height="15" fill="hsl(42,80%,70%)"><title>org.lab.extmem.ExternalMergeSorter.writeRun — 54 сэмплов (3.4%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">Exter…</text>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(47,70%,65%)"><title>org.lab.extmem.RecordWriter.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(27,70%,74%)"><title>java.nio.ByteBuffer.allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(19,70%,70%)"><title>java.nio.HeapByteBuffer.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="0.76" height="15" fill="hsl(49,75%,66%)"><title>InterpreterRuntime::newarray — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="0.76" height="15" fill="hsl(19,64%,74%)"><title>CollectedHeap::array_allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="0.76" height="15" fill="hsl(37,73%,75%)"><title>MemAllocator::allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="202" width="0.76" height="15" fill="hsl(27,76%,60%)"><title>_platform_bzero — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(33,72%,69%)"><title>org.lab.extmem.RecordWriter.close — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(18,76%,64%)"><title>sun.nio.ch.FileChannelImpl.write — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="0.76" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="0.76" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="0.76" height="15" fill="hsl(25,75%,75%)"><title>sun.nio.ch.IOUtil.writeFromNativeBuffer — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="202" width="0.76" height="15" fill="hsl(13,75%,66%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="186" width="0.76" height="15" fill="hsl(11,73%,71%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write0 — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="170" width="0.76" height="15" fill="hsl(39,64%,66%)"><title>write — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="32.54" height="15" fill="hsl(18,71%,65%)"><title>org.lab.extmem.RecordWriter.write — 43 сэмплов (2.7%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">Reco…</text>
+<rect x="12.00" y="282" width="3.78" height="15" fill="hsl(18,63%,70%)"><title>java.nio.Buffer.remaining — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="282" width="7.57" height="15" fill="hsl(35,73%,75%)"><title>java.nio.HeapByteBuffer.putLong — 10 сэмплов (0.6%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(41,62%,72%)"><title>java.nio.Buffer.nextPutIndex — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="3.03" height="15" fill="hsl(40,65%,68%)"><title>java.nio.Buffer.session — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="266" width="1.51" height="15" fill="hsl(14,81%,64%)"><title>jdk.internal.misc.ScopedMemoryAccess.putLongUnaligned — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="1.51" height="15" fill="hsl(14,79%,71%)"><title>jdk.internal.misc.ScopedMemoryAccess.putLongUnalignedInternal — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="1.51" height="15" fill="hsl(43,74%,61%)"><title>jdk.internal.misc.Unsafe.putLongUnaligned — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="0.76" height="15" fill="hsl(27,83%,64%)"><title>jdk.internal.misc.Unsafe.convEndian — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="15.89" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 21 сэмплов (1.3%)</title></rect>
+<rect x="12.00" y="266" width="15.89" height="15" fill="hsl(18,76%,64%)"><title>sun.nio.ch.FileChannelImpl.write — 21 сэмплов (1.3%)</title></rect>
+<rect x="12.00" y="250" width="15.89" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 21 сэмплов (1.3%)</title></rect>
+<rect x="12.00" y="234" width="15.89" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 21 сэмплов (1.3%)</title></rect>
+<rect x="12.00" y="218" width="3.78" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="202" width="3.78" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="186" width="3.78" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="170" width="3.78" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="154" width="3.78" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="138" width="0.76" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="122" width="0.76" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="138" width="3.03" height="15" fill="hsl(14,72%,69%)"><title>jdk.internal.misc.Unsafe.copyMemory0 — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="122" width="2.27" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="122" width="0.76" height="15" fill="hsl(37,78%,70%)"><title>pthread_jit_write_protect_np — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="12.11" height="15" fill="hsl(25,75%,75%)"><title>sun.nio.ch.IOUtil.writeFromNativeBuffer — 16 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="202" width="12.11" height="15" fill="hsl(13,75%,66%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write — 16 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="186" width="12.11" height="15" fill="hsl(11,73%,71%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write0 — 16 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="170" width="12.11" height="15" fill="hsl(39,64%,66%)"><title>write — 16 сэмплов (1.0%)</title></rect>
+<rect x="12.00" y="330" width="861.87" height="15" fill="hsl(37,64%,70%)"><title>org.lab.extmem.PairSorter.sort — 1139 сэмплов (70.9%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">PairSorter.sort</text>
+<rect x="12.00" y="314" width="516.82" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 683 сэмплов (42.5%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">PairSorter.compare</text>
+<rect x="12.00" y="298" width="516.82" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 683 сэмплов (42.5%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">RecordOrder.compare</text>
+<rect x="12.00" y="282" width="467.63" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 618 сэмплов (38.5%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">Long.compare</text>
+<rect x="12.00" y="314" width="56.75" height="15" fill="hsl(51,77%,69%)"><title>org.lab.extmem.PairSorter.insertionSort — 75 сэмплов (4.7%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">PairSort…</text>
+<rect x="12.00" y="298" width="34.05" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 45 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">Pair…</text>
+<rect x="12.00" y="282" width="34.05" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 45 сэмплов (2.8%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">Reco…</text>
+<rect x="12.00" y="266" width="28.00" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 37 сэмплов (2.3%)</title></rect>
+<text x="15.00" y="278" font-size="9.5" fill="#241a12">Lon…</text>
+<rect x="12.00" y="314" width="7.57" height="15" fill="hsl(49,82%,71%)"><title>org.lab.extmem.PairSorter.medianOfThree — 10 сэмплов (0.6%)</title></rect>
+<rect x="12.00" y="298" width="6.05" height="15" fill="hsl(14,73%,62%)"><title>org.lab.extmem.PairSorter.compare — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="282" width="5.30" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="266" width="5.30" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="298" width="1.51" height="15" fill="hsl(14,68%,67%)"><title>org.lab.extmem.PairSorter.swap — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="107.45" height="15" fill="hsl(14,68%,67%)"><title>org.lab.extmem.PairSorter.swap — 142 сэмплов (8.8%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">PairSorter.swap</text>
+<rect x="12.00" y="330" width="29.51" height="15" fill="hsl(19,68%,74%)"><title>org.lab.extmem.RecordReader.advance — 39 сэмплов (2.4%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">Rec…</text>
+<rect x="12.00" y="314" width="5.30" height="15" fill="hsl(18,63%,70%)"><title>java.nio.Buffer.remaining — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="314" width="7.57" height="15" fill="hsl(13,82%,65%)"><title>java.nio.HeapByteBuffer.getLong — 10 сэмплов (0.6%)</title></rect>
+<rect x="12.00" y="298" width="3.78" height="15" fill="hsl(23,80%,64%)"><title>java.nio.Buffer.nextGetIndex — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(49,82%,67%)"><title>java.nio.HeapByteBuffer.byteOffset — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="3.03" height="15" fill="hsl(50,71%,68%)"><title>jdk.internal.misc.ScopedMemoryAccess.getLongUnaligned — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="282" width="3.03" height="15" fill="hsl(31,63%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.getLongUnalignedInternal — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="266" width="3.03" height="15" fill="hsl(39,69%,75%)"><title>jdk.internal.misc.Unsafe.getLongUnaligned — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="250" width="3.03" height="15" fill="hsl(27,83%,64%)"><title>jdk.internal.misc.Unsafe.convEndian — 4 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="9.84" height="15" fill="hsl(12,74%,75%)"><title>org.lab.extmem.RecordReader.refill — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="298" width="9.84" height="15" fill="hsl(10,74%,62%)"><title>sun.nio.ch.FileChannelImpl.read — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="282" width="9.84" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="266" width="9.84" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="250" width="3.78" height="15" fill="hsl(18,72%,75%)"><title>java.nio.HeapByteBuffer.put — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="234" width="3.78" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="218" width="3.78" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="202" width="3.78" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="186" width="3.78" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="170" width="3.78" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 5 сэмплов (0.3%)</title></rect>
+<rect x="12.00" y="154" width="1.51" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="138" width="1.51" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="154" width="1.51" height="15" fill="hsl(14,72%,69%)"><title>jdk.internal.misc.Unsafe.copyMemory0 — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="138" width="1.51" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="154" width="0.76" height="15" fill="hsl(32,63%,63%)"><title>jdk.internal.misc.Unsafe.copyMemoryChecks — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="138" width="0.76" height="15" fill="hsl(12,74%,70%)"><title>jdk.internal.misc.Unsafe.checkPrimitivePointer — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="122" width="0.76" height="15" fill="hsl(14,63%,67%)"><title>jdk.internal.misc.Unsafe.checkPointer — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="106" width="0.76" height="15" fill="hsl(10,67%,67%)"><title>jdk.internal.misc.Unsafe.checkOffset — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="90" width="0.76" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="74" width="0.76" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="6.05" height="15" fill="hsl(50,79%,60%)"><title>sun.nio.ch.IOUtil.readIntoNativeBuffer — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="234" width="6.05" height="15" fill="hsl(48,67%,68%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="218" width="6.05" height="15" fill="hsl(45,68%,72%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read0 — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="202" width="6.05" height="15" fill="hsl(36,82%,63%)"><title>read — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="362" width="276.19" height="15" fill="hsl(48,68%,68%)"><title>org.lab.extmem.ExternalMergeSorter.mergeRuns — 365 сэмплов (22.7%)</title></rect>
+<text x="15.00" y="374" font-size="9.5" fill="#241a12">ExternalMergeSorter.mergeRuns</text>
+<rect x="12.00" y="346" width="2.27" height="15" fill="hsl(12,76%,69%)"><title>java.nio.file.Files.deleteIfExists — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="330" width="2.27" height="15" fill="hsl(10,82%,61%)"><title>sun.nio.fs.AbstractFileSystemProvider.deleteIfExists — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="2.27" height="15" fill="hsl(23,62%,74%)"><title>sun.nio.fs.UnixFileSystemProvider.implDelete — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="298" width="2.27" height="15" fill="hsl(30,76%,60%)"><title>sun.nio.fs.UnixNativeDispatcher.unlink — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="282" width="2.27" height="15" fill="hsl(30,69%,68%)"><title>sun.nio.fs.UnixNativeDispatcher.unlink0 — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="266" width="2.27" height="15" fill="hsl(45,62%,60%)"><title>Java_sun_nio_fs_UnixNativeDispatcher_unlink0 — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="250" width="2.27" height="15" fill="hsl(47,74%,66%)"><title>__unlink — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="346" width="273.92" height="15" fill="hsl(25,70%,74%)"><title>org.lab.extmem.ExternalMergeSorter.mergeGroup — 362 сэмплов (22.5%)</title></rect>
+<text x="15.00" y="358" font-size="9.5" fill="#241a12">ExternalMergeSorter.mergeGroup</text>
+<rect x="12.00" y="330" width="4.54" height="15" fill="hsl(12,66%,75%)"><title>java.util.ArrayList.get — 6 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="314" width="2.27" height="15" fill="hsl(44,80%,72%)"><title>java.util.ArrayList.elementData — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="2.27" height="15" fill="hsl(46,77%,62%)"><title>java.util.Objects.checkIndex — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="330" width="0.76" height="15" fill="hsl(37,79%,69%)"><title>org.lab.extmem.ExternalMergeSorter$RunCursor.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="0.76" height="15" fill="hsl(10,76%,65%)"><title>org.lab.extmem.RecordReader.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(27,70%,74%)"><title>java.nio.ByteBuffer.allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(19,70%,70%)"><title>java.nio.HeapByteBuffer.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(49,75%,66%)"><title>InterpreterRuntime::newarray — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="0.76" height="15" fill="hsl(19,64%,74%)"><title>CollectedHeap::array_allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="0.76" height="15" fill="hsl(37,73%,75%)"><title>MemAllocator::allocate — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="0.76" height="15" fill="hsl(27,76%,60%)"><title>_platform_bzero — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="20.43" height="15" fill="hsl(25,66%,67%)"><title>org.lab.extmem.ExternalMergeSorter$RunCursor.advance — 27 сэмплов (1.7%)</title></rect>
+<rect x="12.00" y="314" width="19.67" height="15" fill="hsl(19,68%,74%)"><title>org.lab.extmem.RecordReader.advance — 26 сэмплов (1.6%)</title></rect>
+<rect x="12.00" y="298" width="1.51" height="15" fill="hsl(18,63%,70%)"><title>java.nio.Buffer.remaining — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="6.05" height="15" fill="hsl(13,82%,65%)"><title>java.nio.HeapByteBuffer.getLong — 8 сэмплов (0.5%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(23,80%,64%)"><title>java.nio.Buffer.nextGetIndex — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(40,65%,68%)"><title>java.nio.Buffer.session — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="1.51" height="15" fill="hsl(49,82%,67%)"><title>java.nio.HeapByteBuffer.byteOffset — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(50,71%,68%)"><title>jdk.internal.misc.ScopedMemoryAccess.getLongUnaligned — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(31,63%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.getLongUnalignedInternal — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="0.76" height="15" fill="hsl(39,69%,75%)"><title>jdk.internal.misc.Unsafe.getLongUnaligned — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="0.76" height="15" fill="hsl(27,83%,64%)"><title>jdk.internal.misc.Unsafe.convEndian — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="11.35" height="15" fill="hsl(12,74%,75%)"><title>org.lab.extmem.RecordReader.refill — 15 сэмплов (0.9%)</title></rect>
+<rect x="12.00" y="282" width="11.35" height="15" fill="hsl(10,74%,62%)"><title>sun.nio.ch.FileChannelImpl.read — 15 сэмплов (0.9%)</title></rect>
+<rect x="12.00" y="266" width="11.35" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 15 сэмплов (0.9%)</title></rect>
+<rect x="12.00" y="250" width="11.35" height="15" fill="hsl(50,74%,60%)"><title>sun.nio.ch.IOUtil.read — 15 сэмплов (0.9%)</title></rect>
+<rect x="12.00" y="234" width="1.51" height="15" fill="hsl(18,72%,75%)"><title>java.nio.HeapByteBuffer.put — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="1.51" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="202" width="1.51" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="186" width="1.51" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="170" width="1.51" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="154" width="1.51" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="138" width="1.51" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="122" width="1.51" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="9.84" height="15" fill="hsl(50,79%,60%)"><title>sun.nio.ch.IOUtil.readIntoNativeBuffer — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="218" width="9.84" height="15" fill="hsl(48,67%,68%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="202" width="9.84" height="15" fill="hsl(45,68%,72%)"><title>sun.nio.ch.UnixFileDispatcherImpl.read0 — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="186" width="9.84" height="15" fill="hsl(36,82%,63%)"><title>read — 13 сэмплов (0.8%)</title></rect>
+<rect x="12.00" y="314" width="0.76" height="15" fill="hsl(39,83%,75%)"><title>org.lab.extmem.RecordReader.value — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="217.17" height="15" fill="hsl(49,77%,75%)"><title>org.lab.extmem.ExternalMergeSorter.siftDown — 287 сэмплов (17.9%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">ExternalMergeSorter.siftDown</text>
+<rect x="12.00" y="314" width="191.44" height="15" fill="hsl(35,77%,60%)"><title>org.lab.extmem.ExternalMergeSorter.less — 253 сэмплов (15.7%)</title></rect>
+<text x="15.00" y="326" font-size="9.5" fill="#241a12">ExternalMergeSorter.less</text>
+<rect x="12.00" y="298" width="32.54" height="15" fill="hsl(12,66%,75%)"><title>java.util.ArrayList.get — 43 сэмплов (2.7%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">Arra…</text>
+<rect x="12.00" y="282" width="16.65" height="15" fill="hsl(44,80%,72%)"><title>java.util.ArrayList.elementData — 22 сэмплов (1.4%)</title></rect>
+<rect x="12.00" y="282" width="15.13" height="15" fill="hsl(46,77%,62%)"><title>java.util.Objects.checkIndex — 20 сэмплов (1.2%)</title></rect>
+<rect x="12.00" y="298" width="146.04" height="15" fill="hsl(25,69%,70%)"><title>org.lab.extmem.ExternalMergeSorter.compare — 193 сэмплов (12.0%)</title></rect>
+<text x="15.00" y="310" font-size="9.5" fill="#241a12">ExternalMergeSorter.compare</text>
+<rect x="12.00" y="282" width="146.04" height="15" fill="hsl(41,83%,72%)"><title>org.lab.extmem.RecordOrder.compare — 193 сэмплов (12.0%)</title></rect>
+<text x="15.00" y="294" font-size="9.5" fill="#241a12">RecordOrder.compare</text>
+<rect x="12.00" y="266" width="88.53" height="15" fill="hsl(26,78%,66%)"><title>java.lang.Long.compare — 117 сэмплов (7.3%)</title></rect>
+<text x="15.00" y="278" font-size="9.5" fill="#241a12">Long.compare</text>
+<rect x="12.00" y="330" width="0.76" height="15" fill="hsl(47,70%,65%)"><title>org.lab.extmem.RecordWriter.&lt;init&gt; — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="0.76" height="15" fill="hsl(29,64%,62%)"><title>java.nio.channels.FileChannel.open — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(29,64%,62%)"><title>java.nio.channels.FileChannel.open — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="282" width="0.76" height="15" fill="hsl(31,72%,62%)"><title>sun.nio.fs.UnixFileSystemProvider.newFileChannel — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="266" width="0.76" height="15" fill="hsl(49,69%,66%)"><title>sun.nio.fs.UnixChannelFactory.newFileChannel — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="250" width="0.76" height="15" fill="hsl(49,69%,66%)"><title>sun.nio.fs.UnixChannelFactory.newFileChannel — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="234" width="0.76" height="15" fill="hsl(39,68%,60%)"><title>sun.nio.fs.UnixChannelFactory.open — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="218" width="0.76" height="15" fill="hsl(37,83%,63%)"><title>sun.nio.fs.UnixNativeDispatcher.open — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="202" width="0.76" height="15" fill="hsl(21,64%,68%)"><title>sun.nio.fs.UnixNativeDispatcher.open0 — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="186" width="0.76" height="15" fill="hsl(37,63%,61%)"><title>Java_sun_nio_fs_UnixNativeDispatcher_open0 — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="170" width="0.76" height="15" fill="hsl(19,81%,69%)"><title>__open — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="330" width="26.48" height="15" fill="hsl(18,71%,65%)"><title>org.lab.extmem.RecordWriter.write — 35 сэмплов (2.2%)</title></rect>
+<text x="15.00" y="342" font-size="9.5" fill="#241a12">Rec…</text>
+<rect x="12.00" y="314" width="1.51" height="15" fill="hsl(18,63%,70%)"><title>java.nio.Buffer.remaining — 2 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="314" width="5.30" height="15" fill="hsl(35,73%,75%)"><title>java.nio.HeapByteBuffer.putLong — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(41,62%,72%)"><title>java.nio.Buffer.nextPutIndex — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="0.76" height="15" fill="hsl(40,65%,68%)"><title>java.nio.Buffer.session — 1 сэмплов (0.1%)</title></rect>
+<rect x="12.00" y="298" width="2.27" height="15" fill="hsl(14,81%,64%)"><title>jdk.internal.misc.ScopedMemoryAccess.putLongUnaligned — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="282" width="2.27" height="15" fill="hsl(14,79%,71%)"><title>jdk.internal.misc.ScopedMemoryAccess.putLongUnalignedInternal — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="266" width="2.27" height="15" fill="hsl(43,74%,61%)"><title>jdk.internal.misc.Unsafe.putLongUnaligned — 3 сэмплов (0.2%)</title></rect>
+<rect x="12.00" y="314" width="18.16" height="15" fill="hsl(18,65%,73%)"><title>org.lab.extmem.RecordWriter.flush — 24 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="298" width="18.16" height="15" fill="hsl(18,76%,64%)"><title>sun.nio.ch.FileChannelImpl.write — 24 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="282" width="18.16" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 24 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="266" width="18.16" height="15" fill="hsl(20,74%,67%)"><title>sun.nio.ch.IOUtil.write — 24 сэмплов (1.5%)</title></rect>
+<rect x="12.00" y="250" width="5.30" height="15" fill="hsl(21,69%,71%)"><title>java.nio.ByteBuffer.put — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="234" width="5.30" height="15" fill="hsl(19,70%,74%)"><title>java.nio.ByteBuffer.putBuffer — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="218" width="5.30" height="15" fill="hsl(15,82%,62%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemory — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="202" width="5.30" height="15" fill="hsl(44,71%,69%)"><title>jdk.internal.misc.ScopedMemoryAccess.copyMemoryInternal — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="186" width="5.30" height="15" fill="hsl(27,67%,73%)"><title>jdk.internal.misc.Unsafe.copyMemory — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="170" width="5.30" height="15" fill="hsl(14,80%,66%)"><title>arrayof_jlong_disjoint_arraycopy — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="154" width="5.30" height="15" fill="hsl(30,81%,63%)"><title>forward_copy_longs — 7 сэмплов (0.4%)</title></rect>
+<rect x="12.00" y="250" width="12.86" height="15" fill="hsl(25,75%,75%)"><title>sun.nio.ch.IOUtil.writeFromNativeBuffer — 17 сэмплов (1.1%)</title></rect>
+<rect x="12.00" y="234" width="12.86" height="15" fill="hsl(13,75%,66%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write — 17 сэмплов (1.1%)</title></rect>
+<rect x="12.00" y="218" width="12.86" height="15" fill="hsl(11,73%,71%)"><title>sun.nio.ch.UnixFileDispatcherImpl.write0 — 17 сэмплов (1.1%)</title></rect>
+<rect x="12.00" y="202" width="12.86" height="15" fill="hsl(39,64%,66%)"><title>write — 17 сэмплов (1.1%)</title></rect>
+<text x="12" y="445" font-size="10" fill="#8a8984">JMH + async-profiler, event=cpu, 5 мс: это CPU-время. Ширина — доля сэмплов; ожидание диска не показано.</text>
+</svg>
