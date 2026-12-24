@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Replacement selection против обычных серий</title><desc>Серии на 64 и 256 МБ; последняя колонка даёт selection +50% памяти, то есть столько же записей в буфере, сколько у обычной сортировки.</desc>
+<rect width="820" height="440" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Replacement selection против обычных серий</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Серии на 64 и 256 МБ; последняя колонка даёт selection +50% памяти, то есть столько же записей в буфере, сколько у обычной сортировки.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">сортировка</text>
+<circle cx="176.0" cy="64.0" r="4" fill="#7b52ab"/>
+<text x="185.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">selection</text>
+<circle cx="259.6" cy="64.0" r="4" fill="#b07acb"/>
+<text x="268.6" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">selection +50% памяти</text>
+<line x1="82.0" y1="376.0" x2="790.0" y2="376.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="380.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="82.0" y1="300.5" x2="790.0" y2="300.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="304.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">2.5</text>
+<line x1="82.0" y1="225.0" x2="790.0" y2="225.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="229.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">5</text>
+<line x1="82.0" y1="149.5" x2="790.0" y2="149.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="153.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">7.5</text>
+<line x1="82.0" y1="74.0" x2="790.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="78.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<path d="M187.0,376.0 L187.0,138.4 Q187.0,134.4 191.0,134.4 L229.0,134.4 Q233.0,134.4 233.0,138.4 L233.0,376.0 Z" fill="#1b9e77"/>
+<text x="210.0" y="127.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">8</text>
+<path d="M236.0,376.0 L236.0,168.6 Q236.0,164.6 240.0,164.6 L278.0,164.6 Q282.0,164.6 282.0,168.6 L282.0,376.0 Z" fill="#7b52ab"/>
+<text x="259.0" y="157.6" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">7</text>
+<path d="M285.0,376.0 L285.0,229.0 Q285.0,225.0 289.0,225.0 L327.0,225.0 Q331.0,225.0 331.0,229.0 L331.0,376.0 Z" fill="#b07acb"/>
+<text x="308.0" y="218.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">5</text>
+<text x="259.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">64 МБ</text>
+<path d="M541.0,376.0 L541.0,138.4 Q541.0,134.4 545.0,134.4 L583.0,134.4 Q587.0,134.4 587.0,138.4 L587.0,376.0 Z" fill="#1b9e77"/>
+<text x="564.0" y="127.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">8</text>
+<path d="M590.0,376.0 L590.0,168.6 Q590.0,164.6 594.0,164.6 L632.0,164.6 Q636.0,164.6 636.0,168.6 L636.0,376.0 Z" fill="#7b52ab"/>
+<text x="613.0" y="157.6" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">7</text>
+<path d="M639.0,376.0 L639.0,229.0 Q639.0,225.0 643.0,225.0 L681.0,225.0 Q685.0,225.0 685.0,229.0 L685.0,376.0 Z" fill="#b07acb"/>
+<text x="662.0" y="218.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">5</text>
+<text x="613.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">256 МБ</text>
+<text x="436.0" y="422.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">начальных серий (меньше — лучше)</text>
+</svg>

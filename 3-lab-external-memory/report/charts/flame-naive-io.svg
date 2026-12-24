@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="310" viewBox="0 0 1240 310" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Флеймграф I/O: сырая сортировка</title><desc>256 МБ; ширина — байты файлового I/O, стек на каждый мегабайт.</desc>
+<rect width="1240" height="310" fill="#fcfcfb"/>
+<text x="12" y="28" font-size="16" font-weight="600" fill="#0b0b0b">Флеймграф I/O: сырая сортировка</text>
+<text x="12" y="47" font-size="11" fill="#8a8984">256 МБ; ширина — байты файлового I/O, стек на каждый мегабайт.</text>
+<text x="1228" y="28" font-size="11" fill="#52514e" text-anchor="end">1952 МБ I/O, 5 стеков</text>
+<rect x="12.00" y="250" width="1216.00" height="15" fill="hsl(11,66%,73%)"><title>org.lab.extmem.bench.FlameProbe.main — 1952.0 МБ (100.0%)</title></rect>
+<text x="15.00" y="262" font-size="9.5" fill="#241a12">FlameProbe.main</text>
+<rect x="12.00" y="234" width="1216.00" height="15" fill="hsl(50,66%,63%)"><title>org.lab.extmem.NaiveExternalSorter.sort — 1952.0 МБ (100.0%)</title></rect>
+<text x="15.00" y="246" font-size="9.5" fill="#241a12">NaiveExternalSorter.sort</text>
+<rect x="12.00" y="218" width="304.00" height="15" fill="hsl(17,82%,60%)"><title>org.lab.extmem.NaiveExternalSorter.generateRuns — 488.0 МБ (25.0%)</title></rect>
+<text x="15.00" y="230" font-size="9.5" fill="#241a12">NaiveExternalSorter.generateRuns</text>
+<rect x="12.00" y="202" width="152.00" height="15" fill="hsl(20,75%,62%)"><title>java.io.DataInputStream.readLong — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">DataInputStream.readLong</text>
+<rect x="12.00" y="186" width="152.00" height="15" fill="hsl(24,73%,63%)"><title>java.io.DataInputStream.readFully — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">DataInputStream.readFully</text>
+<rect x="12.00" y="170" width="152.00" height="15" fill="hsl(11,65%,63%)"><title>java.io.BufferedInputStream.read — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">BufferedInputStream.read</text>
+<rect x="12.00" y="154" width="152.00" height="15" fill="hsl(32,72%,68%)"><title>java.io.BufferedInputStream.implRead — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">BufferedInputStream.implRead</text>
+<rect x="12.00" y="138" width="152.00" height="15" fill="hsl(19,62%,65%)"><title>java.io.BufferedInputStream.read1 — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">BufferedInputStream.read1</text>
+<rect x="12.00" y="122" width="152.00" height="15" fill="hsl(14,74%,68%)"><title>java.io.BufferedInputStream.fill — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">BufferedInputStream.fill</text>
+<rect x="12.00" y="106" width="152.00" height="15" fill="hsl(14,65%,72%)"><title>org.lab.extmem.CountingInputStream.read — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">CountingInputStream.read</text>
+<rect x="12.00" y="202" width="152.00" height="15" fill="hsl(47,66%,69%)"><title>org.lab.extmem.NaiveExternalSorter.writeRun — 244.0 МБ (12.5%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">NaiveExternalSorter.writeRun</text>
+<rect x="12.00" y="186" width="147.64" height="15" fill="hsl(40,71%,67%)"><title>java.io.DataOutputStream.writeLong — 237.0 МБ (12.1%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">DataOutputStream.writeLong</text>
+<rect x="12.00" y="170" width="147.64" height="15" fill="hsl(43,74%,72%)"><title>java.io.BufferedOutputStream.write — 237.0 МБ (12.1%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">BufferedOutputStream.write</text>
+<rect x="12.00" y="154" width="147.64" height="15" fill="hsl(34,64%,61%)"><title>java.io.BufferedOutputStream.implWrite — 237.0 МБ (12.1%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">BufferedOutputStream.implW…</text>
+<rect x="12.00" y="138" width="147.64" height="15" fill="hsl(27,75%,67%)"><title>java.io.BufferedOutputStream.flushBuffer — 237.0 МБ (12.1%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">BufferedOutputStream.flush…</text>
+<rect x="12.00" y="122" width="147.64" height="15" fill="hsl(33,73%,71%)"><title>org.lab.extmem.CountingOutputStream.write — 237.0 МБ (12.1%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">CountingOutputStream.write</text>
+<rect x="12.00" y="186" width="4.36" height="15" fill="hsl(41,69%,67%)"><title>java.io.FilterOutputStream.close — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="170" width="4.36" height="15" fill="hsl(26,65%,60%)"><title>java.io.DataOutputStream.flush — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="154" width="4.36" height="15" fill="hsl(46,71%,63%)"><title>java.io.BufferedOutputStream.flush — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="138" width="4.36" height="15" fill="hsl(37,62%,68%)"><title>java.io.BufferedOutputStream.implFlush — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="122" width="4.36" height="15" fill="hsl(27,75%,67%)"><title>java.io.BufferedOutputStream.flushBuffer — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="106" width="4.36" height="15" fill="hsl(33,73%,71%)"><title>org.lab.extmem.CountingOutputStream.write — 7.0 МБ (0.4%)</title></rect>
+<rect x="12.00" y="218" width="912.00" height="15" fill="hsl(44,81%,60%)"><title>org.lab.extmem.NaiveExternalSorter.mergeAll — 1464.0 МБ (75.0%)</title></rect>
+<text x="15.00" y="230" font-size="9.5" fill="#241a12">NaiveExternalSorter.mergeAll</text>
+<rect x="12.00" y="202" width="912.00" height="15" fill="hsl(37,67%,60%)"><title>org.lab.extmem.NaiveExternalSorter.mergePair — 1464.0 МБ (75.0%)</title></rect>
+<text x="15.00" y="214" font-size="9.5" fill="#241a12">NaiveExternalSorter.mergePair</text>
+<rect x="12.00" y="186" width="456.00" height="15" fill="hsl(40,71%,67%)"><title>java.io.DataOutputStream.writeLong — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">DataOutputStream.writeLong</text>
+<rect x="12.00" y="170" width="456.00" height="15" fill="hsl(43,74%,72%)"><title>java.io.BufferedOutputStream.write — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">BufferedOutputStream.write</text>
+<rect x="12.00" y="154" width="456.00" height="15" fill="hsl(34,64%,61%)"><title>java.io.BufferedOutputStream.implWrite — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">BufferedOutputStream.implWrite</text>
+<rect x="12.00" y="138" width="456.00" height="15" fill="hsl(27,75%,67%)"><title>java.io.BufferedOutputStream.flushBuffer — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">BufferedOutputStream.flushBuffer</text>
+<rect x="12.00" y="122" width="456.00" height="15" fill="hsl(33,73%,71%)"><title>org.lab.extmem.CountingOutputStream.write — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">CountingOutputStream.write</text>
+<rect x="12.00" y="186" width="456.00" height="15" fill="hsl(28,67%,64%)"><title>org.lab.extmem.NaiveExternalSorter$RecordStream.advance — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="198" font-size="9.5" fill="#241a12">NaiveExternalSorter$RecordStream.advance</text>
+<rect x="12.00" y="170" width="456.00" height="15" fill="hsl(20,75%,62%)"><title>java.io.DataInputStream.readLong — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="182" font-size="9.5" fill="#241a12">DataInputStream.readLong</text>
+<rect x="12.00" y="154" width="456.00" height="15" fill="hsl(24,73%,63%)"><title>java.io.DataInputStream.readFully — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="166" font-size="9.5" fill="#241a12">DataInputStream.readFully</text>
+<rect x="12.00" y="138" width="456.00" height="15" fill="hsl(11,65%,63%)"><title>java.io.BufferedInputStream.read — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="150" font-size="9.5" fill="#241a12">BufferedInputStream.read</text>
+<rect x="12.00" y="122" width="456.00" height="15" fill="hsl(32,72%,68%)"><title>java.io.BufferedInputStream.implRead — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="134" font-size="9.5" fill="#241a12">BufferedInputStream.implRead</text>
+<rect x="12.00" y="106" width="456.00" height="15" fill="hsl(19,62%,65%)"><title>java.io.BufferedInputStream.read1 — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="118" font-size="9.5" fill="#241a12">BufferedInputStream.read1</text>
+<rect x="12.00" y="90" width="456.00" height="15" fill="hsl(14,74%,68%)"><title>java.io.BufferedInputStream.fill — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="102" font-size="9.5" fill="#241a12">BufferedInputStream.fill</text>
+<rect x="12.00" y="74" width="456.00" height="15" fill="hsl(14,65%,72%)"><title>org.lab.extmem.CountingInputStream.read — 732.0 МБ (37.5%)</title></rect>
+<text x="15.00" y="86" font-size="9.5" fill="#241a12">CountingInputStream.read</text>
+<text x="12" y="301" font-size="10" fill="#8a8984">IoProfiler: стек снимается каждые 1 МБ чтения/записи; ширина — байты файлового I/O.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Как растёт время сортировки с объёмом</title><desc>Бюджет памяти растёт вместе с файлом: 8, 32 и 64 МБ.</desc>
+<rect width="820" height="440" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Как растёт время сортировки с объёмом</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Бюджет памяти растёт вместе с файлом: 8, 32 и 64 МБ.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#eb6834"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">naive</text>
+<circle cx="144.0" cy="64.0" r="4" fill="#2a78d6"/>
+<text x="153.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">k=2</text>
+<circle cx="189.2" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="198.2" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">k=64</text>
+<line x1="82.0" y1="376.0" x2="790.0" y2="376.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="380.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="82.0" y1="300.5" x2="790.0" y2="300.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="304.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">5 000</text>
+<line x1="82.0" y1="225.0" x2="790.0" y2="225.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="229.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10 000</text>
+<line x1="82.0" y1="149.5" x2="790.0" y2="149.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="153.5" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">15 000</text>
+<line x1="82.0" y1="74.0" x2="790.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="78.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">20 000</text>
+<polyline points="200.0,364.2 436.0,330.3 672.0,125.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200.0" cy="364.2" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="200.0" y="354.2" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">784</text>
+<circle cx="436.0" cy="330.3" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="436.0" y="320.3" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">3 026</text>
+<circle cx="672.0" cy="125.9" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="672.0" y="115.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">16 566</text>
+<polyline points="200.0,369.8 436.0,347.8 672.0,242.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200.0" cy="369.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="200.0" y="359.8" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">410</text>
+<circle cx="436.0" cy="347.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="436.0" y="337.8" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1 870</text>
+<circle cx="672.0" cy="242.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="672.0" y="232.3" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">8 856</text>
+<polyline points="200.0,370.8 436.0,352.1 672.0,260.3" fill="none" stroke="#1b9e77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200.0" cy="370.8" r="4.5" fill="#1b9e77" stroke="#fcfcfb" stroke-width="2"/>
+<text x="200.0" y="360.8" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">343</text>
+<circle cx="436.0" cy="352.1" r="4.5" fill="#1b9e77" stroke="#fcfcfb" stroke-width="2"/>
+<text x="436.0" y="342.1" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1 585</text>
+<circle cx="672.0" cy="260.3" r="4.5" fill="#1b9e77" stroke="#fcfcfb" stroke-width="2"/>
+<text x="672.0" y="250.3" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">7 660</text>
+<text x="200.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">64 МБ</text>
+<text x="436.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">256 МБ</text>
+<text x="672.0" y="400.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">1 ГБ</text>
+<text x="436.0" y="422.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">мс (меньше — лучше)</text>
+</svg>

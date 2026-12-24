@@ -1,0 +1,175 @@
+[
+    {
+        "jmhVersion" : "1.36",
+        "benchmark" : "org.lab.extmem.bench.SearchBenchmark.pointLookup",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Xms1g",
+            "-Xmx1g",
+            "-Djava.io.tmpdir=/Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/build/tmp/jmh",
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+DebugNonSafepoints"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "impl" : "MEMORY"
+        },
+        "primaryMetric" : {
+            "score" : 0.14530003362322122,
+            "scoreError" : 0.03284816222667649,
+            "scoreConfidence" : [
+                0.11245187139654472,
+                0.17814819584989772
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.1439809068409503,
+                "50.0" : 0.14456790894791655,
+                "90.0" : 0.14735128508079687,
+                "95.0" : 0.14735128508079687,
+                "99.0" : 0.14735128508079687,
+                "99.9" : 0.14735128508079687,
+                "99.99" : 0.14735128508079687,
+                "99.999" : 0.14735128508079687,
+                "99.9999" : 0.14735128508079687,
+                "100.0" : 0.14735128508079687
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.14456790894791655,
+                    0.1439809068409503,
+                    0.14735128508079687
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.36",
+        "benchmark" : "org.lab.extmem.bench.SearchBenchmark.pointLookup",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Xms1g",
+            "-Xmx1g",
+            "-Djava.io.tmpdir=/Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/build/tmp/jmh",
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+DebugNonSafepoints"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "impl" : "NAIVE"
+        },
+        "primaryMetric" : {
+            "score" : 12.771341681400955,
+            "scoreError" : 2.5141706359686617,
+            "scoreConfidence" : [
+                10.257171045432294,
+                15.285512317369616
+            ],
+            "scorePercentiles" : {
+                "0.0" : 12.639535574853596,
+                "50.0" : 12.76003069848529,
+                "90.0" : 12.914458770863977,
+                "95.0" : 12.914458770863977,
+                "99.0" : 12.914458770863977,
+                "99.9" : 12.914458770863977,
+                "99.99" : 12.914458770863977,
+                "99.999" : 12.914458770863977,
+                "99.9999" : 12.914458770863977,
+                "100.0" : 12.914458770863977
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    12.639535574853596,
+                    12.76003069848529,
+                    12.914458770863977
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.36",
+        "benchmark" : "org.lab.extmem.bench.SearchBenchmark.pointLookup",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Xms1g",
+            "-Xmx1g",
+            "-Djava.io.tmpdir=/Users/vikperov/GolandProjects/itmo-java-course/3-lab-external-memory/build/tmp/jmh",
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+DebugNonSafepoints"
+        ],
+        "jdkVersion" : "21.0.13.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.13.1+2-LTS",
+        "warmupIterations" : 2,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "impl" : "INDEX"
+        },
+        "primaryMetric" : {
+            "score" : 0.5608596419912079,
+            "scoreError" : 0.08843438466936697,
+            "scoreConfidence" : [
+                0.4724252573218409,
+                0.6492940266605748
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.556570612091957,
+                "50.0" : 0.5598896219944282,
+                "90.0" : 0.5661186918872382,
+                "95.0" : 0.5661186918872382,
+                "99.0" : 0.5661186918872382,
+                "99.9" : 0.5661186918872382,
+                "99.99" : 0.5661186918872382,
+                "99.999" : 0.5661186918872382,
+                "99.9999" : 0.5661186918872382,
+                "100.0" : 0.5661186918872382
+            },
+            "scoreUnit" : "us/op",
+            "rawData" : [
+                [
+                    0.556570612091957,
+                    0.5598896219944282,
+                    0.5661186918872382
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

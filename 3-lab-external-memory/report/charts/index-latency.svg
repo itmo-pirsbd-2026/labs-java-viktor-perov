@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Латентность поиска по ключу</title><desc>Одна и та же сортированная таблица 64 и 256 МБ; 200 тыс. запросов, половина промахов. Логарифмическая шкала.</desc>
+<rect width="820" height="470" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Латентность поиска по ключу</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Одна и та же сортированная таблица 64 и 256 МБ; 200 тыс. запросов, половина промахов. Логарифмическая шкала.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#2a78d6"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">в памяти</text>
+<circle cx="163.2" cy="64.0" r="4" fill="#eb6834"/>
+<text x="172.2" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">бинарный по файлу</text>
+<circle cx="298.0" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="307.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 4 КБ</text>
+<circle cx="381.6" cy="64.0" r="4" fill="#8fbf3f"/>
+<text x="390.6" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 16 КБ</text>
+<circle cx="471.6" cy="64.0" r="4" fill="#b8860b"/>
+<text x="480.6" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 64 КБ</text>
+<circle cx="561.6" cy="64.0" r="4" fill="#7b52ab"/>
+<text x="570.6" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 256 КБ</text>
+<line x1="82.0" y1="406.0" x2="790.0" y2="406.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="410.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">100</text>
+<line x1="82.0" y1="258.2" x2="790.0" y2="258.2" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="262.2" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1 000</text>
+<line x1="82.0" y1="110.3" x2="790.0" y2="110.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="114.3" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10 000</text>
+<path d="M120.5,406.0 L120.5,374.9 Q120.5,370.9 124.5,370.9 L160.2,370.9 Q164.2,370.9 164.2,374.9 L164.2,406.0 Z" fill="#2a78d6"/>
+<text x="142.4" y="363.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">173</text>
+<path d="M167.2,406.0 L167.2,92.7 Q167.2,88.7 171.2,88.7 L206.8,88.7 Q210.8,88.7 210.8,92.7 L210.8,406.0 Z" fill="#eb6834"/>
+<text x="189.0" y="81.7" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">14002</text>
+<path d="M213.8,406.0 L213.8,286.8 Q213.8,282.8 217.8,282.8 L253.5,282.8 Q257.5,282.8 257.5,286.8 L257.5,406.0 Z" fill="#1b9e77"/>
+<text x="235.7" y="275.8" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">682</text>
+<path d="M260.5,406.0 L260.5,251.8 Q260.5,247.8 264.5,247.8 L300.2,247.8 Q304.2,247.8 304.2,251.8 L304.2,406.0 Z" fill="#8fbf3f"/>
+<text x="282.3" y="240.8" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1174</text>
+<path d="M307.2,406.0 L307.2,179.9 Q307.2,175.9 311.2,175.9 L346.8,175.9 Q350.8,175.9 350.8,179.9 L350.8,406.0 Z" fill="#b8860b"/>
+<text x="329.0" y="168.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">3599</text>
+<path d="M353.8,406.0 L353.8,103.9 Q353.8,99.9 357.8,99.9 L393.5,99.9 Q397.5,99.9 397.5,103.9 L397.5,406.0 Z" fill="#7b52ab"/>
+<text x="375.6" y="92.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">11755</text>
+<text x="259.0" y="430.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">64 МБ</text>
+<path d="M474.5,406.0 L474.5,348.0 Q474.5,344.0 478.5,344.0 L514.2,344.0 Q518.2,344.0 518.2,348.0 L518.2,406.0 Z" fill="#2a78d6"/>
+<text x="496.3" y="337.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">262</text>
+<path d="M521.2,406.0 L521.2,87.0 Q521.2,83.0 525.2,83.0 L560.8,83.0 Q564.8,83.0 564.8,87.0 L564.8,406.0 Z" fill="#eb6834"/>
+<text x="543.0" y="76.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">15310</text>
+<path d="M567.8,406.0 L567.8,269.1 Q567.8,265.1 571.8,265.1 L607.5,265.1 Q611.5,265.1 611.5,269.1 L611.5,406.0 Z" fill="#1b9e77"/>
+<text x="589.7" y="258.1" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">898</text>
+<path d="M614.5,406.0 L614.5,228.0 Q614.5,224.0 618.5,224.0 L654.2,224.0 Q658.2,224.0 658.2,228.0 L658.2,406.0 Z" fill="#8fbf3f"/>
+<text x="636.3" y="217.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1702</text>
+<path d="M661.2,406.0 L661.2,173.4 Q661.2,169.4 665.2,169.4 L700.8,169.4 Q704.8,169.4 704.8,173.4 L704.8,406.0 Z" fill="#b8860b"/>
+<text x="683.0" y="162.4" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">3982</text>
+<path d="M707.8,406.0 L707.8,96.5 Q707.8,92.5 711.8,92.5 L747.5,92.5 Q751.5,92.5 751.5,96.5 L751.5,406.0 Z" fill="#7b52ab"/>
+<text x="729.6" y="85.5" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">13201</text>
+<text x="613.0" y="430.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">256 МБ</text>
+<text x="436.0" y="452.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">нс на запрос (меньше — лучше)</text>
+</svg>

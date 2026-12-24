@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Обращений к файлу на один запрос</title><desc>Бинарный поиск делает log2(N) позиционных чтений, индекс блоков — одно.</desc>
+<rect width="820" height="400" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Обращений к файлу на один запрос</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Бинарный поиск делает log2(N) позиционных чтений, индекс блоков — одно.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#eb6834"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">бинарный по файлу</text>
+<circle cx="220.8" cy="64.0" r="4" fill="#1b9e77"/>
+<text x="229.8" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 4 КБ</text>
+<circle cx="304.4" cy="64.0" r="4" fill="#b8860b"/>
+<text x="313.4" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">блок 64 КБ</text>
+<line x1="82.0" y1="336.0" x2="790.0" y2="336.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="340.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1</text>
+<line x1="82.0" y1="154.1" x2="790.0" y2="154.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="158.1" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<path d="M187.0,336.0 L187.0,95.9 Q187.0,91.9 191.0,91.9 L229.0,91.9 Q233.0,91.9 233.0,95.9 L233.0,336.0 Z" fill="#eb6834"/>
+<text x="210.0" y="84.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">22.0</text>
+<path d="M236.0,336.0 L236.0,336.0 Q236.0,336.0 236.0,336.0 L282.0,336.0 Q282.0,336.0 282.0,336.0 L282.0,336.0 Z" fill="#1b9e77"/>
+<text x="259.0" y="329.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1.00</text>
+<path d="M285.0,336.0 L285.0,336.0 Q285.0,336.0 285.0,336.0 L331.0,336.0 Q331.0,336.0 331.0,336.0 L331.0,336.0 Z" fill="#b8860b"/>
+<text x="308.0" y="329.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1.00</text>
+<text x="259.0" y="360.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">64 МБ</text>
+<path d="M541.0,336.0 L541.0,89.0 Q541.0,85.0 545.0,85.0 L583.0,85.0 Q587.0,85.0 587.0,89.0 L587.0,336.0 Z" fill="#eb6834"/>
+<text x="564.0" y="78.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">24.0</text>
+<path d="M590.0,336.0 L590.0,336.0 Q590.0,336.0 590.0,336.0 L636.0,336.0 Q636.0,336.0 636.0,336.0 L636.0,336.0 Z" fill="#1b9e77"/>
+<text x="613.0" y="329.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1.00</text>
+<path d="M639.0,336.0 L639.0,336.0 Q639.0,336.0 639.0,336.0 L685.0,336.0 Q685.0,336.0 685.0,336.0 L685.0,336.0 Z" fill="#b8860b"/>
+<text x="662.0" y="329.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">1.00</text>
+<text x="613.0" y="360.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">256 МБ</text>
+<text x="436.0" y="382.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">чтений на запрос (меньше — лучше)</text>
+</svg>

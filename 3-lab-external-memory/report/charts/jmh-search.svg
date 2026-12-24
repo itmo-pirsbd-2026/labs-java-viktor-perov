@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>JMH: поиск по ключу, 1 млн записей</title><desc>Среднее время одной операции, 2 прогрева и 3 замера по секунде.</desc>
+<rect width="820" height="400" fill="#fcfcfb"/>
+<text x="82.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">JMH: поиск по ключу, 1 млн записей</text>
+<text x="82.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Среднее время одной операции, 2 прогрева и 3 замера по секунде.</text>
+<circle cx="86.0" cy="64.0" r="4" fill="#2a78d6"/>
+<text x="95.0" y="68.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">JMH</text>
+<line x1="82.0" y1="336.0" x2="790.0" y2="336.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="340.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="82.0" y1="248.7" x2="790.0" y2="248.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="252.7" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">5</text>
+<line x1="82.0" y1="161.3" x2="790.0" y2="161.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="165.3" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<line x1="82.0" y1="74.0" x2="790.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="78.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">15</text>
+<path d="M177.0,336.0 L177.0,336.0 Q177.0,333.5 179.5,333.5 L220.5,333.5 Q223.0,333.5 223.0,336.0 L223.0,336.0 Z" fill="#2a78d6"/>
+<text x="200.0" y="326.5" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">0.145</text>
+<text x="200.0" y="360.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">в памяти</text>
+<path d="M413.0,336.0 L413.0,116.9 Q413.0,112.9 417.0,112.9 L455.0,112.9 Q459.0,112.9 459.0,116.9 L459.0,336.0 Z" fill="#2a78d6"/>
+<text x="436.0" y="105.9" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">12.77</text>
+<text x="436.0" y="360.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">бинарный по файлу</text>
+<path d="M649.0,336.0 L649.0,330.2 Q649.0,326.2 653.0,326.2 L691.0,326.2 Q695.0,326.2 695.0,330.2 L695.0,336.0 Z" fill="#2a78d6"/>
+<text x="672.0" y="319.2" font-size="10" fill="#52514e" text-anchor="middle" font-weight="400">0.561</text>
+<text x="672.0" y="360.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">блок 4 КБ</text>
+<text x="436.0" y="382.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">мкс на запрос (меньше — лучше)</text>
+</svg>

@@ -1,0 +1,67 @@
+### index impl=memory file=sorted-unique-4m.bin block=64k queries=200000
+RESULT impl=memory block_kb=64 queries=200000 repeat=0 ns_per_op=172.7 p50_ns=166 p99_ns=375 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+RESULT impl=memory block_kb=64 queries=200000 repeat=1 ns_per_op=169.1 p50_ns=166 p99_ns=417 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+RESULT impl=memory block_kb=64 queries=200000 repeat=2 ns_per_op=179.8 p50_ns=166 p99_ns=417 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+### index impl=naive file=sorted-unique-4m.bin block=64k queries=200000
+RESULT impl=naive block_kb=64 queries=200000 repeat=0 ns_per_op=13951.5 p50_ns=13875 p99_ns=17375 reads_per_op=21.951 bytes_per_op=175.6 hit_rate=0.500 failures=0
+RESULT impl=naive block_kb=64 queries=200000 repeat=1 ns_per_op=13984.6 p50_ns=13917 p99_ns=17208 reads_per_op=21.951 bytes_per_op=175.6 hit_rate=0.500 failures=0
+RESULT impl=naive block_kb=64 queries=200000 repeat=2 ns_per_op=14002.0 p50_ns=13917 p99_ns=16958 reads_per_op=21.951 bytes_per_op=175.6 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-4m.bin block=4k queries=200000
+BUILD block_kb=4 entries=15625 elapsed_ms=26.7
+RESULT impl=index block_kb=4 queries=200000 repeat=0 ns_per_op=679.0 p50_ns=666 p99_ns=875 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=4 queries=200000 repeat=1 ns_per_op=679.3 p50_ns=666 p99_ns=917 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=4 queries=200000 repeat=2 ns_per_op=681.6 p50_ns=667 p99_ns=917 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-4m.bin block=16k queries=200000
+BUILD block_kb=16 entries=3907 elapsed_ms=13.8
+RESULT impl=index block_kb=16 queries=200000 repeat=0 ns_per_op=1172.9 p50_ns=1125 p99_ns=1542 reads_per_op=1.000 bytes_per_op=16383.1 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=16 queries=200000 repeat=1 ns_per_op=1174.5 p50_ns=1125 p99_ns=1583 reads_per_op=1.000 bytes_per_op=16383.1 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=16 queries=200000 repeat=2 ns_per_op=1185.7 p50_ns=1166 p99_ns=1583 reads_per_op=1.000 bytes_per_op=16383.1 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-4m.bin block=64k queries=200000
+BUILD block_kb=64 entries=977 elapsed_ms=8.8
+RESULT impl=index block_kb=64 queries=200000 repeat=0 ns_per_op=3525.4 p50_ns=3459 p99_ns=4459 reads_per_op=1.000 bytes_per_op=65518.1 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=64 queries=200000 repeat=1 ns_per_op=3598.6 p50_ns=3541 p99_ns=4875 reads_per_op=1.000 bytes_per_op=65518.1 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=64 queries=200000 repeat=2 ns_per_op=3538.4 p50_ns=3500 p99_ns=4542 reads_per_op=1.000 bytes_per_op=65518.1 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-4m.bin block=256k queries=200000
+BUILD block_kb=256 entries=245 elapsed_ms=5.6
+RESULT impl=index block_kb=256 queries=200000 repeat=0 ns_per_op=11755.3 p50_ns=11625 p99_ns=15166 reads_per_op=1.000 bytes_per_op=262003.2 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=256 queries=200000 repeat=1 ns_per_op=12351.0 p50_ns=12084 p99_ns=17833 reads_per_op=1.000 bytes_per_op=262003.2 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=256 queries=200000 repeat=2 ns_per_op=11748.2 p50_ns=11625 p99_ns=15000 reads_per_op=1.000 bytes_per_op=262003.2 hit_rate=0.500 failures=0
+### index impl=memory file=sorted-unique-16m.bin block=64k queries=200000
+RESULT impl=memory block_kb=64 queries=200000 repeat=0 ns_per_op=263.8 p50_ns=250 p99_ns=583 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+RESULT impl=memory block_kb=64 queries=200000 repeat=1 ns_per_op=262.5 p50_ns=250 p99_ns=583 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+RESULT impl=memory block_kb=64 queries=200000 repeat=2 ns_per_op=257.6 p50_ns=209 p99_ns=542 reads_per_op=0.000 bytes_per_op=0.0 hit_rate=0.500 failures=0
+### index impl=naive file=sorted-unique-16m.bin block=64k queries=200000
+RESULT impl=naive block_kb=64 queries=200000 repeat=0 ns_per_op=15309.8 p50_ns=15250 p99_ns=18625 reads_per_op=23.954 bytes_per_op=191.6 hit_rate=0.500 failures=0
+RESULT impl=naive block_kb=64 queries=200000 repeat=1 ns_per_op=15267.4 p50_ns=15208 p99_ns=18459 reads_per_op=23.954 bytes_per_op=191.6 hit_rate=0.500 failures=0
+RESULT impl=naive block_kb=64 queries=200000 repeat=2 ns_per_op=15415.5 p50_ns=15292 p99_ns=19208 reads_per_op=23.954 bytes_per_op=191.6 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-16m.bin block=4k queries=200000
+BUILD block_kb=4 entries=62500 elapsed_ms=73.4
+RESULT impl=index block_kb=4 queries=200000 repeat=0 ns_per_op=904.9 p50_ns=875 p99_ns=1334 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=4 queries=200000 repeat=1 ns_per_op=897.5 p50_ns=875 p99_ns=1333 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=4 queries=200000 repeat=2 ns_per_op=898.1 p50_ns=875 p99_ns=1333 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-16m.bin block=16k queries=200000
+BUILD block_kb=16 entries=15625 elapsed_ms=30.5
+RESULT impl=index block_kb=16 queries=200000 repeat=0 ns_per_op=1706.8 p50_ns=1667 p99_ns=2333 reads_per_op=1.000 bytes_per_op=16384.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=16 queries=200000 repeat=1 ns_per_op=1701.9 p50_ns=1666 p99_ns=2583 reads_per_op=1.000 bytes_per_op=16384.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=16 queries=200000 repeat=2 ns_per_op=1651.6 p50_ns=1625 p99_ns=2333 reads_per_op=1.000 bytes_per_op=16384.0 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-16m.bin block=64k queries=200000
+BUILD block_kb=64 entries=3907 elapsed_ms=14.6
+RESULT impl=index block_kb=64 queries=200000 repeat=0 ns_per_op=3996.9 p50_ns=3958 p99_ns=4875 reads_per_op=1.000 bytes_per_op=65533.3 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=64 queries=200000 repeat=1 ns_per_op=3982.4 p50_ns=3958 p99_ns=4875 reads_per_op=1.000 bytes_per_op=65533.3 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=64 queries=200000 repeat=2 ns_per_op=3978.3 p50_ns=3958 p99_ns=4833 reads_per_op=1.000 bytes_per_op=65533.3 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-16m.bin block=256k queries=200000
+BUILD block_kb=256 entries=977 elapsed_ms=9.2
+RESULT impl=index block_kb=256 queries=200000 repeat=0 ns_per_op=13165.4 p50_ns=13041 p99_ns=16042 reads_per_op=1.000 bytes_per_op=262075.8 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=256 queries=200000 repeat=1 ns_per_op=13632.9 p50_ns=13292 p99_ns=18750 reads_per_op=1.000 bytes_per_op=262075.8 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=256 queries=200000 repeat=2 ns_per_op=13200.8 p50_ns=13083 p99_ns=16167 reads_per_op=1.000 bytes_per_op=262075.8 hit_rate=0.500 failures=0
+### index impl=naive file=sorted-unique-64m.bin block=64k queries=100000
+RESULT impl=naive block_kb=64 queries=100000 repeat=0 ns_per_op=17151.5 p50_ns=17125 p99_ns=20666 reads_per_op=25.947 bytes_per_op=207.6 hit_rate=0.500 failures=0
+RESULT impl=naive block_kb=64 queries=100000 repeat=1 ns_per_op=17093.4 p50_ns=17042 p99_ns=20416 reads_per_op=25.947 bytes_per_op=207.6 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-64m.bin block=4k queries=100000
+BUILD block_kb=4 entries=250000 elapsed_ms=228.3
+RESULT impl=index block_kb=4 queries=100000 repeat=0 ns_per_op=872.4 p50_ns=834 p99_ns=1166 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=4 queries=100000 repeat=1 ns_per_op=869.6 p50_ns=833 p99_ns=1167 reads_per_op=1.000 bytes_per_op=4096.0 hit_rate=0.500 failures=0
+### index impl=index file=sorted-unique-64m.bin block=64k queries=100000
+BUILD block_kb=64 entries=15625 elapsed_ms=31.4
+RESULT impl=index block_kb=64 queries=100000 repeat=0 ns_per_op=4424.2 p50_ns=4417 p99_ns=6125 reads_per_op=1.000 bytes_per_op=65536.0 hit_rate=0.500 failures=0
+RESULT impl=index block_kb=64 queries=100000 repeat=1 ns_per_op=4273.0 p50_ns=4292 p99_ns=5208 reads_per_op=1.000 bytes_per_op=65536.0 hit_rate=0.500 failures=0
