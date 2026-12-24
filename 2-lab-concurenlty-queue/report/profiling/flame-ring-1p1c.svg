@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="262" viewBox="0 0 1200 262" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>RING, p1c1</title><desc>694 сэмплов; источник ring-1p1c.jfr</desc>
+<rect width="1200" height="262" fill="#fcfcfb"/>
+<text x="28" y="30" font-size="16" fill="#0b0b0b" font-weight="600">RING, p1c1</text>
+<text x="28" y="50" font-size="12" fill="#8a8984">694 сэмплов; источник ring-1p1c.jfr</text>
+<rect x="28.0" y="196.0" width="1144.0" height="20" fill="#1b9e77" fill-opacity="0.32" stroke="#fcfcfb" stroke-width="1"><title>все сэмплы — 694 сэмплов (100.0%)</title></rect>
+<text x="600.0" y="211.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">все сэмплы</text>
+<rect x="28.0" y="174.0" width="560.5" height="20" fill="#1b9e77" fill-opacity="0.43" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput — 340 сэмплов (49.0%)</title></rect>
+<text x="308.2" y="189.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput</text>
+<rect x="28.0" y="152.0" width="481.3" height="20" fill="#1b9e77" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub — 292 сэмплов (42.1%)</title></rect>
+<text x="268.7" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub</text>
+<rect x="28.0" y="130.0" width="481.3" height="20" fill="#1b9e77" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.producer1x1 — 292 сэмплов (42.1%)</title></rect>
+<text x="268.7" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark.producer1x1</text>
+<rect x="28.0" y="108.0" width="481.3" height="20" fill="#1b9e77" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.offer — 292 сэмплов (42.1%)</title></rect>
+<text x="268.7" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark$GroupState.offer</text>
+<rect x="28.0" y="86.0" width="481.3" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.RingQueue.offer — 292 сэмплов (42.1%)</title></rect>
+<text x="268.7" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">RingQueue.offer</text>
+<rect x="28.0" y="152.0" width="79.1" height="20" fill="#1b9e77" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub — 48 сэмплов (6.9%)</title></rect>
+<text x="67.6" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroug…</text>
+<rect x="28.0" y="130.0" width="79.1" height="20" fill="#1b9e77" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.consumer1x1 — 48 сэмплов (6.9%)</title></rect>
+<text x="67.6" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroug…</text>
+<rect x="28.0" y="108.0" width="79.1" height="20" fill="#1b9e77" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll — 48 сэмплов (6.9%)</title></rect>
+<text x="67.6" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroug…</text>
+<rect x="28.0" y="86.0" width="79.1" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.RingQueue.poll — 48 сэмплов (6.9%)</title></rect>
+<text x="67.6" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">RingQueue.p…</text>
+<rect x="28.0" y="174.0" width="443.4" height="20" fill="#1b9e77" fill-opacity="0.43" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial — 269 сэмплов (38.8%)</title></rect>
+<text x="249.7" y="189.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">DirectMethodHandle$Holder.invokeSpecial</text>
+<rect x="28.0" y="152.0" width="443.4" height="20" fill="#1b9e77" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput — 269 сэмплов (38.8%)</title></rect>
+<text x="249.7" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput</text>
+<rect x="28.0" y="130.0" width="441.8" height="20" fill="#1b9e77" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub — 268 сэмплов (38.6%)</title></rect>
+<text x="248.9" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub</text>
+<rect x="28.0" y="108.0" width="441.8" height="20" fill="#1b9e77" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.consumer1x1 — 268 сэмплов (38.6%)</title></rect>
+<text x="248.9" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark.consumer1x1</text>
+<rect x="28.0" y="86.0" width="441.8" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll — 268 сэмплов (38.6%)</title></rect>
+<text x="248.9" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark$GroupState.poll</text>
+<rect x="28.0" y="130.0" width="1.6" height="20" fill="#1b9e77" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub — 1 сэмплов (0.1%)</title></rect>
+<rect x="28.0" y="108.0" width="1.6" height="20" fill="#1b9e77" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.producer1x1 — 1 сэмплов (0.1%)</title></rect>
+<rect x="28.0" y="86.0" width="1.6" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.offer — 1 сэмплов (0.1%)</title></rect>
+<rect x="28.0" y="174.0" width="140.1" height="20" fill="#1b9e77" fill-opacity="0.43" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.LambdaForm$MH.0x000000880109a000.invokeExact_MT — 85 сэмплов (12.2%)</title></rect>
+<text x="98.1" y="189.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">0x000000880109a000.in…</text>
+<rect x="28.0" y="152.0" width="140.1" height="20" fill="#1b9e77" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.LambdaForm$MH.0x0000008801099c00.invoke — 85 сэмплов (12.2%)</title></rect>
+<text x="98.1" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">0x0000008801099c00.in…</text>
+<rect x="28.0" y="130.0" width="140.1" height="20" fill="#1b9e77" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial — 85 сэмплов (12.2%)</title></rect>
+<text x="98.1" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">DirectMethodHandle$Ho…</text>
+<rect x="28.0" y="108.0" width="140.1" height="20" fill="#1b9e77" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput — 85 сэмплов (12.2%)</title></rect>
+<text x="98.1" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchm…</text>
+<rect x="28.0" y="86.0" width="89.0" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub — 54 сэмплов (7.8%)</title></rect>
+<text x="72.5" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughp…</text>
+<rect x="28.0" y="86.0" width="51.1" height="20" fill="#1b9e77" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub — 31 сэмплов (4.5%)</title></rect>
+<text x="28" y="246" font-size="11" fill="#8a8984">Ширина — доля сэмплов, снизу вверх — стек вызовов. JFR jdk.ExecutionSample, только потоки producer-*/consumer-*.</text>
+</svg>

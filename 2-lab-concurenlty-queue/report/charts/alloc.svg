@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Аллокации по GC-профайлеру JMH</title><desc>Байт на операцию: группа 4P4C и одиночная пара offer + poll.</desc>
+<rect width="780" height="430" fill="#fcfcfb"/>
+<text x="78.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Аллокации по GC-профайлеру JMH</text>
+<text x="78.0" y="46.0" font-size="12" fill="#8a8984" text-anchor="start" font-weight="400">Байт на операцию: группа 4P4C и одиночная пара offer + poll.</text>
+<circle cx="434.0" cy="24.0" r="4" fill="#2a78d6"/>
+<text x="443.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">locked</text>
+<circle cx="498.0" cy="24.0" r="4" fill="#eb6834"/>
+<text x="507.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">linked</text>
+<circle cx="562.0" cy="24.0" r="4" fill="#1b9e77"/>
+<text x="571.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">ring</text>
+<line x1="78.0" y1="368.0" x2="750.0" y2="368.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="372.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="78.0" y1="267.3" x2="750.0" y2="267.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="271.3" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<line x1="78.0" y1="166.7" x2="750.0" y2="166.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="170.7" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">20</text>
+<line x1="78.0" y1="66.0" x2="750.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">30</text>
+<path d="M183.0,368.0 L183.0,368.0 Q183.0,367.3 183.7,367.3 L222.3,367.3 Q223.0,367.3 223.0,368.0 L223.0,368.0 Z" fill="#2a78d6"/>
+<text x="203.0" y="361.3" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">0</text>
+<path d="M226.0,368.0 L226.0,248.1 Q226.0,244.1 230.0,244.1 L262.0,244.1 Q266.0,244.1 266.0,248.1 L266.0,368.0 Z" fill="#eb6834"/>
+<text x="246.0" y="238.1" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">12.3</text>
+<path d="M269.0,368.0 L269.0,368.0 Q269.0,367.1 269.9,367.1 L308.1,367.1 Q309.0,367.1 309.0,368.0 L309.0,368.0 Z" fill="#1b9e77"/>
+<text x="289.0" y="361.1" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">0</text>
+<text x="246.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">4P4C</text>
+<path d="M519.0,368.0 L519.0,368.0 Q519.0,368.0 519.0,368.0 L559.0,368.0 Q559.0,368.0 559.0,368.0 L559.0,368.0 Z" fill="#2a78d6"/>
+<text x="539.0" y="362.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">0</text>
+<path d="M562.0,368.0 L562.0,130.4 Q562.0,126.4 566.0,126.4 L598.0,126.4 Q602.0,126.4 602.0,130.4 L602.0,368.0 Z" fill="#eb6834"/>
+<text x="582.0" y="120.4" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">24.0</text>
+<path d="M605.0,368.0 L605.0,368.0 Q605.0,368.0 605.0,368.0 L645.0,368.0 Q645.0,368.0 645.0,368.0 L645.0,368.0 Z" fill="#1b9e77"/>
+<text x="625.0" y="362.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="400">0</text>
+<text x="582.0" y="390.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">offer + poll</text>
+<text x="414.0" y="412.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">байт на операцию (меньше — лучше)</text>
+</svg>

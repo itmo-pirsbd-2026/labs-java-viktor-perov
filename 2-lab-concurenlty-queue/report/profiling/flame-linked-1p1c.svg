@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="262" viewBox="0 0 1200 262" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>LINKED, p1c1</title><desc>675 сэмплов; источник linked-1p1c.jfr</desc>
+<rect width="1200" height="262" fill="#fcfcfb"/>
+<text x="28" y="30" font-size="16" fill="#0b0b0b" font-weight="600">LINKED, p1c1</text>
+<text x="28" y="50" font-size="12" fill="#8a8984">675 сэмплов; источник linked-1p1c.jfr</text>
+<rect x="28.0" y="196.0" width="1144.0" height="20" fill="#eb6834" fill-opacity="0.32" stroke="#fcfcfb" stroke-width="1"><title>все сэмплы — 675 сэмплов (100.0%)</title></rect>
+<text x="600.0" y="211.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">все сэмплы</text>
+<rect x="28.0" y="174.0" width="998.2" height="20" fill="#eb6834" fill-opacity="0.43" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput — 589 сэмплов (87.3%)</title></rect>
+<text x="527.1" y="189.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput</text>
+<rect x="28.0" y="152.0" width="561.0" height="20" fill="#eb6834" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub — 331 сэмплов (49.0%)</title></rect>
+<text x="308.5" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub</text>
+<rect x="28.0" y="130.0" width="561.0" height="20" fill="#eb6834" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.consumer1x1 — 331 сэмплов (49.0%)</title></rect>
+<text x="308.5" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark.consumer1x1</text>
+<rect x="28.0" y="108.0" width="561.0" height="20" fill="#eb6834" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll — 331 сэмплов (49.0%)</title></rect>
+<text x="308.5" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark$GroupState.poll</text>
+<rect x="28.0" y="86.0" width="561.0" height="20" fill="#eb6834" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.LinkedQueue.poll — 331 сэмплов (49.0%)</title></rect>
+<text x="308.5" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">LinkedQueue.poll</text>
+<rect x="28.0" y="152.0" width="437.3" height="20" fill="#eb6834" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub — 258 сэмплов (38.2%)</title></rect>
+<text x="246.6" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub</text>
+<rect x="28.0" y="130.0" width="437.3" height="20" fill="#eb6834" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark.producer1x1 — 258 сэмплов (38.2%)</title></rect>
+<text x="246.6" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark.producer1x1</text>
+<rect x="28.0" y="108.0" width="437.3" height="20" fill="#eb6834" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.QueueThroughputBenchmark$GroupState.offer — 258 сэмплов (38.2%)</title></rect>
+<text x="246.6" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchmark$GroupState.offer</text>
+<rect x="28.0" y="86.0" width="437.3" height="20" fill="#eb6834" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.LinkedQueue.offer — 258 сэмплов (38.2%)</title></rect>
+<text x="246.6" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">LinkedQueue.offer</text>
+<rect x="28.0" y="174.0" width="145.8" height="20" fill="#eb6834" fill-opacity="0.43" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.LambdaForm$MH.0x000000f00109a000.invokeExact_MT — 86 сэмплов (12.7%)</title></rect>
+<text x="100.9" y="189.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">0x000000f00109a000.inv…</text>
+<rect x="28.0" y="152.0" width="145.8" height="20" fill="#eb6834" fill-opacity="0.54" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.LambdaForm$MH.0x000000f001099c00.invoke — 86 сэмплов (12.7%)</title></rect>
+<text x="100.9" y="167.0" font-size="10.5" fill="#0b0b0b" text-anchor="middle">0x000000f001099c00.inv…</text>
+<rect x="28.0" y="130.0" width="145.8" height="20" fill="#eb6834" fill-opacity="0.65" stroke="#fcfcfb" stroke-width="1"><title>java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial — 86 сэмплов (12.7%)</title></rect>
+<text x="100.9" y="145.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">DirectMethodHandle$Hol…</text>
+<rect x="28.0" y="108.0" width="145.8" height="20" fill="#eb6834" fill-opacity="0.76" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.p1c1_Throughput — 86 сэмплов (12.7%)</title></rect>
+<text x="100.9" y="123.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBenchma…</text>
+<rect x="28.0" y="86.0" width="118.6" height="20" fill="#eb6834" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub — 70 сэмплов (10.4%)</title></rect>
+<text x="87.3" y="101.0" font-size="10.5" fill="#fcfcfb" text-anchor="middle">QueueThroughputBe…</text>
+<rect x="28.0" y="86.0" width="27.1" height="20" fill="#eb6834" fill-opacity="0.87" stroke="#fcfcfb" stroke-width="1"><title>org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub — 16 сэмплов (2.4%)</title></rect>
+<text x="28" y="246" font-size="11" fill="#8a8984">Ширина — доля сэмплов, снизу вверх — стек вызовов. JFR jdk.ExecutionSample, только потоки producer-*/consumer-*.</text>
+</svg>

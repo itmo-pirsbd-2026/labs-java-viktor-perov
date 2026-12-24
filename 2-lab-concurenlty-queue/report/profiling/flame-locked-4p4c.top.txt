@@ -1,0 +1,7 @@
+# всего сэмплов: 110
+# листовые сэмплы: сколько раз кадр оказался листом стека
+   101   91.8%  jdk.internal.misc.Unsafe.getAndBitwiseAndInt
+     3    2.7%  java.util.ArrayDeque.grow
+     2    1.8%  java.util.concurrent.locks.LockSupport.unpark
+     2    1.8%  java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+     2    1.8%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub

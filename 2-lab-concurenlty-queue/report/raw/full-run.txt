@@ -1,0 +1,1733 @@
+# WARNING: JMH lock is ignored by user request, make sure no other JMH instances are running
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 2 threads (1 group; 1x "consumer1x1", 1x "producer1x1" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+# Parameters: (capacity = 2097152, impl = LOCKED, prefill = 65536)
+
+# Run progress: 0,00% complete, ETA 00:01:36
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 19336865,948 ops/s
+# Warmup Iteration   2: 14905741,207 ops/s
+# Warmup Iteration   3: 12958870,617 ops/s
+Iteration   1: 16946297,428 ops/s
+                 consumer1x1:        8131687,194 ops/s
+                 gc.alloc.rate:      105,319 MB/sec
+                 gc.alloc.rate.norm: 6,523 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+                 producer1x1:        8814610,234 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 16300479,733 ops/s
+                 consumer1x1:        7452593,233 ops/s
+                 gc.alloc.rate:      110,316 MB/sec
+                 gc.alloc.rate.norm: 7,098 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        8847886,500 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 13179890,188 ops/s
+                 consumer1x1:        6803754,925 ops/s
+                 gc.alloc.rate:      95,787 MB/sec
+                 gc.alloc.rate.norm: 7,623 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        6376135,262 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 12961158,911 ops/s
+                 consumer1x1:        6902636,849 ops/s
+                 gc.alloc.rate:      96,884 MB/sec
+                 gc.alloc.rate.norm: 7,841 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            2,000 ms
+                 producer1x1:        6058522,062 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 11341442,141 ops/s
+                 consumer1x1:        6576951,115 ops/s
+                 gc.alloc.rate:      100,816 MB/sec
+                 gc.alloc.rate.norm: 9,337 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        4764491,026 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+  14145853,680 ±(99.9%) 9170316,773 ops/s [Average]
+  (min, avg, max) = (11341442,141, 14145853,680, 16946297,428), stdev = 2381502,144
+  CI (99.9%): [4975536,907, 23316170,453] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+  7173524,663 ±(99.9%) 2406240,068 ops/s [Average]
+  (min, avg, max) = (6576951,115, 7173524,663, 8131687,194), stdev = 624892,904
+  CI (99.9%): [4767284,595, 9579764,731] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate":
+  101,824 ±(99.9%) 23,280 MB/sec [Average]
+  (min, avg, max) = (95,787, 101,824, 110,316), stdev = 6,046
+  CI (99.9%): [78,544, 125,105] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm":
+  7,685 ±(99.9%) 4,063 B/op [Average]
+  (min, avg, max) = (6,523, 7,685, 9,337), stdev = 1,055
+  CI (99.9%): [3,622, 11,748] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.count":
+  2,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 0,400, 1,000), stdev = 0,548
+  CI (99.9%): [2,000, 2,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.time":
+  4,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 0,800, 2,000), stdev = 1,095
+  CI (99.9%): [4,000, 4,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+  6972329,017 ±(99.9%) 6935637,927 ops/s [Average]
+  (min, avg, max) = (4764491,026, 6972329,017, 8847886,500), stdev = 1801163,144
+  CI (99.9%): [36691,090, 13907966,944] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 72,9%         RUNNABLE
+ 25,0%         TIMED_WAITING
+  2,1%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 25,0%  34,3% <stack is empty, everything is filtered?>
+ 21,5%  29,4% java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+  5,7%   7,8% java.util.concurrent.locks.AbstractQueuedSynchronizer.signalNext
+  5,7%   7,8% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub
+  5,1%   7,0% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+  4,9%   6,8% jdk.internal.misc.Unsafe.unpark
+  3,6%   5,0% jdk.internal.misc.Unsafe.park
+  0,7%   0,9% java.util.concurrent.locks.ReentrantLock$Sync.lock
+  0,2%   0,3% org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll
+  0,1%   0,2% java.lang.invoke.VarHandleGuards.guard_LII_Z
+  0,4%   0,6% <other>
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 25,0% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  2,1% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 2 threads (1 group; 1x "consumer1x1", 1x "producer1x1" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+# Parameters: (capacity = 2097152, impl = LINKED, prefill = 65536)
+
+# Run progress: 8,33% complete, ETA 00:01:29
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 236670077,840 ops/s
+# Warmup Iteration   2: 296118227,392 ops/s
+# Warmup Iteration   3: 440457383,618 ops/s
+Iteration   1: 469339244,475 ops/s
+                 consumer1x1:        234661446,469 ops/s
+                 gc.alloc.rate:      5370,271 MB/sec
+                 gc.alloc.rate.norm: 12,002 B/op
+                 gc.count:           5,000 counts
+                 gc.time:            6,000 ms
+                 producer1x1:        234677798,007 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 389253050,661 ops/s
+                 consumer1x1:        194634186,798 ops/s
+                 gc.alloc.rate:      4453,089 MB/sec
+                 gc.alloc.rate.norm: 12,001 B/op
+                 gc.count:           4,000 counts
+                 gc.time:            4,000 ms
+                 producer1x1:        194618863,863 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 374797276,150 ops/s
+                 consumer1x1:        187399333,506 ops/s
+                 gc.alloc.rate:      4288,464 MB/sec
+                 gc.alloc.rate.norm: 12,002 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+                 producer1x1:        187397942,643 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 372930364,940 ops/s
+                 consumer1x1:        186465619,830 ops/s
+                 gc.alloc.rate:      4267,176 MB/sec
+                 gc.alloc.rate.norm: 12,002 B/op
+                 gc.count:           4,000 counts
+                 gc.time:            3,000 ms
+                 producer1x1:        186464745,110 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 363922275,923 ops/s
+                 consumer1x1:        181608480,526 ops/s
+                 gc.alloc.rate:      4151,822 MB/sec
+                 gc.alloc.rate.norm: 12,025 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+                 producer1x1:        182313795,397 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+  394048442,430 ±(99.9%) 165799927,492 ops/s [Average]
+  (min, avg, max) = (363922275,923, 394048442,430, 469339244,475), stdev = 43057714,649
+  CI (99.9%): [228248514,938, 559848369,922] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+  196953813,426 ±(99.9%) 83124330,201 ops/s [Average]
+  (min, avg, max) = (181608480,526, 196953813,426, 234661446,469), stdev = 21587124,581
+  CI (99.9%): [113829483,225, 280078143,627] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate":
+  4506,164 ±(99.9%) 1905,548 MB/sec [Average]
+  (min, avg, max) = (4151,822, 4506,164, 5370,271), stdev = 494,865
+  CI (99.9%): [2600,617, 6411,712] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm":
+  12,006 ±(99.9%) 0,040 B/op [Average]
+  (min, avg, max) = (12,001, 12,006, 12,025), stdev = 0,010
+  CI (99.9%): [11,966, 12,047] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.count":
+  19,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (3,000, 3,800, 5,000), stdev = 0,837
+  CI (99.9%): [19,000, 19,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.time":
+  18,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (2,000, 3,600, 6,000), stdev = 1,517
+  CI (99.9%): [18,000, 18,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+  197094629,004 ±(99.9%) 82679458,809 ops/s [Average]
+  (min, avg, max) = (182313795,397, 197094629,004, 234677798,007), stdev = 21471592,893
+  CI (99.9%): [114415170,195, 279774087,813] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 74,8%         RUNNABLE
+ 25,0%         TIMED_WAITING
+  0,2%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 25,0%  33,4% <stack is empty, everything is filtered?>
+ 23,7%  31,7% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub
+ 15,9%  21,3% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+  8,8%  11,7% org.lab.queue.LinkedQueue.offer
+  0,9%   1,2% org.lab.queue.LinkedQueue.poll
+  0,2%   0,2% jdk.internal.misc.Unsafe.putIntVolatile
+  0,1%   0,1% java.lang.Object.hashCode
+  0,1%   0,1% org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll
+  0,1%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.isReleasable
+  0,1%   0,1% java.util.concurrent.ConcurrentHashMap$ValuesView.iterator
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 25,0% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  0,2% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 2 threads (1 group; 1x "consumer1x1", 1x "producer1x1" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p1c1
+# Parameters: (capacity = 2097152, impl = RING, prefill = 65536)
+
+# Run progress: 16,67% complete, ETA 00:01:21
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 354890971,383 ops/s
+# Warmup Iteration   2: 374481240,400 ops/s
+# Warmup Iteration   3: 369434438,486 ops/s
+Iteration   1: 368624788,463 ops/s
+                 consumer1x1:        184291616,107 ops/s
+                 gc.alloc.rate:      0,657 MB/sec
+                 gc.alloc.rate.norm: 0,002 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        184333172,356 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 366191669,216 ops/s
+                 consumer1x1:        183107042,780 ops/s
+                 gc.alloc.rate:      0,663 MB/sec
+                 gc.alloc.rate.norm: 0,002 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        183084626,436 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 368871226,544 ops/s
+                 consumer1x1:        184443038,780 ops/s
+                 gc.alloc.rate:      0,665 MB/sec
+                 gc.alloc.rate.norm: 0,002 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        184428187,765 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 369863921,879 ops/s
+                 consumer1x1:        184921938,542 ops/s
+                 gc.alloc.rate:      0,650 MB/sec
+                 gc.alloc.rate.norm: 0,002 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        184941983,337 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 368768732,068 ops/s
+                 consumer1x1:        184390294,531 ops/s
+                 gc.alloc.rate:      0,653 MB/sec
+                 gc.alloc.rate.norm: 0,002 B/op
+                 gc.count:           ≈ 0 counts
+                 producer1x1:        184378437,537 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1":
+  368464067,634 ±(99.9%) 5240207,350 ops/s [Average]
+  (min, avg, max) = (366191669,216, 368464067,634, 369863921,879), stdev = 1360865,208
+  CI (99.9%): [363223860,284, 373704274,984] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:consumer1x1":
+  184230786,148 ±(99.9%) 2593606,053 ops/s [Average]
+  (min, avg, max) = (183107042,780, 184230786,148, 184921938,542), stdev = 673551,256
+  CI (99.9%): [181637180,095, 186824392,200] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate":
+  0,658 ±(99.9%) 0,025 MB/sec [Average]
+  (min, avg, max) = (0,650, 0,658, 0,665), stdev = 0,007
+  CI (99.9%): [0,633, 0,683] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm":
+  0,002 ±(99.9%) 0,001 B/op [Average]
+  (min, avg, max) = (0,002, 0,002, 0,002), stdev = 0,001
+  CI (99.9%): [0,002, 0,002] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:producer1x1":
+  184233281,486 ±(99.9%) 2647372,772 ops/s [Average]
+  (min, avg, max) = (183084626,436, 184233281,486, 184941983,337), stdev = 687514,302
+  CI (99.9%): [181585908,714, 186880654,258] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p1c1:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 74,8%         RUNNABLE
+ 25,0%         TIMED_WAITING
+  0,2%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 25,0%  33,4% <stack is empty, everything is filtered?>
+ 24,7%  33,0% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub
+ 24,7%  33,0% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+  0,1%   0,2% jdk.internal.misc.Unsafe.putReferenceVolatile
+  0,1%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.enableWait
+  0,1%   0,1% java.lang.invoke.VarHandleReferences$FieldInstanceReadWrite.compareAndSet
+  0,1%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block
+  0,1%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer.reacquire
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 25,0% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  0,2% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 8 threads (1 group; 4x "consumer4x4", 4x "producer4x4" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+# Parameters: (capacity = 2097152, impl = LOCKED, prefill = 65536)
+
+# Run progress: 25,00% complete, ETA 00:01:13
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 109647039,801 ops/s
+# Warmup Iteration   2: 109598952,014 ops/s
+# Warmup Iteration   3: 112939231,998 ops/s
+Iteration   1: 112195114,390 ops/s
+                 consumer4x4:        55193644,139 ops/s
+                 gc.alloc.rate:      7,812 MB/sec
+                 gc.alloc.rate.norm: 0,073 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        57001470,251 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 112449668,843 ops/s
+                 consumer4x4:        55991919,050 ops/s
+                 gc.alloc.rate:      7,873 MB/sec
+                 gc.alloc.rate.norm: 0,073 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        56457749,793 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 112624737,021 ops/s
+                 consumer4x4:        56045726,908 ops/s
+                 gc.alloc.rate:      7,768 MB/sec
+                 gc.alloc.rate.norm: 0,072 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        56579010,112 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 112798893,185 ops/s
+                 consumer4x4:        55261618,271 ops/s
+                 gc.alloc.rate:      8,031 MB/sec
+                 gc.alloc.rate.norm: 0,075 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        57537274,914 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 112716892,155 ops/s
+                 consumer4x4:        56421318,301 ops/s
+                 gc.alloc.rate:      7,987 MB/sec
+                 gc.alloc.rate.norm: 0,074 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        56295573,854 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+  112557061,119 ±(99.9%) 925652,016 ops/s [Average]
+  (min, avg, max) = (112195114,390, 112557061,119, 112798893,185), stdev = 240388,889
+  CI (99.9%): [111631409,103, 113482713,134] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+  55782845,334 ±(99.9%) 2055051,877 ops/s [Average]
+  (min, avg, max) = (55193644,139, 55782845,334, 56421318,301), stdev = 533690,446
+  CI (99.9%): [53727793,457, 57837897,211] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate":
+  7,894 ±(99.9%) 0,433 MB/sec [Average]
+  (min, avg, max) = (7,768, 7,894, 8,031), stdev = 0,113
+  CI (99.9%): [7,461, 8,327] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm":
+  0,074 ±(99.9%) 0,004 B/op [Average]
+  (min, avg, max) = (0,072, 0,074, 0,075), stdev = 0,001
+  CI (99.9%): [0,070, 0,077] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+  56774215,785 ±(99.9%) 1926532,519 ops/s [Average]
+  (min, avg, max) = (56295573,854, 56774215,785, 57537274,914), stdev = 500314,377
+  CI (99.9%): [54847683,266, 58700748,304] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 67,1%         WAITING
+ 22,9%         RUNNABLE
+ 10,0%         TIMED_WAITING
+
+....[Thread state: WAITING].........................................................................
+ 67,1% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: RUNNABLE]........................................................................
+ 10,0%  43,7% <stack is empty, everything is filtered?>
+  4,0%  17,7% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+  3,6%  15,8% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+  3,6%  15,6% jdk.internal.misc.Unsafe.unpark
+  0,8%   3,7% java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+  0,7%   3,1% jdk.internal.misc.Unsafe.park
+  0,0%   0,2% java.util.concurrent.locks.ReentrantLock$Sync.lock
+  0,0%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block
+  0,0%   0,1% jdk.internal.misc.Unsafe.getAndAddInt
+  0,0%   0,1% java.lang.Object.hashCode
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 10,0% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 8 threads (1 group; 4x "consumer4x4", 4x "producer4x4" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+# Parameters: (capacity = 2097152, impl = LINKED, prefill = 65536)
+
+# Run progress: 33,33% complete, ETA 00:01:05
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 15214292,792 ops/s
+# Warmup Iteration   2: 15698647,329 ops/s
+# Warmup Iteration   3: 15339231,792 ops/s
+Iteration   1: 15877594,018 ops/s
+                 consumer4x4:        7857457,379 ops/s
+                 gc.alloc.rate:      184,849 MB/sec
+                 gc.alloc.rate.norm: 12,214 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        8020136,639 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 15524489,233 ops/s
+                 consumer4x4:        7551123,813 ops/s
+                 gc.alloc.rate:      183,766 MB/sec
+                 gc.alloc.rate.norm: 12,418 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        7973365,420 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 9618899,898 ops/s
+                 consumer4x4:        4668588,709 ops/s
+                 gc.alloc.rate:      114,111 MB/sec
+                 gc.alloc.rate.norm: 12,444 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            459,000 ms
+                 producer4x4:        4950311,189 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 14846349,369 ops/s
+                 consumer4x4:        7312978,204 ops/s
+                 gc.alloc.rate:      173,628 MB/sec
+                 gc.alloc.rate.norm: 12,269 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            72,000 ms
+                 producer4x4:        7533371,165 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 14863220,802 ops/s
+                 consumer4x4:        7359899,101 ops/s
+                 gc.alloc.rate:      172,721 MB/sec
+                 gc.alloc.rate.norm: 12,208 B/op
+                 gc.count:           4,000 counts
+                 gc.time:            61,000 ms
+                 producer4x4:        7503321,701 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+  14146110,664 ±(99.9%) 9892142,483 ops/s [Average]
+  (min, avg, max) = (9618899,898, 14146110,664, 15877594,018), stdev = 2568957,989
+  CI (99.9%): [4253968,181, 24038253,147] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+  6950009,441 ±(99.9%) 4979642,195 ops/s [Average]
+  (min, avg, max) = (4668588,709, 6950009,441, 7857457,379), stdev = 1293197,264
+  CI (99.9%): [1970367,246, 11929651,636] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate":
+  165,815 ±(99.9%) 113,358 MB/sec [Average]
+  (min, avg, max) = (114,111, 165,815, 184,849), stdev = 29,439
+  CI (99.9%): [52,457, 279,173] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm":
+  12,310 ±(99.9%) 0,435 B/op [Average]
+  (min, avg, max) = (12,208, 12,310, 12,444), stdev = 0,113
+  CI (99.9%): [11,876, 12,745] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.count":
+  7,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 1,400, 4,000), stdev = 1,673
+  CI (99.9%): [7,000, 7,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.time":
+  592,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 118,400, 459,000), stdev = 193,322
+  CI (99.9%): [592,000, 592,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+  7196101,223 ±(99.9%) 4921780,607 ops/s [Average]
+  (min, avg, max) = (4950311,189, 7196101,223, 8020136,639), stdev = 1278170,794
+  CI (99.9%): [2274320,615, 12117881,830] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 88,9%         RUNNABLE
+ 10,0%         TIMED_WAITING
+  1,1%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 27,0%  30,4% org.lab.queue.LinkedQueue.poll
+ 26,6%  29,9% org.lab.queue.LinkedQueue.offer
+ 12,7%  14,3% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+ 12,4%  13,9% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+ 10,0%  11,2% <stack is empty, everything is filtered?>
+  0,1%   0,1% java.util.concurrent.ConcurrentHashMap.replaceNode
+  0,0%   0,0% jdk.internal.misc.Unsafe.putReferenceVolatile
+  0,0%   0,0% jdk.internal.misc.Unsafe.park
+  0,0%   0,0% java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+  0,0%   0,0% jdk.internal.misc.Unsafe.unpark
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 10,0% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  1,1% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 8 threads (1 group; 4x "consumer4x4", 4x "producer4x4" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p4c4
+# Parameters: (capacity = 2097152, impl = RING, prefill = 65536)
+
+# Run progress: 41,67% complete, ETA 00:00:57
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 15757349,609 ops/s
+# Warmup Iteration   2: 15797820,334 ops/s
+# Warmup Iteration   3: 16043613,088 ops/s
+Iteration   1: 15935399,489 ops/s
+                 consumer4x4:        7869303,233 ops/s
+                 gc.alloc.rate:      1,370 MB/sec
+                 gc.alloc.rate.norm: 0,090 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        8066096,256 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 16507693,667 ops/s
+                 consumer4x4:        8336265,655 ops/s
+                 gc.alloc.rate:      1,381 MB/sec
+                 gc.alloc.rate.norm: 0,088 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        8171428,012 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 15876538,456 ops/s
+                 consumer4x4:        7862743,528 ops/s
+                 gc.alloc.rate:      1,343 MB/sec
+                 gc.alloc.rate.norm: 0,089 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        8013794,928 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 16219687,626 ops/s
+                 consumer4x4:        8104400,314 ops/s
+                 gc.alloc.rate:      1,362 MB/sec
+                 gc.alloc.rate.norm: 0,088 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        8115287,312 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 15804474,906 ops/s
+                 consumer4x4:        7880212,525 ops/s
+                 gc.alloc.rate:      1,374 MB/sec
+                 gc.alloc.rate.norm: 0,091 B/op
+                 gc.count:           ≈ 0 counts
+                 producer4x4:        7924262,381 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4":
+  16068758,829 ±(99.9%) 1122683,403 ops/s [Average]
+  (min, avg, max) = (15804474,906, 16068758,829, 16507693,667), stdev = 291557,315
+  CI (99.9%): [14946075,426, 17191442,232] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:consumer4x4":
+  8010585,051 ±(99.9%) 802385,460 ops/s [Average]
+  (min, avg, max) = (7862743,528, 8010585,051, 8336265,655), stdev = 208376,956
+  CI (99.9%): [7208199,590, 8812970,511] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate":
+  1,366 ±(99.9%) 0,055 MB/sec [Average]
+  (min, avg, max) = (1,343, 1,366, 1,381), stdev = 0,014
+  CI (99.9%): [1,311, 1,421] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm":
+  0,089 ±(99.9%) 0,006 B/op [Average]
+  (min, avg, max) = (0,088, 0,089, 0,091), stdev = 0,002
+  CI (99.9%): [0,083, 0,095] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:producer4x4":
+  8058173,778 ±(99.9%) 365572,900 ops/s [Average]
+  (min, avg, max) = (7924262,381, 8058173,778, 8171428,012), stdev = 94938,121
+  CI (99.9%): [7692600,878, 8423746,677] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p4c4:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 89,1%         RUNNABLE
+ 10,0%         TIMED_WAITING
+  0,9%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 31,2%  35,0% org.lab.queue.RingQueue.poll
+ 30,7%  34,5% org.lab.queue.RingQueue.offer
+ 10,0%  11,2% <stack is empty, everything is filtered?>
+  8,7%   9,8% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.producer4x4_thrpt_jmhStub
+  8,3%   9,3% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.consumer4x4_thrpt_jmhStub
+  0,0%   0,1% java.util.concurrent.LinkedBlockingQueue.take
+  0,0%   0,1% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p4c4_jmhTest.p4c4_Throughput
+  0,0%   0,1% jdk.internal.misc.Unsafe.unpark
+  0,0%   0,0% org.openjdk.jmh.results.ThroughputResult.<init>
+  0,0%   0,0% java.util.concurrent.locks.ReentrantLock$NonfairSync.initialTryLock
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 10,0% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  0,9% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 16 threads (1 group; 8x "consumer8x8", 8x "producer8x8" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p8c8
+# Parameters: (capacity = 2097152, impl = LOCKED, prefill = 65536)
+
+# Run progress: 50,00% complete, ETA 00:00:49
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 103592872,986 ops/s
+# Warmup Iteration   2: 96748916,086 ops/s
+# Warmup Iteration   3: 101117912,628 ops/s
+Iteration   1: 87946892,944 ops/s
+                 consumer8x8:        32936697,653 ops/s
+                 gc.alloc.rate:      616,902 MB/sec
+                 gc.alloc.rate.norm: 7,361 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            20,000 ms
+                 producer8x8:        55010195,290 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 110692876,108 ops/s
+                 consumer8x8:        39526706,498 ops/s
+                 gc.alloc.rate:      10,071 MB/sec
+                 gc.alloc.rate.norm: 0,095 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        71166169,610 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 95509419,396 ops/s
+                 consumer8x8:        32041834,148 ops/s
+                 gc.alloc.rate:      920,423 MB/sec
+                 gc.alloc.rate.norm: 10,127 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            129,000 ms
+                 producer8x8:        63467585,248 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 114571987,502 ops/s
+                 consumer8x8:        38333250,355 ops/s
+                 gc.alloc.rate:      10,758 MB/sec
+                 gc.alloc.rate.norm: 0,099 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        76238737,148 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: <failure>
+
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3482)
+	at java.base/java.util.ArrayDeque.grow(ArrayDeque.java:148)
+	at java.base/java.util.ArrayDeque.addLast(ArrayDeque.java:306)
+	at org.lab.queue.LockedQueue.offer(LockedQueue.java:24)
+	at org.lab.queue.bench.QueueThroughputBenchmark$GroupState.offer(QueueThroughputBenchmark.java:57)
+	at org.lab.queue.bench.QueueThroughputBenchmark.producer8x8(QueueThroughputBenchmark.java:113)
+	at org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.producer8x8_thrpt_jmhStub(QueueThroughputBenchmark_p8c8_jmhTest.java:231)
+	at org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.p8c8_Throughput(QueueThroughputBenchmark_p8c8_jmhTest.java:156)
+	at java.base/java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(DirectMethodHandle$Holder)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x0000000401036400.invoke(LambdaForm$MH)
+	at java.base/java.lang.invoke.LambdaForm$MH/0x0000000401035c00.invokeExact_MT(LambdaForm$MH)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invokeImpl(DirectMethodHandleAccessor.java:155)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.openjdk.jmh.runner.BenchmarkHandler$BenchmarkTask.call(BenchmarkHandler.java:527)
+	at org.openjdk.jmh.runner.BenchmarkHandler$BenchmarkTask.call(BenchmarkHandler.java:504)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8":
+  102180293,987 ±(99.9%) 81149516,375 ops/s [Average]
+  (min, avg, max) = (87946892,944, 102180293,987, 114571987,502), stdev = 12557977,486
+  CI (99.9%): [21030777,613, 183329810,362] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:consumer8x8":
+  35709622,164 ±(99.9%) 24349308,805 ops/s [Average]
+  (min, avg, max) = (32041834,148, 35709622,164, 39526706,498), stdev = 3768082,491
+  CI (99.9%): [11360313,358, 60058930,969] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate":
+  389,538 ±(99.9%) 2940,034 MB/sec [Average]
+  (min, avg, max) = (10,071, 389,538, 920,423), stdev = 454,973
+  CI (99.9%): [≈ 0, 3329,572] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm":
+  4,420 ±(99.9%) 33,075 B/op [Average]
+  (min, avg, max) = (0,095, 4,420, 10,127), stdev = 5,118
+  CI (99.9%): [≈ 0, 37,496] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.count":
+  5,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (≈ 0, 1,250, 3,000), stdev = 1,500
+  CI (99.9%): [5,000, 5,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.time":
+  149,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (≈ 0, 37,250, 129,000), stdev = 61,889
+  CI (99.9%): [149,000, 149,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:producer8x8":
+  66470671,824 ±(99.9%) 59905562,978 ops/s [Average]
+  (min, avg, max) = (55010195,290, 66470671,824, 76238737,148), stdev = 9270452,182
+  CI (99.9%): [6565108,846, 126376234,802] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 81,7%         WAITING
+ 12,8%         RUNNABLE
+  5,6%         TIMED_WAITING
+
+....[Thread state: WAITING].........................................................................
+ 81,7% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: RUNNABLE]........................................................................
+  5,6%  43,4% <stack is empty, everything is filtered?>
+  2,7%  21,1% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.producer8x8_thrpt_jmhStub
+  1,8%  14,0% jdk.internal.misc.Unsafe.unpark
+  1,4%  10,8% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.consumer8x8_thrpt_jmhStub
+  0,4%   3,1% jdk.internal.misc.Unsafe.park
+  0,4%   3,0% java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+  0,3%   2,1% java.util.concurrent.locks.AbstractQueuedSynchronizer.signalNext
+  0,2%   1,3% java.util.ArrayDeque.grow
+  0,0%   0,3% java.lang.Object.hashCode
+  0,0%   0,3% java.util.Arrays.copyOf
+  0,1%   0,6% <other>
+
+....[Thread state: TIMED_WAITING]...................................................................
+  5,6% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 16 threads (1 group; 8x "consumer8x8", 8x "producer8x8" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p8c8
+# Parameters: (capacity = 2097152, impl = LINKED, prefill = 65536)
+
+# Run progress: 58,33% complete, ETA 00:00:40
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 14676275,955 ops/s
+# Warmup Iteration   2: 14218156,667 ops/s
+# Warmup Iteration   3: 14108117,628 ops/s
+Iteration   1: 13650235,899 ops/s
+                 consumer8x8:        6441148,604 ops/s
+                 gc.alloc.rate:      166,723 MB/sec
+                 gc.alloc.rate.norm: 12,837 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            70,000 ms
+                 producer8x8:        7209087,295 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 13269358,876 ops/s
+                 consumer8x8:        6231817,289 ops/s
+                 gc.alloc.rate:      162,908 MB/sec
+                 gc.alloc.rate.norm: 12,901 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            88,000 ms
+                 producer8x8:        7037541,587 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 13993295,358 ops/s
+                 consumer8x8:        6686122,395 ops/s
+                 gc.alloc.rate:      169,082 MB/sec
+                 gc.alloc.rate.norm: 12,685 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            53,000 ms
+                 producer8x8:        7307172,963 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 13920737,958 ops/s
+                 consumer8x8:        6462626,965 ops/s
+                 gc.alloc.rate:      172,899 MB/sec
+                 gc.alloc.rate.norm: 13,022 B/op
+                 gc.count:           1,000 counts
+                 gc.time:            65,000 ms
+                 producer8x8:        7458110,993 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 13935885,100 ops/s
+                 consumer8x8:        6609441,365 ops/s
+                 gc.alloc.rate:      169,517 MB/sec
+                 gc.alloc.rate.norm: 12,773 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            76,000 ms
+                 producer8x8:        7326443,735 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8":
+  13753902,638 ±(99.9%) 1161258,011 ops/s [Average]
+  (min, avg, max) = (13269358,876, 13753902,638, 13993295,358), stdev = 301575,018
+  CI (99.9%): [12592644,627, 14915160,649] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:consumer8x8":
+  6486231,324 ±(99.9%) 673734,155 ops/s [Average]
+  (min, avg, max) = (6231817,289, 6486231,324, 6686122,395), stdev = 174966,620
+  CI (99.9%): [5812497,169, 7159965,478] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate":
+  168,226 ±(99.9%) 14,250 MB/sec [Average]
+  (min, avg, max) = (162,908, 168,226, 172,899), stdev = 3,701
+  CI (99.9%): [153,976, 182,476] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm":
+  12,844 ±(99.9%) 0,492 B/op [Average]
+  (min, avg, max) = (12,685, 12,844, 13,022), stdev = 0,128
+  CI (99.9%): [12,352, 13,336] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.count":
+  9,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (1,000, 1,800, 3,000), stdev = 0,837
+  CI (99.9%): [9,000, 9,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.time":
+  352,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (53,000, 70,400, 88,000), stdev = 12,973
+  CI (99.9%): [352,000, 352,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:producer8x8":
+  7267671,315 ±(99.9%) 601716,644 ops/s [Average]
+  (min, avg, max) = (7037541,587, 7267671,315, 7458110,993), stdev = 156263,902
+  CI (99.9%): [6665954,671, 7869387,959] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 93,1%         RUNNABLE
+  5,6%         TIMED_WAITING
+  1,3%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 36,4%  39,0% org.lab.queue.LinkedQueue.poll
+ 35,6%  38,2% org.lab.queue.LinkedQueue.offer
+  8,2%   8,8% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.producer8x8_thrpt_jmhStub
+  7,3%   7,9% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.consumer8x8_thrpt_jmhStub
+  5,6%   6,0% <stack is empty, everything is filtered?>
+  0,0%   0,0% org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll
+  0,0%   0,0% org.openjdk.jmh.runner.BenchmarkHandler$BenchmarkTask.call
+  0,0%   0,0% org.lab.queue.bench.QueueThroughputBenchmark$GroupState.offer
+  0,0%   0,0% java.util.concurrent.ThreadPoolExecutor$Worker.tryAcquire
+  0,0%   0,0% java.lang.invoke.VarHandleGuards.guard_LLL_Z
+
+....[Thread state: TIMED_WAITING]...................................................................
+  5,6% 100,0% jdk.internal.misc.Unsafe.park
+
+....[Thread state: WAITING].........................................................................
+  1,3% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 16 threads (1 group; 8x "consumer8x8", 8x "producer8x8" in each group), will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.lab.queue.bench.QueueThroughputBenchmark.p8c8
+# Parameters: (capacity = 2097152, impl = RING, prefill = 65536)
+
+# Run progress: 66,67% complete, ETA 00:00:32
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 14258119,776 ops/s
+# Warmup Iteration   2: 14608808,584 ops/s
+# Warmup Iteration   3: 14427300,330 ops/s
+Iteration   1: 14609060,692 ops/s
+                 consumer8x8:        7462972,917 ops/s
+                 gc.alloc.rate:      2,218 MB/sec
+                 gc.alloc.rate.norm: 0,160 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        7146087,775 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   2: 14311577,204 ops/s
+                 consumer8x8:        7141025,260 ops/s
+                 gc.alloc.rate:      2,358 MB/sec
+                 gc.alloc.rate.norm: 0,173 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        7170551,944 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   3: 14306360,861 ops/s
+                 consumer8x8:        7140663,221 ops/s
+                 gc.alloc.rate:      2,331 MB/sec
+                 gc.alloc.rate.norm: 0,171 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        7165697,640 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   4: 14463013,610 ops/s
+                 consumer8x8:        7217773,829 ops/s
+                 gc.alloc.rate:      2,355 MB/sec
+                 gc.alloc.rate.norm: 0,171 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        7245239,780 ops/s
+                 stack:              <delayed till summary>
+
+Iteration   5: 13931212,185 ops/s
+                 consumer8x8:        7016571,528 ops/s
+                 gc.alloc.rate:      2,204 MB/sec
+                 gc.alloc.rate.norm: 0,166 B/op
+                 gc.count:           ≈ 0 counts
+                 producer8x8:        6914640,657 ops/s
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8":
+  14324244,910 ±(99.9%) 972872,283 ops/s [Average]
+  (min, avg, max) = (13931212,185, 14324244,910, 14609060,692), stdev = 252651,843
+  CI (99.9%): [13351372,627, 15297117,194] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:consumer8x8":
+  7195801,351 ±(99.9%) 638636,575 ops/s [Average]
+  (min, avg, max) = (7016571,528, 7195801,351, 7462972,917), stdev = 165851,890
+  CI (99.9%): [6557164,776, 7834437,926] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate":
+  2,293 ±(99.9%) 0,292 MB/sec [Average]
+  (min, avg, max) = (2,204, 2,293, 2,358), stdev = 0,076
+  CI (99.9%): [2,001, 2,585] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm":
+  0,168 ±(99.9%) 0,021 B/op [Average]
+  (min, avg, max) = (0,160, 0,168, 0,173), stdev = 0,005
+  CI (99.9%): [0,147, 0,189] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:producer8x8":
+  7128443,559 ±(99.9%) 482581,631 ops/s [Average]
+  (min, avg, max) = (6914640,657, 7128443,559, 7245239,780), stdev = 125324,917
+  CI (99.9%): [6645861,928, 7611025,190] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueThroughputBenchmark.p8c8:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 93,2%         RUNNABLE
+  5,8%         TIMED_WAITING
+  1,1%         WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 36,5%  39,1% org.lab.queue.RingQueue.offer
+ 35,6%  38,2% org.lab.queue.RingQueue.poll
+  8,1%   8,7% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.consumer8x8_thrpt_jmhStub
+  7,3%   7,9% org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p8c8_jmhTest.producer8x8_thrpt_jmhStub
+  5,6%   6,0% <stack is empty, everything is filtered?>
+  0,0%   0,0% java.lang.Object.hashCode
+  0,0%   0,0% java.util.concurrent.ThreadPoolExecutor$Worker.tryAcquire
+  0,0%   0,0% jdk.internal.misc.Unsafe.unpark
+  0,0%   0,0% jdk.internal.misc.Unsafe.compareAndSetReference
+
+....[Thread state: TIMED_WAITING]...................................................................
+  5,6%  96,6% jdk.internal.misc.Unsafe.park
+  0,2%   3,4% java.lang.Thread.sleep0
+
+....[Thread state: WAITING].........................................................................
+  1,1% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Sampling time
+# Benchmark: org.lab.queue.bench.QueueLatencyBenchmark.offerPoll
+# Parameters: (impl = LOCKED)
+
+# Run progress: 75,00% complete, ETA 00:00:24
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 6,962 ±(99.9%) 0,036 ns/op
+# Warmup Iteration   2: 6,961 ±(99.9%) 0,027 ns/op
+# Warmup Iteration   3: 6,869 ±(99.9%) 0,025 ns/op
+Iteration   1: 6,857 ±(99.9%) 0,033 ns/op
+                 gc.alloc.rate:      0,557 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             26,696 ns/op
+                 p0.9999:            101,568 ns/op
+                 p1.00:              200,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   2: 6,839 ±(99.9%) 0,042 ns/op
+                 gc.alloc.rate:      0,564 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              8,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             24,000 ns/op
+                 p0.9999:            64,299 ns/op
+                 p1.00:              365,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   3: 6,878 ±(99.9%) 0,026 ns/op
+                 gc.alloc.rate:      0,557 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              8,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             26,797 ns/op
+                 p0.9999:            72,430 ns/op
+                 p1.00:              106,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   4: 6,866 ±(99.9%) 0,028 ns/op
+                 gc.alloc.rate:      0,564 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              8,000 ns/op
+                 p0.99:              9,000 ns/op
+                 p0.999:             24,000 ns/op
+                 p0.9999:            65,642 ns/op
+                 p1.00:              156,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   5: 6,960 ±(99.9%) 0,041 ns/op
+                 gc.alloc.rate:      0,558 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              8,000 ns/op
+                 p0.99:              9,000 ns/op
+                 p0.999:             32,000 ns/op
+                 p0.9999:            91,853 ns/op
+                 p1.00:              266,000 ns/op
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll":
+  N = 165894
+  mean =      6,880 ±(99.9%) 0,016 ns/op
+
+  Histogram, ns/op:
+    [  0,000,  25,000) = 165715 
+    [ 25,000,  50,000) = 156 
+    [ 50,000,  75,000) = 8 
+    [ 75,000, 100,000) = 6 
+    [100,000, 125,000) = 1 
+    [125,000, 150,000) = 3 
+    [150,000, 175,000) = 2 
+    [175,000, 200,000) = 0 
+    [200,000, 225,000) = 1 
+    [225,000, 250,000) = 0 
+    [250,000, 275,000) = 1 
+    [275,000, 300,000) = 0 
+    [300,000, 325,000) = 0 
+    [325,000, 350,000) = 0 
+    [350,000, 375,000) = 1 
+
+  Percentiles, ns/op:
+      p(0,0000) =      6,000 ns/op
+     p(50,0000) =      7,000 ns/op
+     p(90,0000) =      7,000 ns/op
+     p(95,0000) =      8,000 ns/op
+     p(99,0000) =      9,000 ns/op
+     p(99,9000) =     26,000 ns/op
+     p(99,9900) =     68,642 ns/op
+     p(99,9990) =    299,764 ns/op
+     p(99,9999) =    365,000 ns/op
+    p(100,0000) =    365,000 ns/op
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate":
+  0,560 ±(99.9%) 0,014 MB/sec [Average]
+  (min, avg, max) = (0,557, 0,560, 0,564), stdev = 0,004
+  CI (99.9%): [0,545, 0,574] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm":
+  0,004 ±(99.9%) 0,001 B/op [Average]
+  (min, avg, max) = (0,004, 0,004, 0,004), stdev = 0,001
+  CI (99.9%): [0,004, 0,004] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 66,7%         RUNNABLE
+ 33,3%         TIMED_WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 33,3%  50,0% <stack is empty, everything is filtered?>
+ 33,1%  49,6% org.lab.queue.bench.jmh_generated.QueueLatencyBenchmark_offerPoll_jmhTest.offerPoll_sample_jmhStub
+  0,1%   0,1% org.openjdk.jmh.runner.BenchmarkHandler$BenchmarkTask.call
+  0,1%   0,1% java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial
+  0,1%   0,1% jdk.internal.misc.Unsafe.getIntVolatile
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 33,3% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Sampling time
+# Benchmark: org.lab.queue.bench.QueueLatencyBenchmark.offerPoll
+# Parameters: (impl = LINKED)
+
+# Run progress: 83,33% complete, ETA 00:00:16
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 6,353 ±(99.9%) 0,326 ns/op
+# Warmup Iteration   2: 5,420 ±(99.9%) 0,200 ns/op
+# Warmup Iteration   3: 5,450 ±(99.9%) 0,188 ns/op
+Iteration   1: 5,472 ±(99.9%) 0,182 ns/op
+                 gc.alloc.rate:      3789,679 MB/sec
+                 gc.alloc.rate.norm: 24,004 B/op
+                 gc.count:           4,000 counts
+                 gc.time:            5,000 ms
+                 p0.00:              5,000 ns/op
+                 p0.50:              5,000 ns/op
+                 p0.90:              6,000 ns/op
+                 p0.95:              6,000 ns/op
+                 p0.99:              7,000 ns/op
+                 p0.999:             41,667 ns/op
+                 p0.9999:            77,800 ns/op
+                 p1.00:              1102,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   2: 5,701 ±(99.9%) 0,198 ns/op
+                 gc.alloc.rate:      3694,070 MB/sec
+                 gc.alloc.rate.norm: 24,004 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+                 p0.00:              5,000 ns/op
+                 p0.50:              6,000 ns/op
+                 p0.90:              6,000 ns/op
+                 p0.95:              6,000 ns/op
+                 p0.99:              7,000 ns/op
+                 p0.999:             46,780 ns/op
+                 p0.9999:            204,720 ns/op
+                 p1.00:              1146,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   3: 6,106 ±(99.9%) 0,153 ns/op
+                 gc.alloc.rate:      3502,229 MB/sec
+                 gc.alloc.rate.norm: 24,004 B/op
+                 gc.count:           2,000 counts
+                 gc.time:            2,000 ms
+                 p0.00:              5,000 ns/op
+                 p0.50:              6,000 ns/op
+                 p0.90:              6,000 ns/op
+                 p0.95:              6,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             41,297 ns/op
+                 p0.9999:            208,643 ns/op
+                 p1.00:              837,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   4: 6,214 ±(99.9%) 0,242 ns/op
+                 gc.alloc.rate:      3485,012 MB/sec
+                 gc.alloc.rate.norm: 24,004 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            2,000 ms
+                 p0.00:              5,000 ns/op
+                 p0.50:              6,000 ns/op
+                 p0.90:              6,000 ns/op
+                 p0.95:              6,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             44,304 ns/op
+                 p0.9999:            791,867 ns/op
+                 p1.00:              851,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   5: 6,146 ±(99.9%) 0,226 ns/op
+                 gc.alloc.rate:      3493,294 MB/sec
+                 gc.alloc.rate.norm: 24,004 B/op
+                 gc.count:           3,000 counts
+                 gc.time:            3,000 ms
+                 p0.00:              5,000 ns/op
+                 p0.50:              6,000 ns/op
+                 p0.90:              6,000 ns/op
+                 p0.95:              6,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             43,566 ns/op
+                 p0.9999:            271,236 ns/op
+                 p1.00:              1258,000 ns/op
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll":
+  N = 96249
+  mean =      5,918 ±(99.9%) 0,090 ns/op
+
+  Histogram, ns/op:
+    [   0,000,  125,000) = 96239 
+    [ 125,000,  250,000) = 3 
+    [ 250,000,  375,000) = 0 
+    [ 375,000,  500,000) = 0 
+    [ 500,000,  625,000) = 0 
+    [ 625,000,  750,000) = 1 
+    [ 750,000,  875,000) = 3 
+    [ 875,000, 1000,000) = 0 
+    [1000,000, 1125,000) = 1 
+    [1125,000, 1250,000) = 1 
+    [1250,000, 1375,000) = 1 
+    [1375,000, 1500,000) = 0 
+    [1500,000, 1625,000) = 0 
+    [1625,000, 1750,000) = 0 
+    [1750,000, 1875,000) = 0 
+
+  Percentiles, ns/op:
+      p(0,0000) =      5,000 ns/op
+     p(50,0000) =      6,000 ns/op
+     p(90,0000) =      6,000 ns/op
+     p(95,0000) =      6,000 ns/op
+     p(99,0000) =      7,000 ns/op
+     p(99,9000) =     43,000 ns/op
+     p(99,9900) =    143,250 ns/op
+     p(99,9990) =   1258,000 ns/op
+     p(99,9999) =   1258,000 ns/op
+    p(100,0000) =   1258,000 ns/op
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate":
+  3592,857 ±(99.9%) 540,257 MB/sec [Average]
+  (min, avg, max) = (3485,012, 3592,857, 3789,679), stdev = 140,303
+  CI (99.9%): [3052,600, 4133,113] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm":
+  24,004 ±(99.9%) 0,001 B/op [Average]
+  (min, avg, max) = (24,004, 24,004, 24,004), stdev = 0,001
+  CI (99.9%): [24,003, 24,004] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.count":
+  15,000 ±(99.9%) 0,001 counts [Sum]
+  (min, avg, max) = (2,000, 3,000, 4,000), stdev = 0,707
+  CI (99.9%): [15,000, 15,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.time":
+  15,000 ±(99.9%) 0,001 ms [Sum]
+  (min, avg, max) = (2,000, 3,000, 5,000), stdev = 1,225
+  CI (99.9%): [15,000, 15,000] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 66,7%         RUNNABLE
+ 33,3%         TIMED_WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 33,3%  50,0% <stack is empty, everything is filtered?>
+ 15,0%  22,5% org.lab.queue.bench.QueueLatencyBenchmark.offerPoll
+  9,0%  13,5% org.lab.queue.LinkedQueue.offer
+  8,9%  13,3% org.lab.queue.LinkedQueue.poll
+  0,2%   0,2% java.lang.Object.hashCode
+  0,1%   0,1% org.lab.queue.bench.jmh_generated.QueueLatencyBenchmark_offerPoll_jmhTest.offerPoll_sample_jmhStub
+  0,1%   0,1% java.util.concurrent.CyclicBarrier$Generation.<init>
+  0,1%   0,1% jdk.internal.misc.Unsafe.unpark
+  0,1%   0,1% java.lang.ref.Reference.refersTo0
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 33,3% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.13.1, OpenJDK 64-Bit Server VM, 21.0.13.1+2-LTS
+# VM invoker: /private/tmp/claude-501/lab2-tools/jdk21/Contents/Home/bin/java
+# VM options: -Djava.net.preferIPv4Stack=true -Djava.io.tmpdir=/tmp/claude-501 -Djmh.ignoreLock=true -Xms2g -Xmx2g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Sampling time
+# Benchmark: org.lab.queue.bench.QueueLatencyBenchmark.offerPoll
+# Parameters: (impl = RING)
+
+# Run progress: 91,67% complete, ETA 00:00:08
+# Fork: 1 of 1
+Picked up JAVA_TOOL_OPTIONS: -Djava.net.preferIPv4Stack=true
+# Warmup Iteration   1: 6,944 ±(99.9%) 0,127 ns/op
+# Warmup Iteration   2: 6,768 ±(99.9%) 0,030 ns/op
+# Warmup Iteration   3: 6,705 ±(99.9%) 0,031 ns/op
+Iteration   1: 6,688 ±(99.9%) 0,032 ns/op
+                 gc.alloc.rate:      0,555 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             31,572 ns/op
+                 p0.9999:            62,229 ns/op
+                 p1.00:              185,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   2: 6,715 ±(99.9%) 0,049 ns/op
+                 gc.alloc.rate:      0,555 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             29,635 ns/op
+                 p0.9999:            85,763 ns/op
+                 p1.00:              413,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   3: 6,720 ±(99.9%) 0,030 ns/op
+                 gc.alloc.rate:      0,556 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             29,000 ns/op
+                 p0.9999:            69,689 ns/op
+                 p1.00:              109,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   4: 6,690 ±(99.9%) 0,033 ns/op
+                 gc.alloc.rate:      0,554 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              9,000 ns/op
+                 p0.999:             28,490 ns/op
+                 p0.9999:            74,627 ns/op
+                 p1.00:              189,000 ns/op
+                 stack:              <delayed till summary>
+
+Iteration   5: 6,747 ±(99.9%) 0,034 ns/op
+                 gc.alloc.rate:      0,561 MB/sec
+                 gc.alloc.rate.norm: 0,004 B/op
+                 gc.count:           ≈ 0 counts
+                 p0.00:              6,000 ns/op
+                 p0.50:              7,000 ns/op
+                 p0.90:              7,000 ns/op
+                 p0.95:              7,000 ns/op
+                 p0.99:              8,000 ns/op
+                 p0.999:             28,677 ns/op
+                 p0.9999:            84,542 ns/op
+                 p1.00:              178,000 ns/op
+                 stack:              <delayed till summary>
+
+
+
+Result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll":
+  N = 172081
+  mean =      6,712 ±(99.9%) 0,016 ns/op
+
+  Histogram, ns/op:
+    [  0,000,  50,000) = 172007 
+    [ 50,000, 100,000) = 67 
+    [100,000, 150,000) = 3 
+    [150,000, 200,000) = 3 
+    [200,000, 250,000) = 0 
+    [250,000, 300,000) = 0 
+    [300,000, 350,000) = 0 
+    [350,000, 400,000) = 0 
+    [400,000, 450,000) = 1 
+
+  Percentiles, ns/op:
+      p(0,0000) =      6,000 ns/op
+     p(50,0000) =      7,000 ns/op
+     p(90,0000) =      7,000 ns/op
+     p(95,0000) =      7,000 ns/op
+     p(99,0000) =      8,000 ns/op
+     p(99,9000) =     29,000 ns/op
+     p(99,9900) =     72,584 ns/op
+     p(99,9990) =    251,536 ns/op
+     p(99,9999) =    413,000 ns/op
+    p(100,0000) =    413,000 ns/op
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate":
+  0,556 ±(99.9%) 0,010 MB/sec [Average]
+  (min, avg, max) = (0,554, 0,556, 0,561), stdev = 0,003
+  CI (99.9%): [0,546, 0,566] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm":
+  0,004 ±(99.9%) 0,001 B/op [Average]
+  (min, avg, max) = (0,004, 0,004, 0,004), stdev = 0,001
+  CI (99.9%): [0,004, 0,004] (assumes normal distribution)
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:gc.count":
+  ≈ 0 counts
+
+Secondary result "org.lab.queue.bench.QueueLatencyBenchmark.offerPoll:stack":
+Stack profiler:
+
+....[Thread state distributions]....................................................................
+ 66,7%         RUNNABLE
+ 33,3%         TIMED_WAITING
+
+....[Thread state: RUNNABLE]........................................................................
+ 33,3%  50,0% <stack is empty, everything is filtered?>
+ 32,6%  48,9% org.lab.queue.bench.QueueLatencyBenchmark.offerPoll
+  0,2%   0,2% org.lab.queue.bench.jmh_generated.QueueLatencyBenchmark_offerPoll_jmhTest.offerPoll_sample_jmhStub
+  0,2%   0,2% java.lang.Object.hashCode
+  0,1%   0,1% java.util.concurrent.locks.AbstractQueuedSynchronizer$Node.<init>
+  0,1%   0,1% java.lang.invoke.VarHandleGuards.guard_LLL_Z
+  0,1%   0,1% java.util.concurrent.ConcurrentHashMap.clear
+  0,1%   0,1% java.lang.reflect.Method.invoke
+  0,1%   0,1% org.openjdk.jmh.runner.InfraControlL2.announceWarmdownReady
+
+....[Thread state: TIMED_WAITING]...................................................................
+ 33,3% 100,0% jdk.internal.misc.Unsafe.park
+
+
+
+# Run complete. Total time: 00:01:38
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                           (capacity)  (impl)  (prefill)    Mode     Cnt          Score           Error   Units
+QueueThroughputBenchmark.p1c1                          2097152  LOCKED      65536   thrpt       5   14145853,680 ±   9170316,773   ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1              2097152  LOCKED      65536   thrpt       5    7173524,663 ±   2406240,068   ops/s
+QueueThroughputBenchmark.p1c1:gc.alloc.rate            2097152  LOCKED      65536   thrpt       5        101,824 ±        23,280  MB/sec
+QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm       2097152  LOCKED      65536   thrpt       5          7,685 ±         4,063    B/op
+QueueThroughputBenchmark.p1c1:gc.count                 2097152  LOCKED      65536   thrpt       5          2,000                  counts
+QueueThroughputBenchmark.p1c1:gc.time                  2097152  LOCKED      65536   thrpt       5          4,000                      ms
+QueueThroughputBenchmark.p1c1:producer1x1              2097152  LOCKED      65536   thrpt       5    6972329,017 ±   6935637,927   ops/s
+QueueThroughputBenchmark.p1c1:stack                    2097152  LOCKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p1c1                          2097152  LINKED      65536   thrpt       5  394048442,430 ± 165799927,492   ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1              2097152  LINKED      65536   thrpt       5  196953813,426 ±  83124330,201   ops/s
+QueueThroughputBenchmark.p1c1:gc.alloc.rate            2097152  LINKED      65536   thrpt       5       4506,164 ±      1905,548  MB/sec
+QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm       2097152  LINKED      65536   thrpt       5         12,006 ±         0,040    B/op
+QueueThroughputBenchmark.p1c1:gc.count                 2097152  LINKED      65536   thrpt       5         19,000                  counts
+QueueThroughputBenchmark.p1c1:gc.time                  2097152  LINKED      65536   thrpt       5         18,000                      ms
+QueueThroughputBenchmark.p1c1:producer1x1              2097152  LINKED      65536   thrpt       5  197094629,004 ±  82679458,809   ops/s
+QueueThroughputBenchmark.p1c1:stack                    2097152  LINKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p1c1                          2097152    RING      65536   thrpt       5  368464067,634 ±   5240207,350   ops/s
+QueueThroughputBenchmark.p1c1:consumer1x1              2097152    RING      65536   thrpt       5  184230786,148 ±   2593606,053   ops/s
+QueueThroughputBenchmark.p1c1:gc.alloc.rate            2097152    RING      65536   thrpt       5          0,658 ±         0,025  MB/sec
+QueueThroughputBenchmark.p1c1:gc.alloc.rate.norm       2097152    RING      65536   thrpt       5          0,002 ±         0,001    B/op
+QueueThroughputBenchmark.p1c1:gc.count                 2097152    RING      65536   thrpt       5            ≈ 0                  counts
+QueueThroughputBenchmark.p1c1:producer1x1              2097152    RING      65536   thrpt       5  184233281,486 ±   2647372,772   ops/s
+QueueThroughputBenchmark.p1c1:stack                    2097152    RING      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p4c4                          2097152  LOCKED      65536   thrpt       5  112557061,119 ±    925652,016   ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4              2097152  LOCKED      65536   thrpt       5   55782845,334 ±   2055051,877   ops/s
+QueueThroughputBenchmark.p4c4:gc.alloc.rate            2097152  LOCKED      65536   thrpt       5          7,894 ±         0,433  MB/sec
+QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm       2097152  LOCKED      65536   thrpt       5          0,074 ±         0,004    B/op
+QueueThroughputBenchmark.p4c4:gc.count                 2097152  LOCKED      65536   thrpt       5            ≈ 0                  counts
+QueueThroughputBenchmark.p4c4:producer4x4              2097152  LOCKED      65536   thrpt       5   56774215,785 ±   1926532,519   ops/s
+QueueThroughputBenchmark.p4c4:stack                    2097152  LOCKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p4c4                          2097152  LINKED      65536   thrpt       5   14146110,664 ±   9892142,483   ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4              2097152  LINKED      65536   thrpt       5    6950009,441 ±   4979642,195   ops/s
+QueueThroughputBenchmark.p4c4:gc.alloc.rate            2097152  LINKED      65536   thrpt       5        165,815 ±       113,358  MB/sec
+QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm       2097152  LINKED      65536   thrpt       5         12,310 ±         0,435    B/op
+QueueThroughputBenchmark.p4c4:gc.count                 2097152  LINKED      65536   thrpt       5          7,000                  counts
+QueueThroughputBenchmark.p4c4:gc.time                  2097152  LINKED      65536   thrpt       5        592,000                      ms
+QueueThroughputBenchmark.p4c4:producer4x4              2097152  LINKED      65536   thrpt       5    7196101,223 ±   4921780,607   ops/s
+QueueThroughputBenchmark.p4c4:stack                    2097152  LINKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p4c4                          2097152    RING      65536   thrpt       5   16068758,829 ±   1122683,403   ops/s
+QueueThroughputBenchmark.p4c4:consumer4x4              2097152    RING      65536   thrpt       5    8010585,051 ±    802385,460   ops/s
+QueueThroughputBenchmark.p4c4:gc.alloc.rate            2097152    RING      65536   thrpt       5          1,366 ±         0,055  MB/sec
+QueueThroughputBenchmark.p4c4:gc.alloc.rate.norm       2097152    RING      65536   thrpt       5          0,089 ±         0,006    B/op
+QueueThroughputBenchmark.p4c4:gc.count                 2097152    RING      65536   thrpt       5            ≈ 0                  counts
+QueueThroughputBenchmark.p4c4:producer4x4              2097152    RING      65536   thrpt       5    8058173,778 ±    365572,900   ops/s
+QueueThroughputBenchmark.p4c4:stack                    2097152    RING      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p8c8                          2097152  LOCKED      65536   thrpt       4  102180293,987 ±  81149516,375   ops/s
+QueueThroughputBenchmark.p8c8:consumer8x8              2097152  LOCKED      65536   thrpt       4   35709622,164 ±  24349308,805   ops/s
+QueueThroughputBenchmark.p8c8:gc.alloc.rate            2097152  LOCKED      65536   thrpt       4        389,538 ±      2940,034  MB/sec
+QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm       2097152  LOCKED      65536   thrpt       4          4,420 ±        33,075    B/op
+QueueThroughputBenchmark.p8c8:gc.count                 2097152  LOCKED      65536   thrpt       4          5,000                  counts
+QueueThroughputBenchmark.p8c8:gc.time                  2097152  LOCKED      65536   thrpt       4        149,000                      ms
+QueueThroughputBenchmark.p8c8:producer8x8              2097152  LOCKED      65536   thrpt       4   66470671,824 ±  59905562,978   ops/s
+QueueThroughputBenchmark.p8c8:stack                    2097152  LOCKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p8c8                          2097152  LINKED      65536   thrpt       5   13753902,638 ±   1161258,011   ops/s
+QueueThroughputBenchmark.p8c8:consumer8x8              2097152  LINKED      65536   thrpt       5    6486231,324 ±    673734,155   ops/s
+QueueThroughputBenchmark.p8c8:gc.alloc.rate            2097152  LINKED      65536   thrpt       5        168,226 ±        14,250  MB/sec
+QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm       2097152  LINKED      65536   thrpt       5         12,844 ±         0,492    B/op
+QueueThroughputBenchmark.p8c8:gc.count                 2097152  LINKED      65536   thrpt       5          9,000                  counts
+QueueThroughputBenchmark.p8c8:gc.time                  2097152  LINKED      65536   thrpt       5        352,000                      ms
+QueueThroughputBenchmark.p8c8:producer8x8              2097152  LINKED      65536   thrpt       5    7267671,315 ±    601716,644   ops/s
+QueueThroughputBenchmark.p8c8:stack                    2097152  LINKED      65536   thrpt                    NaN                     ---
+QueueThroughputBenchmark.p8c8                          2097152    RING      65536   thrpt       5   14324244,910 ±    972872,283   ops/s
+QueueThroughputBenchmark.p8c8:consumer8x8              2097152    RING      65536   thrpt       5    7195801,351 ±    638636,575   ops/s
+QueueThroughputBenchmark.p8c8:gc.alloc.rate            2097152    RING      65536   thrpt       5          2,293 ±         0,292  MB/sec
+QueueThroughputBenchmark.p8c8:gc.alloc.rate.norm       2097152    RING      65536   thrpt       5          0,168 ±         0,021    B/op
+QueueThroughputBenchmark.p8c8:gc.count                 2097152    RING      65536   thrpt       5            ≈ 0                  counts
+QueueThroughputBenchmark.p8c8:producer8x8              2097152    RING      65536   thrpt       5    7128443,559 ±    482581,631   ops/s
+QueueThroughputBenchmark.p8c8:stack                    2097152    RING      65536   thrpt                    NaN                     ---
+QueueLatencyBenchmark.offerPoll                            N/A  LOCKED        N/A  sample  165894          6,880 ±         0,016   ns/op
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate              N/A  LOCKED        N/A  sample       5          0,560 ±         0,014  MB/sec
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm         N/A  LOCKED        N/A  sample       5          0,004 ±         0,001    B/op
+QueueLatencyBenchmark.offerPoll:gc.count                   N/A  LOCKED        N/A  sample       5            ≈ 0                  counts
+QueueLatencyBenchmark.offerPoll:p0.00                      N/A  LOCKED        N/A  sample                  6,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.50                      N/A  LOCKED        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.90                      N/A  LOCKED        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.95                      N/A  LOCKED        N/A  sample                  8,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.99                      N/A  LOCKED        N/A  sample                  9,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.999                     N/A  LOCKED        N/A  sample                 26,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.9999                    N/A  LOCKED        N/A  sample                 68,642                   ns/op
+QueueLatencyBenchmark.offerPoll:p1.00                      N/A  LOCKED        N/A  sample                365,000                   ns/op
+QueueLatencyBenchmark.offerPoll:stack                      N/A  LOCKED        N/A  sample                    NaN                     ---
+QueueLatencyBenchmark.offerPoll                            N/A  LINKED        N/A  sample   96249          5,918 ±         0,090   ns/op
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate              N/A  LINKED        N/A  sample       5       3592,857 ±       540,257  MB/sec
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm         N/A  LINKED        N/A  sample       5         24,004 ±         0,001    B/op
+QueueLatencyBenchmark.offerPoll:gc.count                   N/A  LINKED        N/A  sample       5         15,000                  counts
+QueueLatencyBenchmark.offerPoll:gc.time                    N/A  LINKED        N/A  sample       5         15,000                      ms
+QueueLatencyBenchmark.offerPoll:p0.00                      N/A  LINKED        N/A  sample                  5,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.50                      N/A  LINKED        N/A  sample                  6,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.90                      N/A  LINKED        N/A  sample                  6,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.95                      N/A  LINKED        N/A  sample                  6,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.99                      N/A  LINKED        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.999                     N/A  LINKED        N/A  sample                 43,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.9999                    N/A  LINKED        N/A  sample                143,250                   ns/op
+QueueLatencyBenchmark.offerPoll:p1.00                      N/A  LINKED        N/A  sample               1258,000                   ns/op
+QueueLatencyBenchmark.offerPoll:stack                      N/A  LINKED        N/A  sample                    NaN                     ---
+QueueLatencyBenchmark.offerPoll                            N/A    RING        N/A  sample  172081          6,712 ±         0,016   ns/op
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate              N/A    RING        N/A  sample       5          0,556 ±         0,010  MB/sec
+QueueLatencyBenchmark.offerPoll:gc.alloc.rate.norm         N/A    RING        N/A  sample       5          0,004 ±         0,001    B/op
+QueueLatencyBenchmark.offerPoll:gc.count                   N/A    RING        N/A  sample       5            ≈ 0                  counts
+QueueLatencyBenchmark.offerPoll:p0.00                      N/A    RING        N/A  sample                  6,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.50                      N/A    RING        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.90                      N/A    RING        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.95                      N/A    RING        N/A  sample                  7,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.99                      N/A    RING        N/A  sample                  8,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.999                     N/A    RING        N/A  sample                 29,000                   ns/op
+QueueLatencyBenchmark.offerPoll:p0.9999                    N/A    RING        N/A  sample                 72,584                   ns/op
+QueueLatencyBenchmark.offerPoll:p1.00                      N/A    RING        N/A  sample                413,000                   ns/op
+QueueLatencyBenchmark.offerPoll:stack                      N/A    RING        N/A  sample                    NaN                     ---
+
+Benchmark result is saved to /Users/vikperov/GolandProjects/itmo-java-course/2-lab-concurenlty-queue/report/raw/results.json

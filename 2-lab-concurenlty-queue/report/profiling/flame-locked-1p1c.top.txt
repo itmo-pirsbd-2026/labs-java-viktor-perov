@@ -1,0 +1,10 @@
+# всего сэмплов: 240
+# листовые сэмплы: сколько раз кадр оказался листом стека
+   203   84.6%  java.util.ArrayDeque.addLast
+    20    8.3%  java.util.concurrent.locks.AbstractQueuedSynchronizer.signalNext
+     8    3.3%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.producer1x1_thrpt_jmhStub
+     3    1.2%  java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire
+     2    0.8%  java.util.concurrent.locks.LockSupport.park
+     2    0.8%  org.lab.queue.bench.QueueThroughputBenchmark.consumer1x1
+     1    0.4%  org.lab.queue.bench.jmh_generated.QueueThroughputBenchmark_p1c1_jmhTest.consumer1x1_thrpt_jmhStub
+     1    0.4%  org.lab.queue.bench.QueueThroughputBenchmark$GroupState.poll
