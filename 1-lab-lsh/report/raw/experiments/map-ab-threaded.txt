@@ -1,0 +1,19 @@
+Benchmark                                              (k)   Mode  Cnt          Score          Error   Units
+MapABBenchmark.v0Chm8Threads                            20  thrpt   15  304325349,658 ± 55423587,760   ops/s
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate              20  thrpt   15       6962,044 ±     1267,406  MB/sec
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate.norm         20  thrpt   15         24,000 ±        0,001    B/op
+MapABBenchmark.v0Chm8Threads:gc.count                   20  thrpt   15         85,000                 counts
+MapABBenchmark.v0Chm8Threads:gc.time                    20  thrpt   15         62,000                     ms
+MapABBenchmark.v0Chm8Threads                            32  thrpt   15   93759861,150 ±  9234986,642   ops/s
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate              32  thrpt   15       2164,339 ±      212,807  MB/sec
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate.norm         32  thrpt   15         24,219 ±        0,001    B/op
+MapABBenchmark.v0Chm8Threads:gc.count                   32  thrpt   15         27,000                 counts
+MapABBenchmark.v0Chm8Threads:gc.time                    32  thrpt   15         31,000                     ms
+MapABBenchmark.v1CustomMap8Threads                      20  thrpt   15  360412010,952 ±  2625121,807   ops/s
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate        20  thrpt   15          0,012 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate.norm   20  thrpt   15         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap8Threads:gc.count             20  thrpt   15            ≈ 0                 counts
+MapABBenchmark.v1CustomMap8Threads                      32  thrpt   15  233249722,515 ±  2242613,739   ops/s
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate        32  thrpt   15          0,012 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate.norm   32  thrpt   15         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap8Threads:gc.count             32  thrpt   15            ≈ 0                 counts

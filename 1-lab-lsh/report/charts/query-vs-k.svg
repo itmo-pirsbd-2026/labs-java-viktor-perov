@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Поиск в одном потоке: 50 000 векторов</title><desc>Среднее время одного запроса findDuplicates; логарифмическая шкала.</desc>
+<rect width="760" height="420" fill="#fcfcfb"/>
+<text x="78.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Поиск в одном потоке: 50 000 векторов</text>
+<circle cx="438.0" cy="46.0" r="4" fill="#2a78d6"/>
+<text x="447.0" y="50.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">baseline</text>
+<circle cx="516.0" cy="46.0" r="4" fill="#eb6834"/>
+<text x="525.0" y="50.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">optimized</text>
+<line x1="78.0" y1="358.0" x2="664.0" y2="358.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="362.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1</text>
+<line x1="78.0" y1="285.0" x2="664.0" y2="285.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="289.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10</text>
+<line x1="78.0" y1="212.0" x2="664.0" y2="212.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="216.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">100</text>
+<line x1="78.0" y1="139.0" x2="664.0" y2="139.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="143.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1 000</text>
+<line x1="78.0" y1="66.0" x2="664.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="68.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">10 000</text>
+<polyline points="111.9,78.0 195.6,112.3 279.3,144.0 363.0,160.7 446.7,170.2 530.4,181.1 614.1,189.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="111.9" cy="78.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="195.6" cy="112.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="279.3" cy="144.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="363.0" cy="160.7" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="446.7" cy="170.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="530.4" cy="181.1" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="614.1" cy="189.6" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="626.1" y="193.6" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">203</text>
+<polyline points="127.9,314.8 211.6,304.3 295.3,296.6 379.0,290.2 462.7,281.8 546.4,278.1 630.1,269.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="127.9" cy="314.8" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="211.6" cy="304.3" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="295.3" cy="296.6" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="379.0" cy="290.2" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="462.7" cy="281.8" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="546.4" cy="278.1" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="630.1" cy="269.4" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="642.1" y="273.4" font-size="11" fill="#52514e" text-anchor="start" font-weight="400">16.3</text>
+<text x="119.9" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=4</text>
+<text x="203.6" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=8</text>
+<text x="287.3" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=12</text>
+<text x="371.0" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=16</text>
+<text x="454.7" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=20</text>
+<text x="538.4" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=24</text>
+<text x="622.1" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=32</text>
+<text x="371.0" y="402.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">нс на запрос (логарифмическая шкала, меньше — лучше)</text>
+</svg>

@@ -1,0 +1,29 @@
+Hash accumulation strategies, standalone self-timed comparison.
+JDK 21.0.13.1, Apple M5 Pro. Each variant runs two 2-second rounds; the second
+round is reported. Values include loop and array-access overhead, so compare
+variants, not absolute numbers.
+
+k=12  branched             9.10 ns/op
+k=12  branchless-serial    9.07 ns/op
+k=12  branchless-4acc     10.75 ns/op
+k=12  branched-4acc        9.75 ns/op
+k=12  shift-reverse        7.38 ns/op
+
+k=20  branched            13.53 ns/op
+k=20  branchless-serial   13.91 ns/op
+k=20  branchless-4acc     14.44 ns/op
+k=20  branched-4acc       13.21 ns/op
+k=20  shift-reverse       10.16 ns/op
+
+k=32  branched            20.73 ns/op
+k=32  branchless-serial   21.65 ns/op
+k=32  branchless-4acc     20.62 ns/op
+k=32  branched-4acc       18.95 ns/op
+k=32  shift-reverse       14.53 ns/op
+
+Chosen variant: shift-reverse.
+  packed = (packed << 1) | (dot >= 0 ? 1 : 0)
+  hash = Long.reverse(packed) >>> (64 - k)
+One Long.reverse (RBIT on ARM64) restores the baseline bit layout. It beat the
+variable-shift OR by 19% (k=12), 25% (k=20) and 30% (k=32) in this harness, and
+the JMH query benchmark confirmed 21-30% lower latency.

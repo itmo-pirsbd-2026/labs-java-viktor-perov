@@ -1,0 +1,22 @@
+### LoadTest impl=BASELINE k=12 dataset=200000 threads=1,4,8 duration=10 warmup=3
+LoadTest impl=BASELINE k=12 dataset=200000 threads=[1, 4, 8] duration=10s warmup=3s writePercent=0 (read)
+RESULT impl=BASELINE k=12 dataset=200000 mode=read threads=1 duration_s=10.0 ops=2994409 qps=299140 mean_ns=3342.92 p50_ns=3311.67 p99_ns=3605.27 p999_ns=4638.67 process_cpu_cores_avg=1.03 process_cpu_fraction_peak=0.083 heap_peak_mb=1241.4 heap_retained_mb=11.4 build_ms=20.687 build_retained_mb=0.98 gc_count=82 gc_ms=60
+RESULT impl=BASELINE k=12 dataset=200000 mode=read threads=4 duration_s=10.0 ops=10885416 qps=1087450 mean_ns=919.58 p50_ns=3647.68 p99_ns=3856.85 p999_ns=3908.35 process_cpu_cores_avg=4.05 process_cpu_fraction_peak=0.283 heap_peak_mb=1265.7 heap_retained_mb=11.6 build_ms=19.643 build_retained_mb=0.98 gc_count=299 gc_ms=212
+RESULT impl=BASELINE k=12 dataset=200000 mode=read threads=8 duration_s=10.0 ops=16967949 qps=1695944 mean_ns=589.64 p50_ns=4677.22 p99_ns=5870.39 p999_ns=6187.35 process_cpu_cores_avg=7.86 process_cpu_fraction_peak=0.534 heap_peak_mb=1308.8 heap_retained_mb=11.6 build_ms=16.752 build_retained_mb=0.98 gc_count=466 gc_ms=328
+### LoadTest impl=BASELINE k=32 dataset=200000 threads=8 duration=10 warmup=3
+LoadTest impl=BASELINE k=32 dataset=200000 threads=[8] duration=10s warmup=3s writePercent=0 (read)
+RESULT impl=BASELINE k=32 dataset=200000 mode=read threads=8 duration_s=10.0 ops=50606517 qps=5055564 mean_ns=197.80 p50_ns=1473.00 p99_ns=2348.14 p999_ns=3106.86 process_cpu_cores_avg=7.95 process_cpu_fraction_peak=0.583 heap_peak_mb=1309.6 heap_retained_mb=11.5 build_ms=26.941 build_retained_mb=1.03 gc_count=269 gc_ms=173
+### LoadTest impl=BASELINE k=12 dataset=200000 threads=8 duration=10 warmup=3 writePercent=5
+LoadTest impl=BASELINE k=12 dataset=200000 threads=[8] duration=10s warmup=3s writePercent=5 (mixed)
+RESULT impl=BASELINE k=12 dataset=200000 mode=mixed threads=8 duration_s=10.0 ops=4820243 qps=481646 mean_ns=2076.22 p50_ns=16579.80 p99_ns=21787.89 p999_ns=23382.55 process_cpu_cores_avg=4.12 process_cpu_fraction_peak=0.293 heap_peak_mb=1321.5 heap_retained_mb=26.0 build_ms=22.605 build_retained_mb=0.98 gc_count=264 gc_ms=237
+### LoadTest impl=OPTIMIZED k=12 dataset=200000 threads=1,4,8 duration=10 warmup=3
+LoadTest impl=OPTIMIZED k=12 dataset=200000 threads=[1, 4, 8] duration=10s warmup=3s writePercent=0 (read)
+RESULT impl=OPTIMIZED k=12 dataset=200000 mode=read threads=1 duration_s=10.0 ops=1117097973 qps=111597643 mean_ns=8.96 p50_ns=8.90 p99_ns=10.22 p999_ns=14.11 process_cpu_cores_avg=1.00 process_cpu_fraction_peak=0.077 heap_peak_mb=25.3 heap_retained_mb=15.1 build_ms=15.577 build_retained_mb=0.95 gc_count=0 gc_ms=0
+RESULT impl=OPTIMIZED k=12 dataset=200000 mode=read threads=4 duration_s=10.0 ops=4008344194 qps=400631683 mean_ns=2.50 p50_ns=10.03 p99_ns=13.49 p999_ns=20.70 process_cpu_cores_avg=4.00 process_cpu_fraction_peak=0.296 heap_peak_mb=62.5 heap_retained_mb=20.3 build_ms=7.540 build_retained_mb=0.95 gc_count=0 gc_ms=0
+RESULT impl=OPTIMIZED k=12 dataset=200000 mode=read threads=8 duration_s=10.0 ops=6290859980 qps=628766100 mean_ns=1.59 p50_ns=11.32 p99_ns=17.97 p999_ns=23.66 process_cpu_cores_avg=7.99 process_cpu_fraction_peak=0.573 heap_peak_mb=111.5 heap_retained_mb=24.3 build_ms=3.529 build_retained_mb=0.95 gc_count=0 gc_ms=0
+### LoadTest impl=OPTIMIZED k=32 dataset=200000 threads=8 duration=10 warmup=3
+LoadTest impl=OPTIMIZED k=32 dataset=200000 threads=[8] duration=10s warmup=3s writePercent=0 (read)
+RESULT impl=OPTIMIZED k=32 dataset=200000 mode=read threads=8 duration_s=10.0 ops=2437559961 qps=243631232 mean_ns=4.10 p50_ns=29.44 p99_ns=43.59 p999_ns=62.41 process_cpu_cores_avg=7.99 process_cpu_fraction_peak=0.585 heap_peak_mb=101.4 heap_retained_mb=17.1 build_ms=18.872 build_retained_mb=1.03 gc_count=0 gc_ms=0
+### LoadTest impl=OPTIMIZED k=12 dataset=200000 threads=8 duration=10 warmup=3 writePercent=5
+LoadTest impl=OPTIMIZED k=12 dataset=200000 threads=[8] duration=10s warmup=3s writePercent=5 (mixed)
+RESULT impl=OPTIMIZED k=12 dataset=200000 mode=mixed threads=8 duration_s=10.0 ops=22651310 qps=2263996 mean_ns=441.70 p50_ns=3501.40 p99_ns=5262.83 p999_ns=6470.61 process_cpu_cores_avg=3.57 process_cpu_fraction_peak=0.256 heap_peak_mb=1396.4 heap_retained_mb=97.3 build_ms=8.795 build_retained_mb=0.95 gc_count=221 gc_ms=332

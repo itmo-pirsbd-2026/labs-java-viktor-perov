@@ -1,0 +1,2182 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" width="1100" height="678" onload="init(evt)" viewBox="0 0 1100 678" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<!-- Flame graph stack visualization. See https://github.com/brendangregg/FlameGraph for latest version, and http://www.brendangregg.com/flamegraphs.html for examples. -->
+<!-- NOTES:  -->
+<defs>
+	<linearGradient id="background" y1="0" y2="1" x1="0" x2="0" >
+		<stop stop-color="#eeeeee" offset="5%" />
+		<stop stop-color="#eeeeb0" offset="95%" />
+	</linearGradient>
+</defs>
+<style type="text/css">
+	text { font-family:Verdana; font-size:12px; fill:rgb(0,0,0); }
+	#search, #ignorecase { opacity:0.1; cursor:pointer; }
+	#search:hover, #search.show, #ignorecase:hover, #ignorecase.show { opacity:1; }
+	#subtitle { text-anchor:middle; font-color:rgb(160,160,160); }
+	#title { text-anchor:middle; font-size:17px}
+	#unzoom { cursor:pointer; }
+	#frames > *:hover { stroke:black; stroke-width:0.5; cursor:pointer; }
+	.hide { display:none; }
+	.parent { opacity:0.5; }
+</style>
+<script type="text/ecmascript">
+<![CDATA[
+	"use strict";
+	var details, searchbtn, unzoombtn, matchedtxt, svg, searching, currentSearchTerm, ignorecase, ignorecaseBtn;
+	function init(evt) {
+		details = document.getElementById("details").firstChild;
+		searchbtn = document.getElementById("search");
+		ignorecaseBtn = document.getElementById("ignorecase");
+		unzoombtn = document.getElementById("unzoom");
+		matchedtxt = document.getElementById("matched");
+		svg = document.getElementsByTagName("svg")[0];
+		searching = 0;
+		currentSearchTerm = null;
+
+		// use GET parameters to restore a flamegraphs state.
+		var params = get_params();
+		if (params.x && params.y)
+			zoom(find_group(document.querySelector('[x="' + params.x + '"][y="' + params.y + '"]')));
+                if (params.s) search(params.s);
+	}
+
+	// event listeners
+	window.addEventListener("click", function(e) {
+		var target = find_group(e.target);
+		if (target) {
+			if (target.nodeName == "a") {
+				if (e.ctrlKey === false) return;
+				e.preventDefault();
+			}
+			if (target.classList.contains("parent")) unzoom(true);
+			zoom(target);
+			if (!document.querySelector('.parent')) {
+				// we have basically done a clearzoom so clear the url
+				var params = get_params();
+				if (params.x) delete params.x;
+				if (params.y) delete params.y;
+				history.replaceState(null, null, parse_params(params));
+				unzoombtn.classList.add("hide");
+				return;
+			}
+
+			// set parameters for zoom state
+			var el = target.querySelector("rect");
+			if (el && el.attributes && el.attributes.y && el.attributes._orig_x) {
+				var params = get_params()
+				params.x = el.attributes._orig_x.value;
+				params.y = el.attributes.y.value;
+				history.replaceState(null, null, parse_params(params));
+			}
+		}
+		else if (e.target.id == "unzoom") clearzoom();
+		else if (e.target.id == "search") search_prompt();
+		else if (e.target.id == "ignorecase") toggle_ignorecase();
+	}, false)
+
+	// mouse-over for info
+	// show
+	window.addEventListener("mouseover", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = "Function: " + g_to_text(target);
+	}, false)
+
+	// clear
+	window.addEventListener("mouseout", function(e) {
+		var target = find_group(e.target);
+		if (target) details.nodeValue = ' ';
+	}, false)
+
+	// ctrl-F for search
+	// ctrl-I to toggle case-sensitive search
+	window.addEventListener("keydown",function (e) {
+		if (e.keyCode === 114 || (e.ctrlKey && e.keyCode === 70)) {
+			e.preventDefault();
+			search_prompt();
+		}
+		else if (e.ctrlKey && e.keyCode === 73) {
+			e.preventDefault();
+			toggle_ignorecase();
+		}
+	}, false)
+
+	// functions
+	function get_params() {
+		var params = {};
+		var paramsarr = window.location.search.substr(1).split('&');
+		for (var i = 0; i < paramsarr.length; ++i) {
+			var tmp = paramsarr[i].split("=");
+			if (!tmp[0] || !tmp[1]) continue;
+			params[tmp[0]]  = decodeURIComponent(tmp[1]);
+		}
+		return params;
+	}
+	function parse_params(params) {
+		var uri = "?";
+		for (var key in params) {
+			uri += key + '=' + encodeURIComponent(params[key]) + '&';
+		}
+		if (uri.slice(-1) == "&")
+			uri = uri.substring(0, uri.length - 1);
+		if (uri == '?')
+			uri = window.location.href.split('?')[0];
+		return uri;
+	}
+	function find_child(node, selector) {
+		var children = node.querySelectorAll(selector);
+		if (children.length) return children[0];
+	}
+	function find_group(node) {
+		var parent = node.parentElement;
+		if (!parent) return;
+		if (parent.id == "frames") return node;
+		return find_group(parent);
+	}
+	function orig_save(e, attr, val) {
+		if (e.attributes["_orig_" + attr] != undefined) return;
+		if (e.attributes[attr] == undefined) return;
+		if (val == undefined) val = e.attributes[attr].value;
+		e.setAttribute("_orig_" + attr, val);
+	}
+	function orig_load(e, attr) {
+		if (e.attributes["_orig_"+attr] == undefined) return;
+		e.attributes[attr].value = e.attributes["_orig_" + attr].value;
+		e.removeAttribute("_orig_"+attr);
+	}
+	function g_to_text(e) {
+		var text = find_child(e, "title").firstChild.nodeValue;
+		return (text)
+	}
+	function g_to_func(e) {
+		var func = g_to_text(e);
+		// if there's any manipulation we want to do to the function
+		// name before it's searched, do it here before returning.
+		return (func);
+	}
+	function update_text(e) {
+		var r = find_child(e, "rect");
+		var t = find_child(e, "text");
+		var w = parseFloat(r.attributes.width.value) -3;
+		var txt = find_child(e, "title").textContent.replace(/\([^(]*\)$/,"");
+		t.attributes.x.value = parseFloat(r.attributes.x.value) + 3;
+
+		// Smaller than this size won't fit anything
+		if (w < 2 * 12 * 0.59) {
+			t.textContent = "";
+			return;
+		}
+
+		t.textContent = txt;
+		var sl = t.getSubStringLength(0, txt.length);
+		// check if only whitespace or if we can fit the entire string into width w
+		if (/^ *$/.test(txt) || sl < w)
+			return;
+
+		// this isn't perfect, but gives a good starting point
+		// and avoids calling getSubStringLength too often
+		var start = Math.floor((w/sl) * txt.length);
+		for (var x = start; x > 0; x = x-2) {
+			if (t.getSubStringLength(0, x + 2) <= w) {
+				t.textContent = txt.substring(0, x) + "..";
+				return;
+			}
+		}
+		t.textContent = "";
+	}
+
+	// zoom
+	function zoom_reset(e) {
+		if (e.attributes != undefined) {
+			orig_load(e, "x");
+			orig_load(e, "width");
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_reset(c[i]);
+		}
+	}
+	function zoom_child(e, x, ratio) {
+		if (e.attributes != undefined) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = (parseFloat(e.attributes.x.value) - x - 10) * ratio + 10;
+				if (e.tagName == "text")
+					e.attributes.x.value = find_child(e.parentNode, "rect[x]").attributes.x.value + 3;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseFloat(e.attributes.width.value) * ratio;
+			}
+		}
+
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_child(c[i], x - 10, ratio);
+		}
+	}
+	function zoom_parent(e) {
+		if (e.attributes) {
+			if (e.attributes.x != undefined) {
+				orig_save(e, "x");
+				e.attributes.x.value = 10;
+			}
+			if (e.attributes.width != undefined) {
+				orig_save(e, "width");
+				e.attributes.width.value = parseInt(svg.width.baseVal.value) - (10 * 2);
+			}
+		}
+		if (e.childNodes == undefined) return;
+		for (var i = 0, c = e.childNodes; i < c.length; i++) {
+			zoom_parent(c[i]);
+		}
+	}
+	function zoom(node) {
+		var attr = find_child(node, "rect").attributes;
+		var width = parseFloat(attr.width.value);
+		var xmin = parseFloat(attr.x.value);
+		var xmax = parseFloat(xmin + width);
+		var ymin = parseFloat(attr.y.value);
+		var ratio = (svg.width.baseVal.value - 2 * 10) / width;
+
+		// XXX: Workaround for JavaScript float issues (fix me)
+		var fudge = 0.0001;
+
+		unzoombtn.classList.remove("hide");
+
+		var el = document.getElementById("frames").children;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var a = find_child(e, "rect").attributes;
+			var ex = parseFloat(a.x.value);
+			var ew = parseFloat(a.width.value);
+			var upstack;
+			// Is it an ancestor
+			if (0 == 0) {
+				upstack = parseFloat(a.y.value) > ymin;
+			} else {
+				upstack = parseFloat(a.y.value) < ymin;
+			}
+			if (upstack) {
+				// Direct ancestor
+				if (ex <= xmin && (ex+ew+fudge) >= xmax) {
+					e.classList.add("parent");
+					zoom_parent(e);
+					update_text(e);
+				}
+				// not in current path
+				else
+					e.classList.add("hide");
+			}
+			// Children maybe
+			else {
+				// no common path
+				if (ex < xmin || ex + fudge >= xmax) {
+					e.classList.add("hide");
+				}
+				else {
+					zoom_child(e, xmin, ratio);
+					update_text(e);
+				}
+			}
+		}
+		search();
+	}
+	function unzoom(dont_update_text) {
+		unzoombtn.classList.add("hide");
+		var el = document.getElementById("frames").children;
+		for(var i = 0; i < el.length; i++) {
+			el[i].classList.remove("parent");
+			el[i].classList.remove("hide");
+			zoom_reset(el[i]);
+			if(!dont_update_text) update_text(el[i]);
+		}
+		search();
+	}
+	function clearzoom() {
+		unzoom();
+
+		// remove zoom state
+		var params = get_params();
+		if (params.x) delete params.x;
+		if (params.y) delete params.y;
+		history.replaceState(null, null, parse_params(params));
+	}
+
+	// search
+	function toggle_ignorecase() {
+		ignorecase = !ignorecase;
+		if (ignorecase) {
+			ignorecaseBtn.classList.add("show");
+		} else {
+			ignorecaseBtn.classList.remove("show");
+		}
+		reset_search();
+		search();
+	}
+	function reset_search() {
+		var el = document.querySelectorAll("#frames rect");
+		for (var i = 0; i < el.length; i++) {
+			orig_load(el[i], "fill")
+		}
+		var params = get_params();
+		delete params.s;
+		history.replaceState(null, null, parse_params(params));
+	}
+	function search_prompt() {
+		if (!searching) {
+			var term = prompt("Enter a search term (regexp " +
+			    "allowed, eg: ^ext4_)"
+			    + (ignorecase ? ", ignoring case" : "")
+			    + "\nPress Ctrl-i to toggle case sensitivity", "");
+			if (term != null) search(term);
+		} else {
+			reset_search();
+			searching = 0;
+			currentSearchTerm = null;
+			searchbtn.classList.remove("show");
+			searchbtn.firstChild.nodeValue = "Search"
+			matchedtxt.classList.add("hide");
+			matchedtxt.firstChild.nodeValue = ""
+		}
+	}
+	function search(term) {
+		if (term) currentSearchTerm = term;
+		if (currentSearchTerm === null) return;
+
+		var re = new RegExp(currentSearchTerm, ignorecase ? 'i' : '');
+		var el = document.getElementById("frames").children;
+		var matches = new Object();
+		var maxwidth = 0;
+		for (var i = 0; i < el.length; i++) {
+			var e = el[i];
+			var func = g_to_func(e);
+			var rect = find_child(e, "rect");
+			if (func == null || rect == null)
+				continue;
+
+			// Save max width. Only works as we have a root frame
+			var w = parseFloat(rect.attributes.width.value);
+			if (w > maxwidth)
+				maxwidth = w;
+
+			if (func.match(re)) {
+				// highlight
+				var x = parseFloat(rect.attributes.x.value);
+				orig_save(rect, "fill");
+				rect.attributes.fill.value = "rgb(230,0,230)";
+
+				// remember matches
+				if (matches[x] == undefined) {
+					matches[x] = w;
+				} else {
+					if (w > matches[x]) {
+						// overwrite with parent
+						matches[x] = w;
+					}
+				}
+				searching = 1;
+			}
+		}
+		if (!searching)
+			return;
+		var params = get_params();
+		params.s = currentSearchTerm;
+		history.replaceState(null, null, parse_params(params));
+
+		searchbtn.classList.add("show");
+		searchbtn.firstChild.nodeValue = "Reset Search";
+
+		// calculate percent matched, excluding vertical overlap
+		var count = 0;
+		var lastx = -1;
+		var lastw = 0;
+		var keys = Array();
+		for (k in matches) {
+			if (matches.hasOwnProperty(k))
+				keys.push(k);
+		}
+		// sort the matched frames by their x location
+		// ascending, then width descending
+		keys.sort(function(a, b){
+			return a - b;
+		});
+		// Step through frames saving only the biggest bottom-up frames
+		// thanks to the sort order. This relies on the tree property
+		// where children are always smaller than their parents.
+		var fudge = 0.0001;	// JavaScript floating point
+		for (var k in keys) {
+			var x = parseFloat(keys[k]);
+			var w = matches[keys[k]];
+			if (x >= lastx + lastw - fudge) {
+				count += w;
+				lastx = x;
+				lastw = w;
+			}
+		}
+		// display matched percent
+		matchedtxt.classList.remove("hide");
+		var pct = 100 * count / maxwidth;
+		if (pct != 100) pct = pct.toFixed(1)
+		matchedtxt.firstChild.nodeValue = "Matched: " + pct + "%";
+	}
+]]>
+</script>
+<rect x="0.0" y="0" width="1100.0" height="678.0" fill="url(#background)"  />
+<text id="title" x="550.00" y="24" >CPU: baseline, 200k, k=12</text>
+<text id="details" x="10.00" y="661" > </text>
+<text id="unzoom" x="10.00" y="24" class="hide">Reset Zoom</text>
+<text id="search" x="990.00" y="24" >Search</text>
+<text id="ignorecase" x="1074.00" y="24" >ic</text>
+<text id="matched" x="990.00" y="661" > </text>
+<g id="frames">
+<g >
+<title>_xzm_segment_group_find_and_allocate_chunk (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="117" width="0.6" height="15.0" fill="rgb(218,77,77)" rx="2" ry="2" />
+<text  x="1057.74" y="127.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCode (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="149" width="0.5" height="15.0" fill="rgb(87,234,87)" rx="2" ry="2" />
+<text  x="1049.97" y="159.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::mem_allocate (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="433.6" y="389" width="1.0" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="436.60" y="399.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.runScenario (6 ÑÑÐ¼Ð¿Ð»Ñ, 0.29%)</title><rect x="1048.0" y="597" width="3.1" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="1051.00" y="607.5" ></text>
+</g>
+<g >
+<title>MemAllocator::allocate (38 ÑÑÐ¼Ð¿Ð»Ñ, 1.82%)</title><rect x="433.6" y="405" width="19.7" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="436.60" y="415.5" ></text>
+</g>
+<g >
+<title>_platform_bzero (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="436.2" y="389" width="2.6" height="15.0" fill="rgb(244,114,114)" rx="2" ry="2" />
+<text  x="439.19" y="399.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::try_inline (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="325" width="0.6" height="15.0" fill="rgb(219,219,66)" rx="2" ry="2" />
+<text  x="1057.74" y="335.5" ></text>
+</g>
+<g >
+<title>TaskTerminator::offer_termination (22 ÑÑÐ¼Ð¿Ð»Ñ, 1.06%)</title><rect x="1064.6" y="469" width="11.4" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1067.59" y="479.5" ></text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ClassWriter.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="149" width="0.5" height="15.0" fill="rgb(78,226,78)" rx="2" ry="2" />
+<text  x="1052.56" y="159.5" ></text>
+</g>
+<g >
+<title>_platform_bzero (6 ÑÑÐ¼Ð¿Ð»Ñ, 0.29%)</title><rect x="799.1" y="389" width="3.1" height="15.0" fill="rgb(244,114,114)" rx="2" ry="2" />
+<text  x="802.13" y="399.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="437" width="0.6" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="19.74" y="447.5" ></text>
+</g>
+<g >
+<title>IRScope::IRScope (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="405" width="0.6" height="15.0" fill="rgb(196,196,57)" rx="2" ry="2" />
+<text  x="1057.74" y="415.5" ></text>
+</g>
+<g >
+<title>WatcherThread::sleep (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="1061.0" y="533" width="2.0" height="15.0" fill="rgb(203,203,60)" rx="2" ry="2" />
+<text  x="1063.96" y="543.5" ></text>
+</g>
+<g >
+<title>java/util/concurrent/locks/ReentrantReadWriteLock$Sync.tryAcquireShared (338 ÑÑÐ¼Ð¿Ð»Ñ, 16.23%)</title><rect x="868.6" y="501" width="175.3" height="15.0" fill="rgb(98,244,98)" rx="2" ry="2" />
+<text  x="871.61" y="511.5" >java/util/concurrent/l..</text>
+</g>
+<g >
+<title>_xzm_xzone_find_and_malloc_from_freelist_chunk (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="149" width="0.6" height="15.0" fill="rgb(227,89,89)" rx="2" ry="2" />
+<text  x="1057.74" y="159.5" ></text>
+</g>
+<g >
+<title>CounterOverflowStub::emit_code (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="389" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1058.78" y="399.5" ></text>
+</g>
+<g >
+<title>pthread_mutex_lock (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="277" width="0.5" height="15.0" fill="rgb(246,118,118)" rx="2" ry="2" />
+<text  x="797.98" y="287.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.printInteger (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="501" width="0.5" height="15.0" fill="rgb(95,241,95)" rx="2" ry="2" />
+<text  x="1051.00" y="511.5" ></text>
+</g>
+<g >
+<title>forward_copy_longs (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="461.6" y="437" width="0.5" height="15.0" fill="rgb(250,123,123)" rx="2" ry="2" />
+<text  x="464.60" y="447.5" ></text>
+</g>
+<g >
+<title>java/util/stream/ReferencePipeline.collect (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="549" width="0.5" height="15.0" fill="rgb(72,221,72)" rx="2" ry="2" />
+<text  x="1051.52" y="559.5" ></text>
+</g>
+<g >
+<title>LIR_Assembler::emit_slow_case_stubs (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="405" width="0.5" height="15.0" fill="rgb(212,212,63)" rx="2" ry="2" />
+<text  x="1058.78" y="415.5" ></text>
+</g>
+<g >
+<title>semaphore_signal_trap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1060.4" y="389" width="0.6" height="15.0" fill="rgb(251,124,124)" rx="2" ry="2" />
+<text  x="1063.45" y="399.5" ></text>
+</g>
+<g >
+<title>PhaseMacroExpand::expand_macro_nodes (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1052.7" y="453" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1055.67" y="463.5" ></text>
+</g>
+<g >
+<title>G1AllocRegion::retire_internal (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="341" width="0.5" height="15.0" fill="rgb(205,205,61)" rx="2" ry="2" />
+<text  x="797.98" y="351.5" ></text>
+</g>
+<g >
+<title>G1PostEvacuateCollectionSetCleanupTask2::FreeCollectionSetTask::do_work (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1063.0" y="517" width="1.1" height="15.0" fill="rgb(204,204,60)" rx="2" ry="2" />
+<text  x="1066.04" y="527.5" ></text>
+</g>
+<g >
+<title>IR::IR (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="421" width="0.6" height="15.0" fill="rgb(182,182,52)" rx="2" ry="2" />
+<text  x="1057.74" y="431.5" ></text>
+</g>
+<g >
+<title>PlatformEvent::park_nanos (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="12.6" y="501" width="2.6" height="15.0" fill="rgb(211,211,63)" rx="2" ry="2" />
+<text  x="15.59" y="511.5" ></text>
+</g>
+<g >
+<title>java/util/ImmutableCollections.listCopy (839 ÑÑÐ¼Ð¿Ð»Ñ, 40.28%)</title><rect x="433.6" y="517" width="435.0" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="436.60" y="527.5" >java/util/ImmutableCollections.listCopy</text>
+</g>
+<g >
+<title>_xzm_segment_group_span_mark_smaller (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="101" width="0.6" height="15.0" fill="rgb(215,72,72)" rx="2" ry="2" />
+<text  x="1057.74" y="111.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.filterArgumentsWithCombiner (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="389" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1049.97" y="399.5" ></text>
+</g>
+<g >
+<title>Mutex::lock (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="453" width="0.5" height="15.0" fill="rgb(211,211,63)" rx="2" ry="2" />
+<text  x="14.56" y="463.5" ></text>
+</g>
+<g >
+<title>java/util/Random.nextGaussian (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.5" y="597" width="0.5" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1050.48" y="607.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="469" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1051.00" y="479.5" ></text>
+</g>
+<g >
+<title>os::javaTimeNanos (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1063.6" y="437" width="0.5" height="15.0" fill="rgb(197,197,58)" rx="2" ry="2" />
+<text  x="1066.56" y="447.5" ></text>
+</g>
+<g >
+<title>Parse::do_one_block (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="421" width="0.5" height="15.0" fill="rgb(213,213,64)" rx="2" ry="2" />
+<text  x="1056.19" y="431.5" ></text>
+</g>
+<g >
+<title>CompileBroker::compile_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="501" width="0.5" height="15.0" fill="rgb(203,203,60)" rx="2" ry="2" />
+<text  x="14.56" y="511.5" ></text>
+</g>
+<g >
+<title>Method::print_short_name (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="453" width="1.0" height="15.0" fill="rgb(217,217,65)" rx="2" ry="2" />
+<text  x="1056.71" y="463.5" ></text>
+</g>
+<g >
+<title>Monitor::wait_without_safepoint_check (17 ÑÑÐ¼Ð¿Ð»Ñ, 0.82%)</title><rect x="1065.1" y="453" width="8.8" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1068.11" y="463.5" ></text>
+</g>
+<g >
+<title>KlassFactory::create_from_stream (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="421" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1053.60" y="431.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_static_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="245" width="0.5" height="15.0" fill="rgb(187,187,54)" rx="2" ry="2" />
+<text  x="1051.52" y="255.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::allocate_instance_handle (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.2" y="485" width="0.5" height="15.0" fill="rgb(187,187,54)" rx="2" ry="2" />
+<text  x="19.22" y="495.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm$Name.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="325" width="0.5" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="1049.97" y="335.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.4" y="501" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1061.37" y="511.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Options.toString (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="565" width="0.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="1049.97" y="575.5" ></text>
+</g>
+<g >
+<title>Parse::do_one_block (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="309" width="0.5" height="15.0" fill="rgb(213,213,64)" rx="2" ry="2" />
+<text  x="1056.19" y="319.5" ></text>
+</g>
+<g >
+<title>pthread_jit_write_protect_np (16 ÑÑÐ¼Ð¿Ð»Ñ, 0.77%)</title><rect x="453.3" y="453" width="8.3" height="15.0" fill="rgb(253,127,127)" rx="2" ry="2" />
+<text  x="456.30" y="463.5" ></text>
+</g>
+<g >
+<title>Compile::Optimize (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1052.2" y="469" width="1.0" height="15.0" fill="rgb(195,195,57)" rx="2" ry="2" />
+<text  x="1055.15" y="479.5" ></text>
+</g>
+<g >
+<title>ThreadLocalAllocBuffer::retire_before_allocation (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="797.1" y="373" width="1.0" height="15.0" fill="rgb(183,183,52)" rx="2" ry="2" />
+<text  x="800.06" y="383.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitStaticInvoke (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="101" width="0.5" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="1049.97" y="111.5" ></text>
+</g>
+<g >
+<title>CompileTask::print (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="485" width="1.0" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1056.71" y="495.5" ></text>
+</g>
+<g >
+<title>CompileBroker::compiler_thread_loop (14 ÑÑÐ¼Ð¿Ð»Ñ, 0.67%)</title><rect x="1051.1" y="533" width="7.3" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="1054.11" y="543.5" ></text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/SymbolTable.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="117" width="0.5" height="15.0" fill="rgb(61,210,61)" rx="2" ry="2" />
+<text  x="1052.56" y="127.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndex.findDuplicates (1,983 ÑÑÐ¼Ð¿Ð»Ñ, 95.20%)</title><rect x="18.3" y="549" width="1028.1" height="15.0" fill="rgb(67,216,67)" rx="2" ry="2" />
+<text  x="21.30" y="559.5" >org/lab/lsh/LSHIndex.findDuplicates</text>
+</g>
+<g >
+<title>VMThread::run (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="549" width="1.6" height="15.0" fill="rgb(205,205,60)" rx="2" ry="2" />
+<text  x="1062.41" y="559.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::publish_and_drain_oop_tasks (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1076.5" y="485" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1079.52" y="495.5" ></text>
+</g>
+<g >
+<title>CollectedHeap::array_allocate (38 ÑÑÐ¼Ð¿Ð»Ñ, 1.82%)</title><rect x="433.6" y="421" width="19.7" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="436.60" y="431.5" ></text>
+</g>
+<g >
+<title>ObjArrayAllocator::initialize (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="797.1" y="357" width="0.5" height="15.0" fill="rgb(219,219,66)" rx="2" ry="2" />
+<text  x="800.06" y="367.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="309" width="0.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="1052.56" y="319.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_lock_slow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="437" width="0.5" height="15.0" fill="rgb(225,86,86)" rx="2" ry="2" />
+<text  x="14.56" y="447.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.runLoad (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="581" width="0.5" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1052.56" y="591.5" ></text>
+</g>
+<g >
+<title>mach_msg2_trap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.5" y="501" width="0.5" height="15.0" fill="rgb(219,78,78)" rx="2" ry="2" />
+<text  x="13.52" y="511.5" ></text>
+</g>
+<g >
+<title>pthread_jit_write_protect_np (19 ÑÑÐ¼Ð¿Ð»Ñ, 0.91%)</title><rect x="815.2" y="453" width="9.9" height="15.0" fill="rgb(253,127,127)" rx="2" ry="2" />
+<text  x="818.20" y="463.5" ></text>
+</g>
+<g >
+<title>_new_array_Java (54 ÑÑÐ¼Ð¿Ð»Ñ, 2.59%)</title><rect x="433.6" y="469" width="28.0" height="15.0" fill="rgb(237,105,105)" rx="2" ry="2" />
+<text  x="436.60" y="479.5" >_..</text>
+</g>
+<g >
+<title>G1CollectedHeap::do_collection_pause_at_safepoint (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="469" width="1.6" height="15.0" fill="rgb(205,205,61)" rx="2" ry="2" />
+<text  x="1062.41" y="479.5" ></text>
+</g>
+<g >
+<title>ciTypeFlow::StateVector::apply_one_bytecode (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="165" width="0.5" height="15.0" fill="rgb(185,185,53)" rx="2" ry="2" />
+<text  x="1056.19" y="175.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::do_collection_pause_at_safepoint_helper (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="453" width="1.6" height="15.0" fill="rgb(207,207,61)" rx="2" ry="2" />
+<text  x="1062.41" y="463.5" ></text>
+</g>
+<g >
+<title>Parse::do_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="293" width="0.5" height="15.0" fill="rgb(225,225,68)" rx="2" ry="2" />
+<text  x="1056.19" y="303.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="453" width="0.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="1049.97" y="463.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="485" width="0.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1049.97" y="495.5" ></text>
+</g>
+<g >
+<title>_pthread_cond_wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="14.7" y="485" width="0.5" height="15.0" fill="rgb(227,90,90)" rx="2" ry="2" />
+<text  x="17.67" y="495.5" ></text>
+</g>
+<g >
+<title>Compilation::emit_code_body (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="437" width="0.5" height="15.0" fill="rgb(207,207,61)" rx="2" ry="2" />
+<text  x="1058.78" y="447.5" ></text>
+</g>
+<g >
+<title>os::elapsed_counter (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1063.0" y="453" width="1.1" height="15.0" fill="rgb(211,211,63)" rx="2" ry="2" />
+<text  x="1066.04" y="463.5" ></text>
+</g>
+<g >
+<title>MemAllocator::Allocation::notify_allocation (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="796.0" y="389" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="799.02" y="399.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::attempt_allocation (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="434.6" y="373" width="1.6" height="15.0" fill="rgb(177,177,51)" rx="2" ry="2" />
+<text  x="437.64" y="383.5" ></text>
+</g>
+<g >
+<title>Monitor::wait_without_safepoint_check (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1061.5" y="517" width="1.5" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1064.48" y="527.5" ></text>
+</g>
+<g >
+<title>java/lang/StrictMath.log (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.5" y="581" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1050.48" y="591.5" ></text>
+</g>
+<g >
+<title>CollectedHeap::array_allocate (40 ÑÑÐ¼Ð¿Ð»Ñ, 1.92%)</title><rect x="794.5" y="421" width="20.7" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="797.46" y="431.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1077.6" y="453" width="1.0" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1080.56" y="463.5" ></text>
+</g>
+<g >
+<title>G1AllocRegion::new_alloc_region_and_allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="433.6" y="357" width="0.5" height="15.0" fill="rgb(222,222,67)" rx="2" ry="2" />
+<text  x="436.60" y="367.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_invokedynamic (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="309" width="0.5" height="15.0" fill="rgb(201,201,59)" rx="2" ry="2" />
+<text  x="1051.52" y="319.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.foldInLastMixers (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="405" width="0.5" height="15.0" fill="rgb(96,243,96)" rx="2" ry="2" />
+<text  x="1052.56" y="415.5" ></text>
+</g>
+<g >
+<title>MemoryService::create_MemoryUsage_obj (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="533" width="0.5" height="15.0" fill="rgb(194,194,57)" rx="2" ry="2" />
+<text  x="1053.60" y="543.5" ></text>
+</g>
+<g >
+<title>InterpreterRuntime::frequency_counter_overflow_inner (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="533" width="0.5" height="15.0" fill="rgb(217,217,65)" rx="2" ry="2" />
+<text  x="14.56" y="543.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.make (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="245" width="0.5" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="1049.97" y="255.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DelegatingMethodHandle$Holder.delegate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="469" width="0.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="1049.97" y="479.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_L.copyWithExtendJ (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="325" width="0.5" height="15.0" fill="rgb(58,207,58)" rx="2" ry="2" />
+<text  x="1052.56" y="335.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="533" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1052.56" y="543.5" ></text>
+</g>
+<g >
+<title>JfrAllocationTracer::JfrAllocationTracer (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="796.0" y="373" width="0.5" height="15.0" fill="rgb(215,215,64)" rx="2" ry="2" />
+<text  x="799.02" y="383.5" ></text>
+</g>
+<g >
+<title>Method::build_profiling_method_data (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="261" width="0.6" height="15.0" fill="rgb(194,194,57)" rx="2" ry="2" />
+<text  x="1057.74" y="271.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCodeBytes (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="133" width="0.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="1049.97" y="143.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.localizedMagnitude (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="453" width="0.5" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1051.00" y="463.5" ></text>
+</g>
+<g >
+<title>ParseGenerator::generate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="357" width="0.5" height="15.0" fill="rgb(228,228,69)" rx="2" ry="2" />
+<text  x="1056.19" y="367.5" ></text>
+</g>
+<g >
+<title>_new_array_Java (59 ÑÑÐ¼Ð¿Ð»Ñ, 2.83%)</title><rect x="794.5" y="469" width="30.6" height="15.0" fill="rgb(237,105,105)" rx="2" ry="2" />
+<text  x="797.46" y="479.5" >_n..</text>
+</g>
+<g >
+<title>Parse::do_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="405" width="0.5" height="15.0" fill="rgb(225,225,68)" rx="2" ry="2" />
+<text  x="1056.19" y="415.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.1" y="293" width="0.5" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="437.12" y="303.5" ></text>
+</g>
+<g >
+<title>MemAllocator::mem_allocate_inside_tlab_slow (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="434.6" y="389" width="1.6" height="15.0" fill="rgb(219,219,66)" rx="2" ry="2" />
+<text  x="437.64" y="399.5" ></text>
+</g>
+<g >
+<title>_pthread_start (75 ÑÑÐ¼Ð¿Ð»Ñ, 3.60%)</title><rect x="1051.1" y="597" width="38.9" height="15.0" fill="rgb(222,82,82)" rx="2" ry="2" />
+<text  x="1054.11" y="607.5" >_pt..</text>
+</g>
+<g >
+<title>__gettimeofday (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1061.5" y="485" width="0.5" height="15.0" fill="rgb(254,129,129)" rx="2" ry="2" />
+<text  x="1064.48" y="495.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::find_method_index (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="405" width="0.6" height="15.0" fill="rgb(215,215,64)" rx="2" ry="2" />
+<text  x="19.74" y="415.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DelegatingMethodHandle$Holder.delegate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="485" width="0.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="1052.56" y="495.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::attempt_allocation_slow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="373" width="0.5" height="15.0" fill="rgb(188,188,55)" rx="2" ry="2" />
+<text  x="797.98" y="383.5" ></text>
+</g>
+<g >
+<title>MemAllocator::mem_allocate_inside_tlab_slow (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="796.5" y="389" width="1.6" height="15.0" fill="rgb(219,219,66)" rx="2" ry="2" />
+<text  x="799.54" y="399.5" ></text>
+</g>
+<g >
+<title>G1RemSetTrackingPolicy::update_at_allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.6" y="309" width="0.6" height="15.0" fill="rgb(201,201,59)" rx="2" ry="2" />
+<text  x="437.64" y="319.5" ></text>
+</g>
+<g >
+<title>java/util/ImmutableCollections$ListN.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="825.1" y="469" width="0.5" height="15.0" fill="rgb(98,244,98)" rx="2" ry="2" />
+<text  x="828.06" y="479.5" ></text>
+</g>
+<g >
+<title>VMThread::evaluate_operation (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="517" width="1.6" height="15.0" fill="rgb(210,210,62)" rx="2" ry="2" />
+<text  x="1062.41" y="527.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.makeConcatWithConstants (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="453" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1052.56" y="463.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::allocate_objArray (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="85" width="0.5" height="15.0" fill="rgb(180,180,51)" rx="2" ry="2" />
+<text  x="1052.56" y="95.5" ></text>
+</g>
+<g >
+<title>thread_start (75 ÑÑÐ¼Ð¿Ð»Ñ, 3.60%)</title><rect x="1051.1" y="613" width="38.9" height="15.0" fill="rgb(208,62,62)" rx="2" ry="2" />
+<text  x="1054.11" y="623.5" >thr..</text>
+</g>
+<g >
+<title>semaphore_signal_trap (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1080.7" y="533" width="1.0" height="15.0" fill="rgb(251,124,124)" rx="2" ry="2" />
+<text  x="1083.67" y="543.5" ></text>
+</g>
+<g >
+<title>CodeEmitInfo::record_debug_info (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="357" width="0.5" height="15.0" fill="rgb(177,177,51)" rx="2" ry="2" />
+<text  x="1058.78" y="367.5" ></text>
+</g>
+<g >
+<title>MemAllocator::Allocation::check_out_of_memory (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.2" y="469" width="0.5" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="19.22" y="479.5" ></text>
+</g>
+<g >
+<title>Monitor::wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.1" y="325" width="0.5" height="15.0" fill="rgb(208,208,62)" rx="2" ry="2" />
+<text  x="437.12" y="335.5" ></text>
+</g>
+<g >
+<title>Compilation::emit_code_epilog (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="421" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1058.78" y="431.5" ></text>
+</g>
+<g >
+<title>forward_copy_longs (214 ÑÑÐ¼Ð¿Ð»Ñ, 10.27%)</title><rect x="322.6" y="517" width="111.0" height="15.0" fill="rgb(250,123,123)" rx="2" ry="2" />
+<text  x="325.65" y="527.5" >forward_copy_..</text>
+</g>
+<g >
+<title>PredictedCallGenerator::generate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="389" width="0.5" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1056.19" y="399.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="12.6" y="485" width="2.1" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="15.59" y="495.5" ></text>
+</g>
+<g >
+<title>sun/management/MemoryImpl.getMemoryUsage0 (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="565" width="0.5" height="15.0" fill="rgb(54,204,54)" rx="2" ry="2" />
+<text  x="1053.60" y="575.5" ></text>
+</g>
+<g >
+<title>JavaThread::thread_main_inner (16 ÑÑÐ¼Ð¿Ð»Ñ, 0.77%)</title><rect x="1051.1" y="549" width="8.3" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="1054.11" y="559.5" ></text>
+</g>
+<g >
+<title>__psynch_cvsignal (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.9" y="389" width="0.5" height="15.0" fill="rgb(226,88,88)" rx="2" ry="2" />
+<text  x="1062.93" y="399.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Monitor.run (13 ÑÑÐ¼Ð¿Ð»Ñ, 0.62%)</title><rect x="10.5" y="581" width="6.8" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="13.52" y="591.5" ></text>
+</g>
+<g >
+<title>BlockList::iterate_backward (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.3" y="405" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1058.26" y="415.5" ></text>
+</g>
+<g >
+<title>java/io/PrintStream.implFormat (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="549" width="0.5" height="15.0" fill="rgb(77,224,77)" rx="2" ry="2" />
+<text  x="1051.00" y="559.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.makeConcatWithConstants (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="437" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1049.97" y="447.5" ></text>
+</g>
+<g >
+<title>G1MonitoringSupport::recalculate_sizes (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="309" width="0.5" height="15.0" fill="rgb(218,218,65)" rx="2" ry="2" />
+<text  x="797.98" y="319.5" ></text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.getLocaleServiceProvider (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="357" width="0.5" height="15.0" fill="rgb(51,200,51)" rx="2" ry="2" />
+<text  x="1051.00" y="367.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="565" width="0.5" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="1052.56" y="575.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitPushArguments (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="85" width="0.5" height="15.0" fill="rgb(90,236,90)" rx="2" ry="2" />
+<text  x="1049.97" y="95.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitImplicitConversion (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="53" width="0.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1049.97" y="63.5" ></text>
+</g>
+<g >
+<title>PhaseCCP::PhaseCCP (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1052.2" y="453" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1055.15" y="463.5" ></text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.lambda$getPlatformMXBeans$3 (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="421" width="0.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="1051.52" y="431.5" ></text>
+</g>
+<g >
+<title>sun/management/MemoryImpl.getHeapMemoryUsage (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="15.7" y="565" width="1.6" height="15.0" fill="rgb(105,250,105)" rx="2" ry="2" />
+<text  x="18.70" y="575.5" ></text>
+</g>
+<g >
+<title>semaphore_wait_trap (15 ÑÑÐ¼Ð¿Ð»Ñ, 0.72%)</title><rect x="1081.7" y="533" width="7.8" height="15.0" fill="rgb(249,121,121)" rx="2" ry="2" />
+<text  x="1084.70" y="543.5" ></text>
+</g>
+<g >
+<title>java/util/ArrayList.toArray (57 ÑÑÐ¼Ð¿Ð»Ñ, 2.74%)</title><rect x="433.6" y="501" width="29.6" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="436.60" y="511.5" >ja..</text>
+</g>
+<g >
+<title>_tlv_get_addr (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="435.2" y="277" width="0.5" height="15.0" fill="rgb(239,107,107)" rx="2" ry="2" />
+<text  x="438.16" y="287.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndex.hash (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="1044.4" y="533" width="2.0" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="1047.37" y="543.5" ></text>
+</g>
+<g >
+<title>G1EvacuateRegionsTask::evacuate_live_objects (22 ÑÑÐ¼Ð¿Ð»Ñ, 1.06%)</title><rect x="1064.6" y="517" width="11.4" height="15.0" fill="rgb(201,201,59)" rx="2" ry="2" />
+<text  x="1067.59" y="527.5" ></text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.wrapAndCopyInto (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="501" width="0.5" height="15.0" fill="rgb(67,216,67)" rx="2" ry="2" />
+<text  x="1051.52" y="511.5" ></text>
+</g>
+<g >
+<title>sun/management/GarbageCollectorImpl.getObjectName (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="373" width="0.5" height="15.0" fill="rgb(89,236,89)" rx="2" ry="2" />
+<text  x="1051.52" y="383.5" ></text>
+</g>
+<g >
+<title>xzm_malloc_zone_malloc_type_malloc (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.2" y="405" width="0.5" height="15.0" fill="rgb(254,129,129)" rx="2" ry="2" />
+<text  x="1057.22" y="415.5" ></text>
+</g>
+<g >
+<title>com/sun/management/internal/OperatingSystemImpl.getProcessCpuLoad (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.5" y="565" width="0.5" height="15.0" fill="rgb(96,242,96)" rx="2" ry="2" />
+<text  x="13.52" y="575.5" ></text>
+</g>
+<g >
+<title>void WeakProcessor::Task::work&lt;G1STWIsAliveClosure, G1KeepAliveClosure&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1089.5" y="533" width="0.5" height="15.0" fill="rgb(186,186,54)" rx="2" ry="2" />
+<text  x="1092.48" y="543.5" ></text>
+</g>
+<g >
+<title>java/security/AccessController.doPrivileged (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="325" width="0.5" height="15.0" fill="rgb(90,237,90)" rx="2" ry="2" />
+<text  x="1051.00" y="335.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::attempt_allocation_slow (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="433.6" y="373" width="1.0" height="15.0" fill="rgb(188,188,55)" rx="2" ry="2" />
+<text  x="436.60" y="383.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::iterate_bytecodes_for_block (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="357" width="0.6" height="15.0" fill="rgb(183,183,53)" rx="2" ry="2" />
+<text  x="1057.74" y="367.5" ></text>
+</g>
+<g >
+<title>ParseGenerator::generate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="469" width="0.5" height="15.0" fill="rgb(228,228,69)" rx="2" ry="2" />
+<text  x="1056.19" y="479.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::mark_object (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1079.6" y="485" width="1.1" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1082.63" y="495.5" ></text>
+</g>
+<g >
+<title>PhaseLive::compute (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1051.6" y="437" width="0.6" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1054.63" y="447.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (6 ÑÑÐ¼Ð¿Ð»Ñ, 0.29%)</title><rect x="1065.1" y="421" width="3.1" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1068.11" y="431.5" ></text>
+</g>
+<g >
+<title>all (2,083 ÑÑÐ¼Ð¿Ð»Ñ, 100%)</title><rect x="10.0" y="629" width="1080.0" height="15.0" fill="rgb(209,63,63)" rx="2" ry="2" />
+<text  x="13.00" y="639.5" ></text>
+</g>
+<g >
+<title>_pthread_cond_wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1057.3" y="469" width="0.6" height="15.0" fill="rgb(227,90,90)" rx="2" ry="2" />
+<text  x="1060.34" y="479.5" ></text>
+</g>
+<g >
+<title>JavaCalls::construct_new_instance (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="16.2" y="501" width="1.1" height="15.0" fill="rgb(183,183,53)" rx="2" ry="2" />
+<text  x="19.22" y="511.5" ></text>
+</g>
+<g >
+<title>AllocateHeap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="197" width="0.6" height="15.0" fill="rgb(244,115,115)" rx="2" ry="2" />
+<text  x="1057.74" y="207.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndex.hash (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.0" y="549" width="0.6" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="1052.04" y="559.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::par_iterate_regions_array (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1063.0" y="501" width="1.1" height="15.0" fill="rgb(227,227,69)" rx="2" ry="2" />
+<text  x="1066.04" y="511.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::mark_object (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1076.5" y="453" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1079.52" y="463.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_lock_slow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1057.3" y="453" width="0.6" height="15.0" fill="rgb(225,86,86)" rx="2" ry="2" />
+<text  x="1060.34" y="463.5" ></text>
+</g>
+<g >
+<title>xzm_segment_group_alloc_chunk (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="133" width="0.6" height="15.0" fill="rgb(214,71,71)" rx="2" ry="2" />
+<text  x="1057.74" y="143.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1077.6" y="469" width="1.0" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1080.56" y="479.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="549" width="0.5" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="1052.56" y="559.5" ></text>
+</g>
+<g >
+<title>SystemDictionary::invoke_bootstrap_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="277" width="0.5" height="15.0" fill="rgb(186,186,54)" rx="2" ry="2" />
+<text  x="1051.52" y="287.5" ></text>
+</g>
+<g >
+<title>SystemDictionary::load_instance_class (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="469" width="0.5" height="15.0" fill="rgb(187,187,54)" rx="2" ry="2" />
+<text  x="1053.60" y="479.5" ></text>
+</g>
+<g >
+<title>C2Compiler::compile_method (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="1051.1" y="501" width="2.6" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1054.11" y="511.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers$Holder.invokeExact_MT (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="501" width="0.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1052.56" y="511.5" ></text>
+</g>
+<g >
+<title>_platform_memset (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1064.1" y="517" width="0.5" height="15.0" fill="rgb(213,69,69)" rx="2" ry="2" />
+<text  x="1067.08" y="527.5" ></text>
+</g>
+<g >
+<title>sun/management/MemoryImpl.getHeapMemoryUsage (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="581" width="0.5" height="15.0" fill="rgb(105,250,105)" rx="2" ry="2" />
+<text  x="1053.60" y="591.5" ></text>
+</g>
+<g >
+<title>SharedRuntime::resolve_helper (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.2" y="517" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="18.18" y="527.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_lock_slow (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1078.6" y="469" width="1.0" height="15.0" fill="rgb(225,86,86)" rx="2" ry="2" />
+<text  x="1081.59" y="479.5" ></text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.evaluate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="533" width="0.5" height="15.0" fill="rgb(82,229,82)" rx="2" ry="2" />
+<text  x="1051.52" y="543.5" ></text>
+</g>
+<g >
+<title>_xzm_xzone_malloc_freelist_outlined (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="165" width="0.6" height="15.0" fill="rgb(223,83,83)" rx="2" ry="2" />
+<text  x="1057.74" y="175.5" ></text>
+</g>
+<g >
+<title>java/util/Set.of (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="229" width="0.5" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1051.00" y="239.5" ></text>
+</g>
+<g >
+<title>java/util/ImmutableCollections.listFromArray (782 ÑÑÐ¼Ð¿Ð»Ñ, 37.54%)</title><rect x="463.2" y="485" width="405.4" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="466.15" y="495.5" >java/util/ImmutableCollections.listFromArray</text>
+</g>
+<g >
+<title>SystemDictionary::resolve_instance_class_or_null (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="485" width="0.5" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1053.60" y="495.5" ></text>
+</g>
+<g >
+<title>com/sun/management/internal/PlatformMBeanProviderImpl$1.nameToMBeanMap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="389" width="0.5" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="1051.52" y="399.5" ></text>
+</g>
+<g >
+<title>ciMethod::get_flow_analysis (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="245" width="0.5" height="15.0" fill="rgb(189,189,55)" rx="2" ry="2" />
+<text  x="1056.19" y="255.5" ></text>
+</g>
+<g >
+<title>MutatorAllocRegion::retire (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="357" width="0.5" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="797.98" y="367.5" ></text>
+</g>
+<g >
+<title>CollectedHeap::array_allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="69" width="0.5" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="1052.56" y="79.5" ></text>
+</g>
+<g >
+<title>java/util/ImmutableCollections$SetN.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="213" width="0.5" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="1051.00" y="223.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.make (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="277" width="0.5" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="1049.97" y="287.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::iterate_all_blocks (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="373" width="0.6" height="15.0" fill="rgb(211,211,63)" rx="2" ry="2" />
+<text  x="1057.74" y="383.5" ></text>
+</g>
+<g >
+<title>semaphore_signal_trap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.4" y="357" width="0.5" height="15.0" fill="rgb(251,124,124)" rx="2" ry="2" />
+<text  x="1062.41" y="367.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexwait (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1078.6" y="453" width="1.0" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="1081.59" y="463.5" ></text>
+</g>
+<g >
+<title>G1SurvivorRegions::length (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="433.6" y="309" width="0.5" height="15.0" fill="rgb(181,181,52)" rx="2" ry="2" />
+<text  x="436.60" y="319.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.generateMHInlineCopy (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="437" width="0.5" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="1052.56" y="447.5" ></text>
+</g>
+<g >
+<title>java/security/AccessController.executePrivileged (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="309" width="0.5" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="1051.00" y="319.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.insertArguments (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="389" width="0.5" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1052.56" y="399.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_special_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="469" width="0.6" height="15.0" fill="rgb(214,214,64)" rx="2" ry="2" />
+<text  x="19.74" y="479.5" ></text>
+</g>
+<g >
+<title>java/util/concurrent/locks/ReentrantReadWriteLock$ReadLock.lock (338 ÑÑÐ¼Ð¿Ð»Ñ, 16.23%)</title><rect x="868.6" y="533" width="175.3" height="15.0" fill="rgb(72,220,72)" rx="2" ry="2" />
+<text  x="871.61" y="543.5" >java/util/concurrent/l..</text>
+</g>
+<g >
+<title>MutatorAllocRegion::retire (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="435.7" y="357" width="0.5" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="438.67" y="367.5" ></text>
+</g>
+<g >
+<title>jmm_GetMemoryUsage (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="549" width="0.5" height="15.0" fill="rgb(217,75,75)" rx="2" ry="2" />
+<text  x="1053.60" y="559.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.make (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="261" width="0.5" height="15.0" fill="rgb(93,239,93)" rx="2" ry="2" />
+<text  x="1049.97" y="271.5" ></text>
+</g>
+<g >
+<title>sun/util/locale/provider/LocaleProviderAdapter.getAdapter (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="389" width="0.5" height="15.0" fill="rgb(83,230,83)" rx="2" ry="2" />
+<text  x="1051.00" y="399.5" ></text>
+</g>
+<g >
+<title>G1MonitoringSupport::update_eden_size (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="325" width="0.5" height="15.0" fill="rgb(205,205,61)" rx="2" ry="2" />
+<text  x="797.98" y="335.5" ></text>
+</g>
+<g >
+<title>ObjArrayAllocator::initialize (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="798.1" y="389" width="1.0" height="15.0" fill="rgb(219,219,66)" rx="2" ry="2" />
+<text  x="801.09" y="399.5" ></text>
+</g>
+<g >
+<title>jmm_GetMemoryUsage (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="16.2" y="533" width="1.1" height="15.0" fill="rgb(217,75,75)" rx="2" ry="2" />
+<text  x="19.22" y="543.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.preparedLambdaForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="213" width="0.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="1049.97" y="223.5" ></text>
+</g>
+<g >
+<title>ClassFileParser::create_instance_klass (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="405" width="0.5" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="1053.60" y="415.5" ></text>
+</g>
+<g >
+<title>G1ParEvacuateFollowersClosure::offer_termination (22 ÑÑÐ¼Ð¿Ð»Ñ, 1.06%)</title><rect x="1064.6" y="485" width="11.4" height="15.0" fill="rgb(205,205,61)" rx="2" ry="2" />
+<text  x="1067.59" y="495.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::attempt_allocation (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="796.5" y="373" width="0.6" height="15.0" fill="rgb(177,177,51)" rx="2" ry="2" />
+<text  x="799.54" y="383.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::PlatformMonitor (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="213" width="0.6" height="15.0" fill="rgb(211,211,63)" rx="2" ry="2" />
+<text  x="1057.74" y="223.5" ></text>
+</g>
+<g >
+<title>WorkerThreads::run_task (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1060.4" y="405" width="0.6" height="15.0" fill="rgb(195,195,57)" rx="2" ry="2" />
+<text  x="1063.45" y="415.5" ></text>
+</g>
+<g >
+<title>SharedRuntime::resolve_opt_virtual_call_C (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.2" y="533" width="0.5" height="15.0" fill="rgb(178,178,51)" rx="2" ry="2" />
+<text  x="18.18" y="543.5" ></text>
+</g>
+<g >
+<title>AllocTracer::send_allocation_outside_tlab (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="794.5" y="389" width="0.5" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="797.46" y="399.5" ></text>
+</g>
+<g >
+<title>HeapRegionManager::allocate_free_region (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="435.2" y="309" width="0.5" height="15.0" fill="rgb(205,205,61)" rx="2" ry="2" />
+<text  x="438.16" y="319.5" ></text>
+</g>
+<g >
+<title>LIR_Assembler::add_call_info (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="373" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1058.78" y="383.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm$NamedFunction.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="309" width="0.5" height="15.0" fill="rgb(70,219,70)" rx="2" ry="2" />
+<text  x="1049.97" y="319.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::invoke (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="341" width="0.6" height="15.0" fill="rgb(216,216,64)" rx="2" ry="2" />
+<text  x="1057.74" y="351.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.9" y="501" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1061.89" y="511.5" ></text>
+</g>
+<g >
+<title>Monitor::wait (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1056.3" y="501" width="1.6" height="15.0" fill="rgb(208,208,62)" rx="2" ry="2" />
+<text  x="1059.30" y="511.5" ></text>
+</g>
+<g >
+<title>PhaseMacroExpand::eliminate_macro_nodes (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1052.7" y="437" width="0.5" height="15.0" fill="rgb(212,212,63)" rx="2" ry="2" />
+<text  x="1055.67" y="447.5" ></text>
+</g>
+<g >
+<title>G1ParEvacuateFollowersClosure::do_void (22 ÑÑÐ¼Ð¿Ð»Ñ, 1.06%)</title><rect x="1064.6" y="501" width="11.4" height="15.0" fill="rgb(228,228,69)" rx="2" ry="2" />
+<text  x="1067.59" y="511.5" ></text>
+</g>
+<g >
+<title>VMThread::inner_execute (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="533" width="1.6" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1062.41" y="543.5" ></text>
+</g>
+<g >
+<title>IR::compute_use_counts (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.3" y="421" width="0.5" height="15.0" fill="rgb(199,199,58)" rx="2" ry="2" />
+<text  x="1058.26" y="431.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_unlock_slow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1057.9" y="501" width="0.5" height="15.0" fill="rgb(207,60,60)" rx="2" ry="2" />
+<text  x="1060.85" y="511.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter.format (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="533" width="0.5" height="15.0" fill="rgb(57,207,57)" rx="2" ry="2" />
+<text  x="1051.00" y="543.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="517" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1051.00" y="527.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::uncached_lookup_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="421" width="0.6" height="15.0" fill="rgb(228,228,69)" rx="2" ry="2" />
+<text  x="19.74" y="431.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.emitPushArgument (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="69" width="0.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="1049.97" y="79.5" ></text>
+</g>
+<g >
+<title>java/lang/management/MemoryUsage.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.7" y="533" width="0.5" height="15.0" fill="rgb(71,219,71)" rx="2" ry="2" />
+<text  x="18.70" y="543.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.0" y="613" width="0.5" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="13.00" y="623.5" ></text>
+</g>
+<g >
+<title>ciTypeFlow::flow_block (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="181" width="0.5" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="1056.19" y="191.5" ></text>
+</g>
+<g >
+<title>sun/management/spi/PlatformMBeanProvider$PlatformComponent.getMBeans (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="405" width="0.5" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="1051.52" y="415.5" ></text>
+</g>
+<g >
+<title>G1ServiceThread::schedule (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.9" y="405" width="0.5" height="15.0" fill="rgb(221,221,66)" rx="2" ry="2" />
+<text  x="1062.93" y="415.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.compileToBytecode (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="165" width="0.5" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="1049.97" y="175.5" ></text>
+</g>
+<g >
+<title>Compilation::compile_java_method (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1054.7" y="453" width="1.6" height="15.0" fill="rgb(222,222,67)" rx="2" ry="2" />
+<text  x="1057.74" y="463.5" ></text>
+</g>
+<g >
+<title>java/lang/Math.max (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="11.0" y="565" width="1.1" height="15.0" fill="rgb(53,202,53)" rx="2" ry="2" />
+<text  x="14.04" y="575.5" ></text>
+</g>
+<g >
+<title>InterpreterRuntime::frequency_counter_overflow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="549" width="0.5" height="15.0" fill="rgb(220,220,66)" rx="2" ry="2" />
+<text  x="14.56" y="559.5" ></text>
+</g>
+<g >
+<title>LinkResolver::linktime_resolve_special_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="453" width="0.6" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="19.74" y="463.5" ></text>
+</g>
+<g >
+<title>java/lang/String.valueOf (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="581" width="0.5" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="1049.97" y="591.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.4" y="485" width="0.5" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1061.37" y="495.5" ></text>
+</g>
+<g >
+<title>PhaseLive::add_liveout (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1051.6" y="421" width="0.6" height="15.0" fill="rgb(196,196,57)" rx="2" ry="2" />
+<text  x="1054.63" y="431.5" ></text>
+</g>
+<g >
+<title>Compilation::compile_method (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1054.7" y="469" width="1.6" height="15.0" fill="rgb(182,182,52)" rx="2" ry="2" />
+<text  x="1057.74" y="479.5" ></text>
+</g>
+<g >
+<title>Parse::do_all_blocks (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="325" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1056.19" y="335.5" ></text>
+</g>
+<g >
+<title>java/io/PrintStream.println (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="597" width="0.5" height="15.0" fill="rgb(56,206,56)" rx="2" ry="2" />
+<text  x="1049.97" y="607.5" ></text>
+</g>
+<g >
+<title>MasterFreeRegionListChecker::check_mt_safety (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="435.2" y="293" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="438.16" y="303.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.9" y="485" width="0.5" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1061.89" y="495.5" ></text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter$$Lambda.0x800000066.run (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="293" width="0.5" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="1051.00" y="303.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.buildIndex (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.0" y="581" width="0.6" height="15.0" fill="rgb(69,218,69)" rx="2" ry="2" />
+<text  x="1052.04" y="591.5" ></text>
+</g>
+<g >
+<title>java/util/HashMap$ValueSpliterator.forEachRemaining (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="469" width="0.5" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="1051.52" y="479.5" ></text>
+</g>
+<g >
+<title>ServiceThread::service_thread_entry (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.9" y="533" width="0.5" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="1061.89" y="543.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.filterAndFoldInMixers (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="405" width="0.5" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1049.97" y="415.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.insertArgumentPrimitive (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="373" width="0.5" height="15.0" fill="rgb(101,246,101)" rx="2" ry="2" />
+<text  x="1052.56" y="383.5" ></text>
+</g>
+<g >
+<title>CompilationLog::log_compile (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="501" width="1.0" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1056.71" y="511.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="213" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="1051.52" y="223.5" ></text>
+</g>
+<g >
+<title>java/io/PrintStream.printf (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="581" width="0.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1051.00" y="591.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::new_mutator_alloc_region (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="434.6" y="325" width="1.1" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="437.64" y="335.5" ></text>
+</g>
+<g >
+<title>Compile::Code_Gen (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1051.1" y="469" width="1.1" height="15.0" fill="rgb(196,196,57)" rx="2" ry="2" />
+<text  x="1054.11" y="479.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.sleep (7 ÑÑÐ¼Ð¿Ð»Ñ, 0.34%)</title><rect x="12.1" y="565" width="3.6" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="15.07" y="575.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::follow_marking_stacks (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1076.0" y="501" width="1.0" height="15.0" fill="rgb(185,185,53)" rx="2" ry="2" />
+<text  x="1079.00" y="511.5" ></text>
+</g>
+<g >
+<title>Management::java_lang_management_MemoryUsage_klass (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="517" width="0.5" height="15.0" fill="rgb(207,207,61)" rx="2" ry="2" />
+<text  x="1053.60" y="527.5" ></text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.lambda$getDecimalFormatSymbolsProvider$4 (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="277" width="0.5" height="15.0" fill="rgb(63,212,63)" rx="2" ry="2" />
+<text  x="1051.00" y="287.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/LSHIndex.add (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.0" y="565" width="0.6" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="1052.04" y="575.5" ></text>
+</g>
+<g >
+<title>G1YoungCollector::collect (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="437" width="1.6" height="15.0" fill="rgb(204,204,60)" rx="2" ry="2" />
+<text  x="1062.41" y="447.5" ></text>
+</g>
+<g >
+<title>Parse::Parse (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="341" width="0.5" height="15.0" fill="rgb(184,184,53)" rx="2" ry="2" />
+<text  x="1056.19" y="351.5" ></text>
+</g>
+<g >
+<title>OopMap::OopMap (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.8" y="341" width="0.5" height="15.0" fill="rgb(188,188,54)" rx="2" ry="2" />
+<text  x="1058.78" y="351.5" ></text>
+</g>
+<g >
+<title>InlineTree::ok_to_inline (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="261" width="0.5" height="15.0" fill="rgb(201,201,59)" rx="2" ry="2" />
+<text  x="1056.19" y="271.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1062.0" y="485" width="1.0" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1065.00" y="495.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1056.3" y="485" width="1.6" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1059.30" y="495.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.preparedLambdaForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="197" width="0.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="1049.97" y="207.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSiteImpl (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="533" width="0.5" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="1049.97" y="543.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::mem_allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="389" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="797.98" y="399.5" ></text>
+</g>
+<g >
+<title>G1AllocRegion::new_alloc_region_and_allocate (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="434.6" y="341" width="1.1" height="15.0" fill="rgb(222,222,67)" rx="2" ry="2" />
+<text  x="437.64" y="351.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::mark_object (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1076.0" y="485" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1079.00" y="495.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.main (9 ÑÑÐ¼Ð¿Ð»Ñ, 0.43%)</title><rect x="1046.4" y="613" width="4.7" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="1049.45" y="623.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexwait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1057.3" y="437" width="0.6" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="1060.34" y="447.5" ></text>
+</g>
+<g >
+<title>MonitorDeflationThread::monitor_deflation_thread_entry (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.4" y="533" width="0.5" height="15.0" fill="rgb(222,222,67)" rx="2" ry="2" />
+<text  x="1061.37" y="543.5" ></text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory$$Lambda.0x000000030104e9a0.apply (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="437" width="0.5" height="15.0" fill="rgb(100,245,100)" rx="2" ry="2" />
+<text  x="1051.52" y="447.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1061.5" y="501" width="1.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1064.48" y="511.5" ></text>
+</g>
+<g >
+<title>sun/util/cldr/CLDRLocaleProviderAdapter.createLanguageTagSet (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="245" width="0.5" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="1051.00" y="255.5" ></text>
+</g>
+<g >
+<title>sun/management/MemoryImpl.getMemoryUsage0 (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="15.7" y="549" width="1.6" height="15.0" fill="rgb(54,204,54)" rx="2" ry="2" />
+<text  x="18.70" y="559.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::complete_marking (9 ÑÑÐ¼Ð¿Ð»Ñ, 0.43%)</title><rect x="1076.0" y="517" width="4.7" height="15.0" fill="rgb(214,214,64)" rx="2" ry="2" />
+<text  x="1079.00" y="527.5" ></text>
+</g>
+<g >
+<title>ciTypeFlow::flow_types (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="213" width="0.5" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1056.19" y="223.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_unlock_slow (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1074.4" y="453" width="1.6" height="15.0" fill="rgb(207,60,60)" rx="2" ry="2" />
+<text  x="1077.45" y="463.5" ></text>
+</g>
+<g >
+<title>__psynch_cvbroad (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1073.9" y="453" width="0.5" height="15.0" fill="rgb(240,108,108)" rx="2" ry="2" />
+<text  x="1076.93" y="463.5" ></text>
+</g>
+<g >
+<title>G1BatchedTask::work (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1063.0" y="533" width="1.6" height="15.0" fill="rgb(180,180,52)" rx="2" ry="2" />
+<text  x="1066.04" y="543.5" ></text>
+</g>
+<g >
+<title>VMThread::wait_until_executed (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.1" y="341" width="0.5" height="15.0" fill="rgb(191,191,56)" rx="2" ry="2" />
+<text  x="437.12" y="351.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter.getZero (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="437" width="0.5" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="1051.00" y="447.5" ></text>
+</g>
+<g >
+<title>java/util/stream/ReduceOps$ReduceOp.evaluateSequential (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="517" width="0.5" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1051.52" y="527.5" ></text>
+</g>
+<g >
+<title>JavaCalls::call_special (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="16.7" y="485" width="0.6" height="15.0" fill="rgb(210,210,62)" rx="2" ry="2" />
+<text  x="19.74" y="495.5" ></text>
+</g>
+<g >
+<title>Compile::call_generator (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="277" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="1056.19" y="287.5" ></text>
+</g>
+<g >
+<title>java/util/stream/ReferencePipeline$7$1.accept (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="453" width="0.5" height="15.0" fill="rgb(103,248,103)" rx="2" ry="2" />
+<text  x="1051.52" y="463.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.1" y="309" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="437.12" y="319.5" ></text>
+</g>
+<g >
+<title>jdk/internal/org/objectweb/asm/ClassWriter.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="133" width="0.5" height="15.0" fill="rgb(78,226,78)" rx="2" ry="2" />
+<text  x="1052.56" y="143.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle$Holder.invokeStatic (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="469" width="0.5" height="15.0" fill="rgb(76,224,76)" rx="2" ry="2" />
+<text  x="1052.56" y="479.5" ></text>
+</g>
+<g >
+<title>PhaseChaitin::gather_lrg_masks (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1051.1" y="437" width="0.5" height="15.0" fill="rgb(190,190,55)" rx="2" ry="2" />
+<text  x="1054.11" y="447.5" ></text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getPlatformMXBeans (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="565" width="0.5" height="15.0" fill="rgb(50,200,50)" rx="2" ry="2" />
+<text  x="1051.52" y="575.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::allocate_objArray (38 ÑÑÐ¼Ð¿Ð»Ñ, 1.82%)</title><rect x="433.6" y="437" width="19.7" height="15.0" fill="rgb(180,180,51)" rx="2" ry="2" />
+<text  x="436.60" y="447.5" ></text>
+</g>
+<g >
+<title>InterpreterRuntime::resolve_from_cache (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="341" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1051.52" y="351.5" ></text>
+</g>
+<g >
+<title>sun/util/locale/provider/LocaleProviderAdapter.findAdapter (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="373" width="0.5" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="1051.00" y="383.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor.makeArgumentCombinationForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="341" width="0.5" height="15.0" fill="rgb(100,246,100)" rx="2" ry="2" />
+<text  x="1049.97" y="351.5" ></text>
+</g>
+<g >
+<title>os::malloc (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="181" width="0.6" height="15.0" fill="rgb(193,193,56)" rx="2" ry="2" />
+<text  x="1057.74" y="191.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexwait (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="421" width="0.5" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="14.56" y="431.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.preparedLambdaForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="229" width="0.5" height="15.0" fill="rgb(81,228,81)" rx="2" ry="2" />
+<text  x="1049.97" y="239.5" ></text>
+</g>
+<g >
+<title>zero_blocks (83 ÑÑÐ¼Ð¿Ð»Ñ, 3.98%)</title><rect x="825.6" y="469" width="43.0" height="15.0" fill="rgb(232,97,97)" rx="2" ry="2" />
+<text  x="828.57" y="479.5" >zero..</text>
+</g>
+<g >
+<title>_tlv_get_addr (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="797.6" y="357" width="0.5" height="15.0" fill="rgb(239,107,107)" rx="2" ry="2" />
+<text  x="800.58" y="367.5" ></text>
+</g>
+<g >
+<title>java/util/List.of (782 ÑÑÐ¼Ð¿Ð»Ñ, 37.54%)</title><rect x="463.2" y="501" width="405.4" height="15.0" fill="rgb(92,238,92)" rx="2" ry="2" />
+<text  x="466.15" y="511.5" >java/util/List.of</text>
+</g>
+<g >
+<title>VM_Operation::evaluate (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="501" width="1.6" height="15.0" fill="rgb(191,191,55)" rx="2" ry="2" />
+<text  x="1062.41" y="511.5" ></text>
+</g>
+<g >
+<title>java/util/concurrent/locks/ReentrantReadWriteLock.readLock (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1043.9" y="533" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1046.86" y="543.5" ></text>
+</g>
+<g >
+<title>PhaseChaitin::Register_Allocate (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1051.1" y="453" width="1.1" height="15.0" fill="rgb(208,208,62)" rx="2" ry="2" />
+<text  x="1054.11" y="463.5" ></text>
+</g>
+<g >
+<title>Compilation::Compilation (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1054.7" y="485" width="1.6" height="15.0" fill="rgb(217,217,65)" rx="2" ry="2" />
+<text  x="1057.74" y="495.5" ></text>
+</g>
+<g >
+<title>UseCountComputer::block_do (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.3" y="389" width="0.5" height="15.0" fill="rgb(199,199,58)" rx="2" ry="2" />
+<text  x="1058.26" y="399.5" ></text>
+</g>
+<g >
+<title>mach_absolute_time (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1063.0" y="437" width="0.6" height="15.0" fill="rgb(232,97,97)" rx="2" ry="2" />
+<text  x="1066.04" y="447.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.runWith (1,998 ÑÑÐ¼Ð¿Ð»Ñ, 95.92%)</title><rect x="10.5" y="597" width="1035.9" height="15.0" fill="rgb(66,214,66)" rx="2" ry="2" />
+<text  x="13.52" y="607.5" >java/lang/Thread.runWith</text>
+</g>
+<g >
+<title>ClassFileParser::fill_instance_klass (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="389" width="0.5" height="15.0" fill="rgb(177,177,51)" rx="2" ry="2" />
+<text  x="1053.60" y="399.5" ></text>
+</g>
+<g >
+<title>TaskTerminator::offer_termination (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="1077.6" y="501" width="2.0" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1080.56" y="511.5" ></text>
+</g>
+<g >
+<title>void ObjArrayKlass::oop_oop_iterate_elements_bounded&lt;narrowOop, G1MarkAndPushClosure&gt; (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1079.6" y="501" width="1.1" height="15.0" fill="rgb(214,214,64)" rx="2" ry="2" />
+<text  x="1082.63" y="511.5" ></text>
+</g>
+<g >
+<title>CompileBroker::invoke_compiler_on_method (10 ÑÑÐ¼Ð¿Ð»Ñ, 0.48%)</title><rect x="1051.1" y="517" width="5.2" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1054.11" y="527.5" ></text>
+</g>
+<g >
+<title>void OopOopIterateDispatch&lt;G1MarkAndPushClosure&gt;::Table::oop_oop_iterate&lt;InstanceKlass, narrowOop&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1076.5" y="469" width="0.5" height="15.0" fill="rgb(186,186,54)" rx="2" ry="2" />
+<text  x="1079.52" y="479.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter$FormatSpecifier.print (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="485" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1051.00" y="495.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.prepare (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="229" width="0.5" height="15.0" fill="rgb(109,254,109)" rx="2" ry="2" />
+<text  x="1052.56" y="239.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor.bindArgumentJ (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="341" width="0.5" height="15.0" fill="rgb(95,242,95)" rx="2" ry="2" />
+<text  x="1052.56" y="351.5" ></text>
+</g>
+<g >
+<title>OptoRuntime::new_array_C (38 ÑÑÐ¼Ð¿Ð»Ñ, 1.82%)</title><rect x="433.6" y="453" width="19.7" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="436.60" y="463.5" ></text>
+</g>
+<g >
+<title>MethodData::allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="245" width="0.6" height="15.0" fill="rgb(204,204,60)" rx="2" ry="2" />
+<text  x="1057.74" y="255.5" ></text>
+</g>
+<g >
+<title>OptoRuntime::new_array_C (40 ÑÑÐ¼Ð¿Ð»Ñ, 1.92%)</title><rect x="794.5" y="453" width="20.7" height="15.0" fill="rgb(206,206,61)" rx="2" ry="2" />
+<text  x="797.46" y="463.5" ></text>
+</g>
+<g >
+<title>Parse::do_all_blocks (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="437" width="0.5" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1056.19" y="447.5" ></text>
+</g>
+<g >
+<title>ciTypeFlow::df_flow_types (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="197" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="1056.19" y="207.5" ></text>
+</g>
+<g >
+<title>Mutex::lock_without_safepoint_check (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.0" y="293" width="0.5" height="15.0" fill="rgb(227,227,69)" rx="2" ry="2" />
+<text  x="797.98" y="303.5" ></text>
+</g>
+<g >
+<title>Mutex::Mutex (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="229" width="0.6" height="15.0" fill="rgb(228,228,69)" rx="2" ry="2" />
+<text  x="1057.74" y="239.5" ></text>
+</g>
+<g >
+<title>Parse::Parse (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="453" width="0.5" height="15.0" fill="rgb(184,184,53)" rx="2" ry="2" />
+<text  x="1056.19" y="463.5" ></text>
+</g>
+<g >
+<title>arrayof_oop_disjoint_arraycopy (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="461.6" y="453" width="0.5" height="15.0" fill="rgb(254,129,129)" rx="2" ry="2" />
+<text  x="464.60" y="463.5" ></text>
+</g>
+<g >
+<title>ciTypeFlow::do_flow (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="229" width="0.5" height="15.0" fill="rgb(215,215,64)" rx="2" ry="2" />
+<text  x="1056.19" y="239.5" ></text>
+</g>
+<g >
+<title>_pthread_mutex_firstfit_lock_slow (11 ÑÑÐ¼Ð¿Ð»Ñ, 0.53%)</title><rect x="1068.2" y="405" width="5.7" height="15.0" fill="rgb(225,86,86)" rx="2" ry="2" />
+<text  x="1071.22" y="415.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexdrop (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1074.4" y="437" width="1.6" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="1077.45" y="447.5" ></text>
+</g>
+<g >
+<title>JavaThread::sleep_nanos (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="12.6" y="517" width="2.6" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="15.59" y="527.5" ></text>
+</g>
+<g >
+<title>CompileBroker::compile_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="485" width="0.5" height="15.0" fill="rgb(203,203,60)" rx="2" ry="2" />
+<text  x="14.56" y="495.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaForm.compileToBytecode (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="213" width="0.5" height="15.0" fill="rgb(66,215,66)" rx="2" ry="2" />
+<text  x="1052.56" y="223.5" ></text>
+</g>
+<g >
+<title>Monitor::wait_without_safepoint_check (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.4" y="517" width="0.5" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1061.37" y="527.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::GraphBuilder (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="389" width="0.6" height="15.0" fill="rgb(218,218,65)" rx="2" ry="2" />
+<text  x="1057.74" y="399.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.0" y="597" width="0.5" height="15.0" fill="rgb(77,225,77)" rx="2" ry="2" />
+<text  x="13.00" y="607.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::new_mutator_alloc_region (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="433.6" y="341" width="0.5" height="15.0" fill="rgb(209,209,62)" rx="2" ry="2" />
+<text  x="436.60" y="351.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="517" width="0.5" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="1052.56" y="527.5" ></text>
+</g>
+<g >
+<title>G1Policy::should_allocate_mutator_region (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="433.6" y="325" width="0.5" height="15.0" fill="rgb(202,202,59)" rx="2" ry="2" />
+<text  x="436.60" y="335.5" ></text>
+</g>
+<g >
+<title>java/lang/FdLibm$Log.compute (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.5" y="565" width="0.5" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="1050.48" y="575.5" ></text>
+</g>
+<g >
+<title>Compiler::compile_method (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1054.7" y="501" width="1.6" height="15.0" fill="rgb(229,229,69)" rx="2" ry="2" />
+<text  x="1057.74" y="511.5" ></text>
+</g>
+<g >
+<title>InterpreterRuntime::anewarray (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="101" width="0.5" height="15.0" fill="rgb(220,220,66)" rx="2" ry="2" />
+<text  x="1052.56" y="111.5" ></text>
+</g>
+<g >
+<title>Compile::Compile (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="1051.1" y="485" width="2.6" height="15.0" fill="rgb(227,227,68)" rx="2" ry="2" />
+<text  x="1054.11" y="495.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandles.argumentsWithCombiner (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="373" width="0.5" height="15.0" fill="rgb(101,247,101)" rx="2" ry="2" />
+<text  x="1049.97" y="383.5" ></text>
+</g>
+<g >
+<title>java/lang/System.getSecurityManager (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.0" y="581" width="0.5" height="15.0" fill="rgb(79,227,79)" rx="2" ry="2" />
+<text  x="13.00" y="591.5" ></text>
+</g>
+<g >
+<title>SharedRuntime::resolve_sub_helper (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.2" y="501" width="0.5" height="15.0" fill="rgb(180,180,51)" rx="2" ry="2" />
+<text  x="18.18" y="511.5" ></text>
+</g>
+<g >
+<title>Mutex::lock_without_safepoint_check (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1078.6" y="485" width="1.0" height="15.0" fill="rgb(227,227,69)" rx="2" ry="2" />
+<text  x="1081.59" y="495.5" ></text>
+</g>
+<g >
+<title>ClassLoader::load_class (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="437" width="0.5" height="15.0" fill="rgb(225,225,68)" rx="2" ry="2" />
+<text  x="1053.60" y="447.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$Worker.run (1,985 ÑÑÐ¼Ð¿Ð»Ñ, 95.30%)</title><rect x="17.3" y="581" width="1029.1" height="15.0" fill="rgb(52,202,52)" rx="2" ry="2" />
+<text  x="20.26" y="591.5" >org/lab/lsh/bench/LoadTest$Worker.run</text>
+</g>
+<g >
+<title>java/lang/invoke/Invokers.basicInvoker (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="293" width="0.5" height="15.0" fill="rgb(100,246,100)" rx="2" ry="2" />
+<text  x="1049.97" y="303.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarker::mark_object (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1077.0" y="501" width="0.6" height="15.0" fill="rgb(175,175,50)" rx="2" ry="2" />
+<text  x="1080.04" y="511.5" ></text>
+</g>
+<g >
+<title>_platform_memset (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="37" width="0.5" height="15.0" fill="rgb(213,69,69)" rx="2" ry="2" />
+<text  x="1052.56" y="47.5" ></text>
+</g>
+<g >
+<title>java/util/concurrent/locks/AbstractQueuedSynchronizer.acquireShared (338 ÑÑÐ¼Ð¿Ð»Ñ, 16.23%)</title><rect x="868.6" y="517" width="175.3" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="871.61" y="527.5" >java/util/concurrent/l..</text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCodeBytes (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="181" width="0.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="1052.56" y="191.5" ></text>
+</g>
+<g >
+<title>ciMethod::ensure_method_data (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="293" width="0.6" height="15.0" fill="rgb(218,218,65)" rx="2" ry="2" />
+<text  x="1057.74" y="303.5" ></text>
+</g>
+<g >
+<title>Symbol::print_symbol_on (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="437" width="1.0" height="15.0" fill="rgb(185,185,53)" rx="2" ry="2" />
+<text  x="1056.71" y="447.5" ></text>
+</g>
+<g >
+<title>_pthread_cond_wait (11 ÑÑÐ¼Ð¿Ð»Ñ, 0.53%)</title><rect x="1068.2" y="421" width="5.7" height="15.0" fill="rgb(227,90,90)" rx="2" ry="2" />
+<text  x="1071.22" y="431.5" ></text>
+</g>
+<g >
+<title>CompileQueue::get (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="1056.3" y="517" width="2.1" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="1059.30" y="527.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest$1.findDuplicates (1,985 ÑÑÐ¼Ð¿Ð»Ñ, 95.30%)</title><rect x="17.3" y="565" width="1029.1" height="15.0" fill="rgb(91,238,91)" rx="2" ry="2" />
+<text  x="20.26" y="575.5" >org/lab/lsh/bench/LoadTest$1.findDuplicates</text>
+</g>
+<g >
+<title>G1FromCardCache::clear (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.6" y="293" width="0.6" height="15.0" fill="rgb(182,182,52)" rx="2" ry="2" />
+<text  x="437.64" y="303.5" ></text>
+</g>
+<g >
+<title>java/util/Formatter.getDecimalFormatSymbols (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="421" width="0.5" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="1051.00" y="431.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.filterAndFoldInMixers (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="421" width="0.5" height="15.0" fill="rgb(57,206,57)" rx="2" ry="2" />
+<text  x="1052.56" y="431.5" ></text>
+</g>
+<g >
+<title>InterpreterRuntime::resolve_invokedynamic (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="325" width="0.5" height="15.0" fill="rgb(212,212,63)" rx="2" ry="2" />
+<text  x="1051.52" y="335.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandle.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="245" width="0.5" height="15.0" fill="rgb(51,201,51)" rx="2" ry="2" />
+<text  x="1052.56" y="255.5" ></text>
+</g>
+<g >
+<title>GraphBuilder::try_inline_full (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="309" width="0.6" height="15.0" fill="rgb(193,193,56)" rx="2" ry="2" />
+<text  x="1057.74" y="319.5" ></text>
+</g>
+<g >
+<title>nmethod::is_nmethod (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.2" y="485" width="0.5" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="18.18" y="495.5" ></text>
+</g>
+<g >
+<title>zero_blocks (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="462.1" y="453" width="1.1" height="15.0" fill="rgb(232,97,97)" rx="2" ry="2" />
+<text  x="465.12" y="463.5" ></text>
+</g>
+<g >
+<title>WorkerThread::run (52 ÑÑÐ¼Ð¿Ð»Ñ, 2.50%)</title><rect x="1063.0" y="549" width="27.0" height="15.0" fill="rgb(213,213,63)" rx="2" ry="2" />
+<text  x="1066.04" y="559.5" >W..</text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.getLanguageTagSet (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="261" width="0.5" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="1051.00" y="271.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.generateCustomizedCode (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="197" width="0.5" height="15.0" fill="rgb(87,234,87)" rx="2" ry="2" />
+<text  x="1052.56" y="207.5" ></text>
+</g>
+<g >
+<title>java/util/List.copyOf (839 ÑÑÐ¼Ð¿Ð»Ñ, 40.28%)</title><rect x="433.6" y="533" width="435.0" height="15.0" fill="rgb(86,233,86)" rx="2" ry="2" />
+<text  x="436.60" y="543.5" >java/util/List.copyOf</text>
+</g>
+<g >
+<title>sun/util/locale/provider/JRELocaleProviderAdapter.getDecimalFormatSymbolsProvider (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="341" width="0.5" height="15.0" fill="rgb(105,251,105)" rx="2" ry="2" />
+<text  x="1051.00" y="351.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="261" width="0.5" height="15.0" fill="rgb(104,249,104)" rx="2" ry="2" />
+<text  x="1052.56" y="271.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle.bindArgumentJ (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="357" width="0.5" height="15.0" fill="rgb(62,211,62)" rx="2" ry="2" />
+<text  x="1052.56" y="367.5" ></text>
+</g>
+<g >
+<title>ciMethod::ensure_method_data (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1054.7" y="277" width="0.6" height="15.0" fill="rgb(218,218,65)" rx="2" ry="2" />
+<text  x="1057.74" y="287.5" ></text>
+</g>
+<g >
+<title>CompilationPolicy::event (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="517" width="0.5" height="15.0" fill="rgb(192,192,56)" rx="2" ry="2" />
+<text  x="14.56" y="527.5" ></text>
+</g>
+<g >
+<title>MemAllocator::Allocation::check_out_of_memory (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="795.5" y="389" width="0.5" height="15.0" fill="rgb(198,198,58)" rx="2" ry="2" />
+<text  x="798.50" y="399.5" ></text>
+</g>
+<g >
+<title>SystemDictionary::load_instance_class_impl (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="453" width="0.5" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1053.60" y="463.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.sleep0 (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="12.6" y="549" width="2.6" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="15.59" y="559.5" ></text>
+</g>
+<g >
+<title>HeapRegionManager::rebuild_free_list (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.4" y="389" width="0.5" height="15.0" fill="rgb(204,204,60)" rx="2" ry="2" />
+<text  x="1062.41" y="399.5" ></text>
+</g>
+<g >
+<title>_platform_memset (28 ÑÑÐ¼Ð¿Ð»Ñ, 1.34%)</title><rect x="438.8" y="389" width="14.5" height="15.0" fill="rgb(213,69,69)" rx="2" ry="2" />
+<text  x="441.79" y="399.5" ></text>
+</g>
+<g >
+<title>java/util/stream/AbstractPipeline.copyInto (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="485" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1051.52" y="495.5" ></text>
+</g>
+<g >
+<title>MemAllocator::allocate (40 ÑÑÐ¼Ð¿Ð»Ñ, 1.92%)</title><rect x="794.5" y="405" width="20.7" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="797.46" y="415.5" ></text>
+</g>
+<g >
+<title>arrayof_jint_disjoint_arraycopy (217 ÑÑÐ¼Ð¿Ð»Ñ, 10.42%)</title><rect x="321.1" y="533" width="112.5" height="15.0" fill="rgb(237,104,104)" rx="2" ry="2" />
+<text  x="324.09" y="543.5" >arrayof_jint_..</text>
+</g>
+<g >
+<title>WatcherThread::run (4 ÑÑÐ¼Ð¿Ð»Ñ, 0.19%)</title><rect x="1061.0" y="549" width="2.0" height="15.0" fill="rgb(221,221,66)" rx="2" ry="2" />
+<text  x="1063.96" y="559.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.run (1,998 ÑÑÐ¼Ð¿Ð»Ñ, 95.92%)</title><rect x="10.5" y="613" width="1035.9" height="15.0" fill="rgb(79,227,79)" rx="2" ry="2" />
+<text  x="13.52" y="623.5" >java/lang/Thread.run</text>
+</g>
+<g >
+<title>resolve_opt_virtual_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="15.2" y="549" width="0.5" height="15.0" fill="rgb(253,127,127)" rx="2" ry="2" />
+<text  x="18.18" y="559.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/StringConcatFactory.generateMHInlineCopy (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="421" width="0.5" height="15.0" fill="rgb(108,253,108)" rx="2" ry="2" />
+<text  x="1049.97" y="431.5" ></text>
+</g>
+<g >
+<title>MemAllocator::allocate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="53" width="0.5" height="15.0" fill="rgb(226,226,68)" rx="2" ry="2" />
+<text  x="1052.56" y="63.5" ></text>
+</g>
+<g >
+<title>VM_G1CollectForAllocation::doit (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="485" width="1.6" height="15.0" fill="rgb(208,208,62)" rx="2" ry="2" />
+<text  x="1062.41" y="495.5" ></text>
+</g>
+<g >
+<title>_xzm_xzone_malloc_tiny (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.7" y="405" width="0.5" height="15.0" fill="rgb(244,114,114)" rx="2" ry="2" />
+<text  x="1056.71" y="415.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LJ.&lt;init&gt; (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="277" width="0.5" height="15.0" fill="rgb(55,205,55)" rx="2" ry="2" />
+<text  x="1052.56" y="287.5" ></text>
+</g>
+<g >
+<title>ValueStack::values_do (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1055.3" y="373" width="0.5" height="15.0" fill="rgb(190,190,55)" rx="2" ry="2" />
+<text  x="1058.26" y="383.5" ></text>
+</g>
+<g >
+<title>JVM_Sleep (5 ÑÑÐ¼Ð¿Ð»Ñ, 0.24%)</title><rect x="12.6" y="533" width="2.6" height="15.0" fill="rgb(201,52,52)" rx="2" ry="2" />
+<text  x="15.59" y="543.5" ></text>
+</g>
+<g >
+<title>AddPNode::Value (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1052.2" y="421" width="0.5" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1055.15" y="431.5" ></text>
+</g>
+<g >
+<title>G1YoungCollector::post_evacuate_collection_set (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="1059.4" y="421" width="1.6" height="15.0" fill="rgb(216,216,65)" rx="2" ry="2" />
+<text  x="1062.41" y="431.5" ></text>
+</g>
+<g >
+<title>java/lang/management/ManagementFactory.getGarbageCollectorMXBeans (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="581" width="0.5" height="15.0" fill="rgb(72,220,72)" rx="2" ry="2" />
+<text  x="1051.52" y="591.5" ></text>
+</g>
+<g >
+<title>java/text/DecimalFormatSymbols.getInstance (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="405" width="0.5" height="15.0" fill="rgb(74,222,74)" rx="2" ry="2" />
+<text  x="1051.00" y="415.5" ></text>
+</g>
+<g >
+<title>klassItable::setup_itable_offset_table (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="373" width="0.5" height="15.0" fill="rgb(214,214,64)" rx="2" ry="2" />
+<text  x="1053.60" y="383.5" ></text>
+</g>
+<g >
+<title>org/lab/lsh/bench/LoadTest.sumGcCount (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.1" y="581" width="0.5" height="15.0" fill="rgb(69,218,69)" rx="2" ry="2" />
+<text  x="1053.08" y="591.5" ></text>
+</g>
+<g >
+<title>FreeCSetClosure::do_heap_region (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1063.0" y="485" width="1.1" height="15.0" fill="rgb(213,213,63)" rx="2" ry="2" />
+<text  x="1066.04" y="495.5" ></text>
+</g>
+<g >
+<title>VMThread::execute (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="434.1" y="357" width="0.5" height="15.0" fill="rgb(178,178,51)" rx="2" ry="2" />
+<text  x="437.12" y="367.5" ></text>
+</g>
+<g >
+<title>LinkResolver::linktime_resolve_static_method (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="229" width="0.5" height="15.0" fill="rgb(181,181,52)" rx="2" ry="2" />
+<text  x="1051.52" y="239.5" ></text>
+</g>
+<g >
+<title>java/io/PrintStream.format (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.0" y="565" width="0.5" height="15.0" fill="rgb(73,221,73)" rx="2" ry="2" />
+<text  x="1051.00" y="575.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/MethodHandleNatives.linkCallSite (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="549" width="0.5" height="15.0" fill="rgb(99,245,99)" rx="2" ry="2" />
+<text  x="1049.97" y="559.5" ></text>
+</g>
+<g >
+<title>LinkResolver::resolve_dynamic_call (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="293" width="0.5" height="15.0" fill="rgb(186,186,54)" rx="2" ry="2" />
+<text  x="1051.52" y="303.5" ></text>
+</g>
+<g >
+<title>task_info (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.5" y="517" width="0.5" height="15.0" fill="rgb(221,81,81)" rx="2" ry="2" />
+<text  x="13.52" y="527.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BootstrapMethodInvoker.invoke (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="501" width="0.5" height="15.0" fill="rgb(64,213,64)" rx="2" ry="2" />
+<text  x="1049.97" y="511.5" ></text>
+</g>
+<g >
+<title>thread_native_entry (75 ÑÑÐ¼Ð¿Ð»Ñ, 3.60%)</title><rect x="1051.1" y="581" width="38.9" height="15.0" fill="rgb(242,111,111)" rx="2" ry="2" />
+<text  x="1054.11" y="591.5" >thr..</text>
+</g>
+<g >
+<title>WorkerThreads::run_task (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.4" y="373" width="0.5" height="15.0" fill="rgb(195,195,57)" rx="2" ry="2" />
+<text  x="1062.41" y="383.5" ></text>
+</g>
+<g >
+<title>_platform_memset (25 ÑÑÐ¼Ð¿Ð»Ñ, 1.20%)</title><rect x="802.2" y="389" width="13.0" height="15.0" fill="rgb(213,69,69)" rx="2" ry="2" />
+<text  x="805.24" y="399.5" ></text>
+</g>
+<g >
+<title>Monitor::wait_without_safepoint_check (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1077.6" y="485" width="1.0" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1080.56" y="495.5" ></text>
+</g>
+<g >
+<title>G1FullGCMarkTask::work (9 ÑÑÐ¼Ð¿Ð»Ñ, 0.43%)</title><rect x="1076.0" y="533" width="4.7" height="15.0" fill="rgb(197,197,58)" rx="2" ry="2" />
+<text  x="1079.00" y="543.5" ></text>
+</g>
+<g >
+<title>os::strdup (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="421" width="1.0" height="15.0" fill="rgb(224,224,68)" rx="2" ry="2" />
+<text  x="1056.71" y="431.5" ></text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (57 ÑÑÐ¼Ð¿Ð»Ñ, 2.74%)</title><rect x="433.6" y="485" width="29.6" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="436.60" y="495.5" >ja..</text>
+</g>
+<g >
+<title>CompileTask::print_impl (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1053.7" y="469" width="1.0" height="15.0" fill="rgb(212,212,63)" rx="2" ry="2" />
+<text  x="1056.71" y="479.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/BoundMethodHandle$Species_LJ.make (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="293" width="0.5" height="15.0" fill="rgb(92,238,92)" rx="2" ry="2" />
+<text  x="1052.56" y="303.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.classFilePrologue (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1049.6" y="165" width="0.5" height="15.0" fill="rgb(53,203,53)" rx="2" ry="2" />
+<text  x="1052.56" y="175.5" ></text>
+</g>
+<g >
+<title>Java_com_sun_management_internal_OperatingSystemImpl_getProcessCpuLoad0 (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.5" y="533" width="0.5" height="15.0" fill="rgb(215,72,72)" rx="2" ry="2" />
+<text  x="13.52" y="543.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexwait (11 ÑÑÐ¼Ð¿Ð»Ñ, 0.53%)</title><rect x="1068.2" y="389" width="5.7" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="1071.22" y="399.5" ></text>
+</g>
+<g >
+<title>SystemDictionary::resolve_or_fail (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1050.6" y="501" width="0.5" height="15.0" fill="rgb(210,210,62)" rx="2" ry="2" />
+<text  x="1053.60" y="511.5" ></text>
+</g>
+<g >
+<title>Monitor::wait_without_safepoint_check (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1058.9" y="517" width="0.5" height="15.0" fill="rgb(223,223,67)" rx="2" ry="2" />
+<text  x="1061.89" y="527.5" ></text>
+</g>
+<g >
+<title>MemoryService::create_MemoryUsage_obj (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="16.2" y="517" width="1.1" height="15.0" fill="rgb(194,194,57)" rx="2" ry="2" />
+<text  x="19.22" y="527.5" ></text>
+</g>
+<g >
+<title>Thread::call_run (75 ÑÑÐ¼Ð¿Ð»Ñ, 3.60%)</title><rect x="1051.1" y="565" width="38.9" height="15.0" fill="rgb(180,180,52)" rx="2" ry="2" />
+<text  x="1054.11" y="575.5" >Thr..</text>
+</g>
+<g >
+<title>Compilation::build_hir (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1054.7" y="437" width="1.1" height="15.0" fill="rgb(189,189,55)" rx="2" ry="2" />
+<text  x="1057.74" y="447.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::rebuild_free_region_list (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1059.4" y="405" width="0.5" height="15.0" fill="rgb(188,188,54)" rx="2" ry="2" />
+<text  x="1062.41" y="415.5" ></text>
+</g>
+<g >
+<title>PhaseCCP::analyze (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1052.2" y="437" width="0.5" height="15.0" fill="rgb(210,210,63)" rx="2" ry="2" />
+<text  x="1055.15" y="447.5" ></text>
+</g>
+<g >
+<title>G1CollectedHeap::attempt_allocation_slow (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="434.6" y="357" width="1.1" height="15.0" fill="rgb(188,188,55)" rx="2" ry="2" />
+<text  x="437.64" y="367.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/DirectMethodHandle.makePreparedLambdaForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="181" width="0.5" height="15.0" fill="rgb(59,209,59)" rx="2" ry="2" />
+<text  x="1049.97" y="191.5" ></text>
+</g>
+<g >
+<title>PredictedCallGenerator::generate (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1053.2" y="373" width="0.5" height="15.0" fill="rgb(176,176,50)" rx="2" ry="2" />
+<text  x="1056.19" y="383.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/LambdaFormEditor.filterArgumentsForm (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="357" width="0.5" height="15.0" fill="rgb(60,209,60)" rx="2" ry="2" />
+<text  x="1049.97" y="367.5" ></text>
+</g>
+<g >
+<title>java/lang/Thread.afterSleep (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="12.1" y="549" width="0.5" height="15.0" fill="rgb(100,245,100)" rx="2" ry="2" />
+<text  x="15.07" y="559.5" ></text>
+</g>
+<g >
+<title>com/sun/management/internal/OperatingSystemImpl.getProcessCpuLoad0 (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="10.5" y="549" width="0.5" height="15.0" fill="rgb(84,231,84)" rx="2" ry="2" />
+<text  x="13.52" y="559.5" ></text>
+</g>
+<g >
+<title>__psynch_mutexdrop (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1057.9" y="485" width="0.5" height="15.0" fill="rgb(241,110,110)" rx="2" ry="2" />
+<text  x="1060.85" y="495.5" ></text>
+</g>
+<g >
+<title>sun/management/Util.newObjectName (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="357" width="0.5" height="15.0" fill="rgb(85,232,85)" rx="2" ry="2" />
+<text  x="1051.52" y="367.5" ></text>
+</g>
+<g >
+<title>CompositeElapsedCounterSource::now (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1063.0" y="469" width="1.1" height="15.0" fill="rgb(195,195,57)" rx="2" ry="2" />
+<text  x="1066.04" y="479.5" ></text>
+</g>
+<g >
+<title>java/util/Arrays.copyOf (3 ÑÑÐ¼Ð¿Ð»Ñ, 0.14%)</title><rect x="461.6" y="469" width="1.6" height="15.0" fill="rgb(107,252,107)" rx="2" ry="2" />
+<text  x="464.60" y="479.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/InvokerBytecodeGenerator.addMethod (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="117" width="0.5" height="15.0" fill="rgb(97,243,97)" rx="2" ry="2" />
+<text  x="1049.97" y="127.5" ></text>
+</g>
+<g >
+<title>G1EvacuateRegionsBaseTask::work (22 ÑÑÐ¼Ð¿Ð»Ñ, 1.06%)</title><rect x="1064.6" y="533" width="11.4" height="15.0" fill="rgb(190,190,55)" rx="2" ry="2" />
+<text  x="1067.59" y="543.5" ></text>
+</g>
+<g >
+<title>__psynch_cvwait (2 ÑÑÐ¼Ð¿Ð»Ñ, 0.10%)</title><rect x="1056.3" y="469" width="1.0" height="15.0" fill="rgb(224,86,86)" rx="2" ry="2" />
+<text  x="1059.30" y="479.5" ></text>
+</g>
+<g >
+<title>PlatformMonitor::wait (17 ÑÑÐ¼Ð¿Ð»Ñ, 0.82%)</title><rect x="1065.1" y="437" width="8.8" height="15.0" fill="rgb(200,200,59)" rx="2" ry="2" />
+<text  x="1068.11" y="447.5" ></text>
+</g>
+<g >
+<title>InstanceKlass::allocate_objArray (40 ÑÑÐ¼Ð¿Ð»Ñ, 1.92%)</title><rect x="794.5" y="437" width="20.7" height="15.0" fill="rgb(180,180,51)" rx="2" ry="2" />
+<text  x="797.46" y="447.5" ></text>
+</g>
+<g >
+<title>java/lang/invoke/CallSite.makeSite (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1047.0" y="517" width="0.5" height="15.0" fill="rgb(81,229,81)" rx="2" ry="2" />
+<text  x="1049.97" y="527.5" ></text>
+</g>
+<g >
+<title>JavaCalls::call_static (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="1048.5" y="261" width="0.5" height="15.0" fill="rgb(182,182,52)" rx="2" ry="2" />
+<text  x="1051.52" y="271.5" ></text>
+</g>
+<g >
+<title>CompileBroker::compile_method_base (1 ÑÑÐ¼Ð¿Ð»Ñ, 0.05%)</title><rect x="11.6" y="469" width="0.5" height="15.0" fill="rgb(183,183,53)" rx="2" ry="2" />
+<text  x="14.56" y="479.5" ></text>
+</g>
+</g>
+</svg>

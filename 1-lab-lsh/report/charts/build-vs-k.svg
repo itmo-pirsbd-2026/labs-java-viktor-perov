@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" font-family="Arial, Helvetica, sans-serif">
+<title>Построение индекса: 50 000 векторов</title><desc>Время построения индекса в зависимости от числа гиперплоскостей k.</desc>
+<rect width="760" height="420" fill="#fcfcfb"/>
+<text x="72.0" y="28.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Построение индекса: 50 000 векторов</text>
+<circle cx="526.0" cy="24.0" r="4" fill="#2a78d6"/>
+<text x="535.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">baseline</text>
+<circle cx="604.0" cy="24.0" r="4" fill="#eb6834"/>
+<text x="613.0" y="28.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="400">optimized</text>
+<line x1="72.0" y1="358.0" x2="732.0" y2="358.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="362.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">0</text>
+<line x1="72.0" y1="285.0" x2="732.0" y2="285.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="289.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">1</text>
+<line x1="72.0" y1="212.0" x2="732.0" y2="212.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="216.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">2</text>
+<line x1="72.0" y1="139.0" x2="732.0" y2="139.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="143.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">3</text>
+<line x1="72.0" y1="66.0" x2="732.0" y2="66.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="62.0" y="70.0" font-size="11" fill="#8a8984" text-anchor="end" font-weight="400">4</text>
+<path d="M91.7,358.0 L91.7,304.1 Q91.7,300.1 95.7,300.1 L114.1,300.1 Q118.1,300.1 118.1,304.1 L118.1,358.0 Z" fill="#2a78d6"/>
+<path d="M120.1,358.0 L120.1,334.9 Q120.1,330.9 124.1,330.9 L142.5,330.9 Q146.5,330.9 146.5,334.9 L146.5,358.0 Z" fill="#eb6834"/>
+<text x="119.1" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=4</text>
+<path d="M186.0,358.0 L186.0,263.5 Q186.0,259.5 190.0,259.5 L208.4,259.5 Q212.4,259.5 212.4,263.5 L212.4,358.0 Z" fill="#2a78d6"/>
+<path d="M214.4,358.0 L214.4,320.9 Q214.4,316.9 218.4,316.9 L236.8,316.9 Q240.8,316.9 240.8,320.9 L240.8,358.0 Z" fill="#eb6834"/>
+<text x="213.4" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=8</text>
+<path d="M280.3,358.0 L280.3,245.9 Q280.3,241.9 284.3,241.9 L302.7,241.9 Q306.7,241.9 306.7,245.9 L306.7,358.0 Z" fill="#2a78d6"/>
+<path d="M308.7,358.0 L308.7,318.5 Q308.7,314.5 312.7,314.5 L331.1,314.5 Q335.1,314.5 335.1,318.5 L335.1,358.0 Z" fill="#eb6834"/>
+<text x="307.7" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=12</text>
+<path d="M374.6,358.0 L374.6,198.8 Q374.6,194.8 378.6,194.8 L397.0,194.8 Q401.0,194.8 401.0,198.8 L401.0,358.0 Z" fill="#2a78d6"/>
+<path d="M403.0,358.0 L403.0,306.7 Q403.0,302.7 407.0,302.7 L425.4,302.7 Q429.4,302.7 429.4,306.7 L429.4,358.0 Z" fill="#eb6834"/>
+<text x="402.0" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=16</text>
+<path d="M468.9,358.0 L468.9,196.4 Q468.9,192.4 472.9,192.4 L491.3,192.4 Q495.3,192.4 495.3,196.4 L495.3,358.0 Z" fill="#2a78d6"/>
+<path d="M497.3,358.0 L497.3,289.9 Q497.3,285.9 501.3,285.9 L519.7,285.9 Q523.7,285.9 523.7,289.9 L523.7,358.0 Z" fill="#eb6834"/>
+<text x="496.3" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=20</text>
+<path d="M563.2,358.0 L563.2,176.4 Q563.2,172.4 567.2,172.4 L585.6,172.4 Q589.6,172.4 589.6,176.4 L589.6,358.0 Z" fill="#2a78d6"/>
+<path d="M591.6,358.0 L591.6,272.9 Q591.6,268.9 595.6,268.9 L614.0,268.9 Q618.0,268.9 618.0,272.9 L618.0,358.0 Z" fill="#eb6834"/>
+<text x="590.6" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=24</text>
+<path d="M657.5,358.0 L657.5,103.5 Q657.5,99.5 661.5,99.5 L679.9,99.5 Q683.9,99.5 683.9,103.5 L683.9,358.0 Z" fill="#2a78d6"/>
+<path d="M685.9,358.0 L685.9,260.4 Q685.9,256.4 689.9,256.4 L708.3,256.4 Q712.3,256.4 712.3,260.4 L712.3,358.0 Z" fill="#eb6834"/>
+<text x="684.9" y="380.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="400">k=32</text>
+<text x="402.0" y="402.0" font-size="11" fill="#8a8984" text-anchor="middle" font-weight="400">мс на построение индекса (меньше — лучше)</text>
+</svg>

@@ -1,0 +1,37 @@
+Benchmark                                              (k)   Mode  Cnt          Score          Error   Units
+MapABBenchmark.v0Chm8Threads                            20  thrpt   10  397178611,987 ± 18292446,758   ops/s
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate              20  thrpt   10       9084,800 ±      420,804  MB/sec
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate.norm         20  thrpt   10         24,000 ±        0,001    B/op
+MapABBenchmark.v0Chm8Threads:gc.count                   20  thrpt   10         75,000                 counts
+MapABBenchmark.v0Chm8Threads:gc.time                    20  thrpt   10         52,000                     ms
+MapABBenchmark.v0Chm8Threads                            32  thrpt   10   97902984,363 ±  7560187,623   ops/s
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate              32  thrpt   10       2260,062 ±      175,100  MB/sec
+MapABBenchmark.v0Chm8Threads:gc.alloc.rate.norm         32  thrpt   10         24,219 ±        0,001    B/op
+MapABBenchmark.v0Chm8Threads:gc.count                   32  thrpt   10         18,000                 counts
+MapABBenchmark.v0Chm8Threads:gc.time                    32  thrpt   10         22,000                     ms
+MapABBenchmark.v1CustomMap8Threads                      20  thrpt   10  381220994,068 ±  9610700,570   ops/s
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate        20  thrpt   10          0,012 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate.norm   20  thrpt   10         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap8Threads:gc.count             20  thrpt   10            ≈ 0                 counts
+MapABBenchmark.v1CustomMap8Threads                      32  thrpt   10  247109123,324 ±  1717779,377   ops/s
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate        32  thrpt   10          0,012 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap8Threads:gc.alloc.rate.norm   32  thrpt   10         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap8Threads:gc.count             32  thrpt   10            ≈ 0                 counts
+MapABBenchmark.v0Chm                                    20   avgt   10         14,748 ±        0,118   ns/op
+MapABBenchmark.v0Chm:gc.alloc.rate                      20   avgt   10       1551,827 ±       12,479  MB/sec
+MapABBenchmark.v0Chm:gc.alloc.rate.norm                 20   avgt   10         24,000 ±        0,001    B/op
+MapABBenchmark.v0Chm:gc.count                           20   avgt   10         12,000                 counts
+MapABBenchmark.v0Chm:gc.time                            20   avgt   10         14,000                     ms
+MapABBenchmark.v0Chm                                    32   avgt   10         24,873 ±        0,249   ns/op
+MapABBenchmark.v0Chm:gc.alloc.rate                      32   avgt   10        928,536 ±        9,368  MB/sec
+MapABBenchmark.v0Chm:gc.alloc.rate.norm                 32   avgt   10         24,219 ±        0,001    B/op
+MapABBenchmark.v0Chm:gc.count                           32   avgt   10          7,000                 counts
+MapABBenchmark.v0Chm:gc.time                            32   avgt   10          8,000                     ms
+MapABBenchmark.v1CustomMap                              20   avgt   10         15,270 ±        0,024   ns/op
+MapABBenchmark.v1CustomMap:gc.alloc.rate                20   avgt   10          0,007 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap:gc.alloc.rate.norm           20   avgt   10         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap:gc.count                     20   avgt   10            ≈ 0                 counts
+MapABBenchmark.v1CustomMap                              32   avgt   10         23,608 ±        0,052   ns/op
+MapABBenchmark.v1CustomMap:gc.alloc.rate                32   avgt   10          0,007 ±        0,001  MB/sec
+MapABBenchmark.v1CustomMap:gc.alloc.rate.norm           32   avgt   10         ≈ 10⁻⁴                   B/op
+MapABBenchmark.v1CustomMap:gc.count                     32   avgt   10            ≈ 0                 counts
