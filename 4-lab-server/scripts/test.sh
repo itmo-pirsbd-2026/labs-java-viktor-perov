@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запускает JUnit 5 через Gradle.
+# Собирает native-библиотеку и запускает JUnit 5 через Gradle.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

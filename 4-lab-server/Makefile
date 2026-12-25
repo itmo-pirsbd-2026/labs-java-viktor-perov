@@ -1,41 +1,58 @@
-# Единая точка запуска лабораторной 4: gRPC-сервер с Java-stub движка.
+# Единая точка запуска лабораторной 4.
 #
 #   make help          — список целей
-#   make test          — Java-тесты
-#   make run           — gRPC-сервер на :18080
-#   make full          — full smoke на stub-движке (без Docker)
-#   make compose-up    — Docker Compose: Java/gRPC-сервис
+#   make test          — Go native + Java-тесты
+#   make full          — Java + Go + ephemeral PostgreSQL (testcontainers) + план
+#   make compose-full  — то же в Docker Compose (Go внутри Java-образа)
 #   make compose-devdb — Compose + долгоживущий dev PostgreSQL (profile devdb)
 
 SHELL := /bin/bash
 JAVA_HOME ?= /Applications/GoLand.app/Contents/jbr/Contents/Home
 PORT ?= 18080
+# Движок подключается как опубликованный Go-модуль.
+ENGINE_VERSION ?= v0.1.1
 SPEC ?= examples/short_hl_spec.yaml
 
-export JAVA_HOME
+# Colima не создаёт /var/run/docker.sock; Docker Desktop — создаёт.
+DOCKER_SOCKET ?= $(shell if [ -S "$$HOME/.colima/default/docker.sock" ]; then echo "$$HOME/.colima/default/docker.sock"; else echo "/var/run/docker.sock"; fi)
+DOCKER_HOST ?= $(shell if [ -S "$$HOME/.colima/default/docker.sock" ]; then echo "unix://$$HOME/.colima/default/docker.sock"; else echo ""; fi)
 
-.PHONY: help up build test run full analytic bench compose-up compose-full compose-devdb compose-down ci clean
+export JAVA_HOME
+export DOCKER_SOCKET
+ifneq ($(strip $(DOCKER_HOST)),)
+export DOCKER_HOST
+# testcontainers-go монтирует docker.sock в Ryuk; для Colima/удалённого Docker
+# нужен путь сокета внутри Docker-host, а не хостовый /Users/.../.colima/...
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE ?= /var/run/docker.sock
+endif
+
+.PHONY: help up native build test run full analytic bench compose-up compose-full compose-devdb compose-down ci engine-update clean
 
 help:
 	@printf '%s\n' \
-	  'make up            — Docker Compose: Java/gRPC-сервис' \
-	  'make build         — Java/gRPC classes' \
-	  'make test          — Java-тесты' \
-	  'make run           — gRPC-сервер на :$(PORT)' \
-	  'make full          — full smoke на stub (без Docker)' \
-	  'make analytic      — gRPC analytic smoke' \
+	  'make up            — Docker Compose: Java + Go + ephemeral PostgreSQL (full)' \
+	  'make native        — собрать Go c-shared (libcapacity)' \
+	  'make build         — native + Java classes' \
+	  'make test          — собрать и прогнать Java-тесты' \
+	  'make run           — gRPC-сервер на :$(PORT) (full mode разрешён)' \
+	  'make full          — Java → Panama → Go → PostgreSQL (testcontainers) + отчёт' \
+	  'make analytic      — быстрый gRPC analytic-план без Docker' \
 	  'make bench         — нагрузка на уже запущенный сервер' \
-	  'make compose-up    — Docker Compose: Java/gRPC-сервис' \
-	  'make compose-full  — alias compose-up (движок — stub)' \
-	  'make compose-devdb — Compose + долгоживущий dev postgres' \
+	  'make compose-up    — Docker Compose: Java-сервис (analytic по умолчанию)' \
+	  'make compose-full  — Docker Compose + full mode через host Docker socket' \
+	  'make compose-devdb — Compose + долгоживущий dev postgres (profile devdb)' \
 	  'make compose-down  — остановить Compose' \
-	  'make ci            — сборка + тесты' \
+	  'make ci            — native + тесты без Docker (как в CI)' \
+	  'make engine-update — обновить версию Go-модуля движка' \
 	  'make clean         — удалить build/'
 
-up: compose-up
+up: compose-full
 
-build:
-	./scripts/build.sh
+native:
+	./scripts/build-native.sh
+
+build: native
+	SKIP_NATIVE=1 ./scripts/build.sh
 
 test:
 	./scripts/test.sh
@@ -55,7 +72,8 @@ bench:
 compose-up:
 	CAPACITY_PORT=$(PORT) docker compose up --build
 
-compose-full: compose-up
+compose-full:
+	CAPACITY_PORT=$(PORT) CAPACITY_ALLOW_FULL_MODE=true docker compose up --build
 
 compose-devdb:
 	CAPACITY_PORT=$(PORT) docker compose --profile devdb up --build
@@ -64,8 +82,11 @@ compose-down:
 	docker compose down
 
 ci:
-	./scripts/build.sh
+	./scripts/build-native.sh
 	./scripts/test.sh
+
+engine-update:
+	cd native && go get github.com/mgfallen/init-capacity-planner@$(ENGINE_VERSION) && go mod tidy
 
 clean:
 	rm -rf build

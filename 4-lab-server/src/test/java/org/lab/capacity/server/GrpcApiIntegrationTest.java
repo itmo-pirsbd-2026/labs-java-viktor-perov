@@ -25,7 +25,7 @@ import org.lab.capacity.app.ResultCache;
 import org.lab.capacity.app.TaskRegistry;
 import org.lab.capacity.config.ServerConfig;
 import org.lab.capacity.engine.CapacityEngine;
-import org.lab.capacity.engine.StubCapacityEngine;
+import org.lab.capacity.engine.panama.PanamaCapacityEngine;
 import org.lab.capacity.grpc.CancelRequest;
 import org.lab.capacity.grpc.CapacityPlannerGrpc;
 import org.lab.capacity.grpc.GetRequest;
@@ -50,17 +50,18 @@ class GrpcApiIntegrationTest {
 
     @BeforeEach
     void setUp() throws Exception {
+        Path library = Path.of(System.getProperty("capacity.library.path", "build/native/libcapacity.dylib"));
         Path specPath = Path.of(System.getProperty("capacity.example.spec",
                 "examples/capacity-spec.yaml"));
         if (!Files.isRegularFile(specPath)) {
             throw new IllegalStateException("example spec not found: " + specPath.toAbsolutePath());
         }
         exampleSpec = Files.readAllBytes(specPath);
-        engine = new StubCapacityEngine();
+        engine = PanamaCapacityEngine.load(library);
 
         Metrics metrics = new Metrics();
         ServerConfig config = new ServerConfig(
-                "127.0.0.1", 0, Path.of("stub"), 2, 8,
+                "127.0.0.1", 0, library, 2, 8,
                 5_000, 20_000, 1_048_576, 60_000, 60_000, 64, 1_000, 16, false);
         EngineExecutor executor = new EngineExecutor(config.engineWorkers(), config.engineQueue());
         TaskRegistry registry = new TaskRegistry(config.taskTtlMs(), 1_000);
@@ -91,7 +92,7 @@ class GrpcApiIntegrationTest {
     @Test
     void versionMetricsAndSyncPlanWithCache() {
         VersionResponse version = stub.version(VersionRequest.getDefaultInstance());
-        assertTrue(version.getEngineVersion().contains("stub-capacity"), version.getEngineVersion());
+        assertTrue(version.getEngineVersion().contains("capacity-native"), version.getEngineVersion());
 
         assertTrue(stub.metrics(MetricsRequest.getDefaultInstance()).getPrometheusText()
                 .contains("capacity_grpc_requests_total"));

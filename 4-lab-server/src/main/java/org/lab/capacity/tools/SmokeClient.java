@@ -15,7 +15,7 @@ import org.lab.capacity.app.ResultCache;
 import org.lab.capacity.app.TaskRegistry;
 import org.lab.capacity.config.ServerConfig;
 import org.lab.capacity.engine.CapacityEngine;
-import org.lab.capacity.engine.StubCapacityEngine;
+import org.lab.capacity.engine.panama.PanamaCapacityEngine;
 import org.lab.capacity.grpc.CapacityPlannerGrpc;
 import org.lab.capacity.grpc.GetRequest;
 import org.lab.capacity.grpc.MetricsRequest;
@@ -49,10 +49,11 @@ public final class SmokeClient {
         }
         String spec = Files.readString(specPath, StandardCharsets.UTF_8);
 
+        Path library = Path.of(System.getProperty("capacity.library.path", "build/native/libcapacity.dylib"));
         Metrics metrics = new Metrics();
-        CapacityEngine engine = new StubCapacityEngine();
+        CapacityEngine engine = PanamaCapacityEngine.load(library);
         ServerConfig config = new ServerConfig(
-                "127.0.0.1", 0, Path.of("stub"), 2, 8,
+                "127.0.0.1", 0, library, 2, 8,
                 5_000, 900_000, 1_048_576, 600_000, 300_000, 1_024, 10_000, 16, true);
         EngineExecutor executor = new EngineExecutor(config.engineWorkers(), config.engineQueue());
         TaskRegistry registry = new TaskRegistry(config.taskTtlMs(), 1_000);

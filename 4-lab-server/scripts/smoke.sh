@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# In-process gRPC analytic smoke на Java-stub движке.
+# In-process gRPC analytic smoke: version/metrics/Plan.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

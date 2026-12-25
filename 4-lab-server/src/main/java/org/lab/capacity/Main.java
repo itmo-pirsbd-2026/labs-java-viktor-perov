@@ -9,7 +9,7 @@ import org.lab.capacity.app.ResultCache;
 import org.lab.capacity.app.TaskRegistry;
 import org.lab.capacity.config.ServerConfig;
 import org.lab.capacity.engine.CapacityEngine;
-import org.lab.capacity.engine.StubCapacityEngine;
+import org.lab.capacity.engine.panama.PanamaCapacityEngine;
 import org.lab.capacity.obs.Metrics;
 import org.lab.capacity.server.GrpcServer;
 
@@ -17,9 +17,8 @@ import org.lab.capacity.server.GrpcServer;
  * Точка сборки сервера: конфигурация → нативный движок → пул воркеров →
  * gRPC-адаптер → graceful shutdown.
  *
- * <p>Коды выхода: 2 — ошибка конфигурации, 1 — ошибка запуска gRPC-сервера.
- * Движок в 4-lab — детерминированная заглушка; реальный Panama-движок
- * подключается в ветке course-work.
+ * <p>Коды выхода: 2 — ошибка конфигурации, 3 — не загрузилась native-библиотека,
+ * 1 — ошибка запуска gRPC-сервера.
  */
 public final class Main {
 
@@ -41,7 +40,15 @@ public final class Main {
 
         Metrics metrics = new Metrics();
 
-        CapacityEngine engine = new StubCapacityEngine();
+        CapacityEngine engine;
+        try {
+            engine = PanamaCapacityEngine.load(config.engineLib());
+        } catch (Throwable t) {
+            System.err.println("cannot load native engine library "
+                    + config.engineLib().toAbsolutePath() + ": " + t);
+            System.exit(3);
+            return;
+        }
 
         EngineExecutor executor = new EngineExecutor(config.engineWorkers(), config.engineQueue());
         TaskRegistry registry = new TaskRegistry(config.taskTtlMs(), MAX_REGISTERED_TASKS);
