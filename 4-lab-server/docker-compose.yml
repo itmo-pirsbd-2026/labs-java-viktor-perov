@@ -1,0 +1,25 @@
+services:
+  java:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: capacity-planner-server:local
+    environment:
+      CAPACITY_BIND: "0.0.0.0"
+      CAPACITY_PORT: "8080"
+      CAPACITY_ALLOW_FULL_MODE: "${CAPACITY_ALLOW_FULL_MODE:-true}"
+    ports:
+      - "${CAPACITY_PORT:-8080}:8080"
+    # Движок в 4-lab — Java-stub; реальный PostgreSQL/testcontainers
+    # подключается в ветке course-work.
+
+  # Опциональная долгоживущая dev-БД для psql/ручных экспериментов.
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["devdb"]
+    environment:
+      POSTGRES_DB: capdb
+      POSTGRES_USER: cap
+      POSTGRES_PASSWORD: cap
+    ports:
+      - "5432:5432"

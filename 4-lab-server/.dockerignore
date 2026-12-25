@@ -1,0 +1,9 @@
+build/
+.gradle/
+.idea/
+scripts/
+src/test/
+README.md
+REPORT.md
+Makefile
+docker-compose.yml
