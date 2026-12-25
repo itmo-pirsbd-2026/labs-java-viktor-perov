@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package capacity.v1;
+
+option java_package = "org.lab.capacity.grpc";
+option java_multiple_files = true;
+option java_outer_classname = "CapacityProto";
+
+// CapacityPlanner — gRPC-фасад над PlanService: синхронный расчёт,
+// асинхронные задачи, статус/отмена, версия и метрики.
+service CapacityPlanner {
+  rpc Plan(PlanRequest) returns (PlanResponse);
+  rpc Submit(PlanRequest) returns (SubmitResponse);
+  rpc Get(GetRequest) returns (TaskStatus);
+  rpc Cancel(CancelRequest) returns (CancelResponse);
+  rpc Version(VersionRequest) returns (VersionResponse);
+  rpc Metrics(MetricsRequest) returns (MetricsResponse);
+}
+
+enum PlanMode {
+  MODE_ANALYTIC = 0;
+  MODE_FULL = 1;
+}
+
+message PlanRequest {
+  string yaml_spec = 1;
+  PlanMode mode = 2;
+  bool dry_run = 3;
+  int64 timeout_ms = 4;
+  int32 runs = 5;
+  int32 episodes = 6;
+  int32 micro_cpu = 7;
+}
+
+message PlanResponse {
+  string task_id = 1;
+  string state = 2;
+  bool cache_hit = 3;
+  int64 elapsed_ms = 4;
+  string report_json = 5;
+}
+
+message SubmitResponse {
+  string task_id = 1;
+  string state = 2;
+  bool cache_hit = 3;
+}
+
+message GetRequest {
+  string task_id = 1;
+}
+
+message TaskStatus {
+  string task_id = 1;
+  string state = 2;
+  string submitted_at = 3;
+  string started_at = 4;
+  string finished_at = 5;
+  int64 elapsed_ms = 6;
+  string report_json = 7;
+  TaskError error = 8;
+}
+
+message TaskError {
+  string code = 1;
+  string message = 2;
+}
+
+message CancelRequest {
+  string task_id = 1;
+}
+
+message CancelResponse {
+  string task_id = 1;
+  string state = 2;
+  bool accepted = 3;
+}
+
+message VersionRequest {
+}
+
+message VersionResponse {
+  string service = 1;
+  string version = 2;
+  string engine = 3;
+  string engine_version = 4;
+  string java_version = 5;
+  string os = 6;
+}
+
+message MetricsRequest {
+}
+
+message MetricsResponse {
+  string prometheus_text = 1;
+}
