@@ -1,0 +1,63 @@
+name: Course Work CI
+
+on:
+  pull_request:
+    branches: ['main', '4-lab', 'course-work']
+    paths:
+      - '4-lab-server/**'
+      - '.github/workflows/course-work.yml'
+      - '.github/workflows/lab4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: course-work-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+      - name: Build native and run tests
+        working-directory: 4-lab-server
+        run: |
+          chmod +x gradlew
+          for attempt in 1 2 3 4; do
+            if ./gradlew --no-daemon test; then
+              exit 0
+            fi
+            echo "Gradle attempt ${attempt} failed; retrying..." >&2
+            sleep $((attempt * 15))
+          done
+          exit 1
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+      - name: Full smoke with real PostgreSQL
+        working-directory: 4-lab-server
+        run: make full

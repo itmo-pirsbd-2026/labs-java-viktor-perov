@@ -1,0 +1,82 @@
+name: Lab 4 CI
+
+on:
+  push:
+    branches:
+      - '4-lab*'
+    paths:
+      - '4-lab-server/**'
+      - '.github/workflows/lab4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab4-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Нужен для course-work PR: Gradle-задача buildNative собирает c-shared.
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Test
+        working-directory: 4-lab-server
+        run: |
+          chmod +x gradlew
+          for attempt in 1 2 3 4; do
+            if ./gradlew --no-daemon test; then
+              exit 0
+            fi
+            echo "Gradle attempt ${attempt} failed; retrying..." >&2
+            sleep $((attempt * 15))
+          done
+          exit 1
+
+  smoke-java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # Нужен для course-work PR: Gradle-задача buildNative собирает c-shared.
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Smoke
+        working-directory: 4-lab-server
+        run: |
+          chmod +x gradlew
+          for attempt in 1 2 3 4; do
+            if ./gradlew --no-daemon -q smoke \
+                -Pmode=analytic -Pspec=examples/capacity-spec.yaml; then
+              exit 0
+            fi
+            echo "gRPC smoke attempt ${attempt} failed; retrying..." >&2
+            sleep $((attempt * 15))
+          done
+          exit 1
+

@@ -1,0 +1,40 @@
+services:
+  java:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: capacity-planner-server:local
+    environment:
+      CAPACITY_BIND: "0.0.0.0"
+      CAPACITY_PORT: "8080"
+      CAPACITY_ALLOW_FULL_MODE: "${CAPACITY_ALLOW_FULL_MODE:-false}"
+      CAPACITY_MAX_SYNC_TIMEOUT_MS: "900000"
+      # Go testcontainers внутри контейнера говорят с host Docker через сокет.
+      DOCKER_HOST: "unix:///var/run/docker.sock"
+      TESTCONTAINERS_RYUK_DISABLED: "true"
+      TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE: "/var/run/docker.sock"
+      # Эфемерный postgres публикуется на host; из Java-контейнера он доступен
+      # как host.docker.internal, а не localhost.
+      TESTCONTAINERS_HOST_OVERRIDE: "host.docker.internal"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${CAPACITY_PORT:-8080}:8080"
+    volumes:
+      # Colima: ~/.colima/default/docker.sock; Docker Desktop: /var/run/docker.sock.
+      # Makefile выставляет DOCKER_SOCKET автоматически.
+      - "${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock"
+    # Полный режим запускает эфемерный postgres:16-alpine через testcontainers
+    # на host Docker; контейнер java его не хранит.
+
+  # Опциональная долгоживущая dev-БД для psql/ручных экспериментов.
+  # Алгоритм её не использует: его PostgreSQL эфемерный (Блок 5).
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["devdb"]
+    environment:
+      POSTGRES_DB: capdb
+      POSTGRES_USER: cap
+      POSTGRES_PASSWORD: cap
+    ports:
+      - "5432:5432"
